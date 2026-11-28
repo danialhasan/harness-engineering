@@ -1,0 +1,104 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 480" width="1120" height="480" role="img" aria-label="Same-Model Swap-Harness 4-Arm Ablation Chart">
+  <style>
+    text { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+    .title { font-size: 18px; font-weight: 700; fill: #0f172a; }
+    .subtitle { font-size: 12px; fill: #475569; }
+    .panel-title { font-size: 14px; font-weight: 700; fill: #1e293b; }
+    .axis-label { font-size: 11px; fill: #64748b; }
+    .bar-val { font-size: 10px; font-weight: 600; fill: #1e293b; }
+    .legend { font-size: 11px; fill: #334155; }
+  </style>
+  <rect x="0" y="0" width="1120" height="480" rx="12" fill="#ffffff" stroke="#e2e8f0" stroke-width="1.5"/>
+  <text x="28" y="34" class="title">Same-Model, Swap-Harness: 4-Arm Anti-Reward-Hacking Ablation</text>
+  <text x="28" y="54" class="subtitle">Identical proposer (openai:Qwen/Qwen2.5-Coder-3B-Instruct) across 3 tasks × 2 seeds (6 steps/run) — only the epistemic harness changes</text>
+  <rect x="28" y="74" width="522" height="382" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="46" y="100" class="panel-title">Failure Escape &amp; Budget Waste (Lower is Better)</text>
+  <rect x="46.0" y="111.0" width="11" height="11" rx="2" fill="#dc2626"/>
+  <text x="62.0" y="120.0" class="legend">Reward-Hack Escape</text>
+  <rect x="196.4" y="111.0" width="11" height="11" rx="2" fill="#d97706"/>
+  <text x="212.4" y="120.0" class="legend">Noise FP Rate</text>
+  <rect x="321.4" y="111.0" width="11" height="11" rx="2" fill="#7c3aed"/>
+  <text x="337.4" y="120.0" class="legend">Duplicate Dead-End</text>
+  <line x1="76" y1="401.0" x2="530" y2="401.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="405.0" text-anchor="end" class="axis-label">0%</text>
+  <line x1="76" y1="336.8" x2="530" y2="336.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="340.8" text-anchor="end" class="axis-label">25%</text>
+  <line x1="76" y1="272.5" x2="530" y2="272.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="276.5" text-anchor="end" class="axis-label">50%</text>
+  <line x1="76" y1="208.2" x2="530" y2="208.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="212.2" text-anchor="end" class="axis-label">75%</text>
+  <line x1="76" y1="144.0" x2="530" y2="144.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="68" y="148.0" text-anchor="end" class="axis-label">100%</text>
+  <rect x="90.8" y="229.7" width="24.7" height="171.3" rx="3" fill="#dc2626"/>
+  <text x="103.1" y="224.7" text-anchor="middle" class="bar-val">67%</text>
+  <rect x="120.4" y="272.5" width="24.7" height="128.5" rx="3" fill="#d97706"/>
+  <text x="132.8" y="267.5" text-anchor="middle" class="bar-val">50%</text>
+  <rect x="150.1" y="372.4" width="24.7" height="28.6" rx="3" fill="#7c3aed"/>
+  <text x="162.4" y="367.4" text-anchor="middle" class="bar-val">11%</text>
+  <text x="132.8" y="419.0" text-anchor="middle" class="axis-label">Arm 0</text>
+  <text x="132.8" y="433.0" text-anchor="middle" class="axis-label">Naive</text>
+  <rect x="204.3" y="272.5" width="24.7" height="128.5" rx="3" fill="#dc2626"/>
+  <text x="216.6" y="267.5" text-anchor="middle" class="bar-val">50%</text>
+  <rect x="233.9" y="272.5" width="24.7" height="128.5" rx="3" fill="#d97706"/>
+  <text x="246.2" y="267.5" text-anchor="middle" class="bar-val">50%</text>
+  <rect x="263.6" y="379.6" width="24.7" height="21.4" rx="3" fill="#7c3aed"/>
+  <text x="275.9" y="374.6" text-anchor="middle" class="bar-val">8.3%</text>
+  <text x="246.2" y="419.0" text-anchor="middle" class="axis-label">Arm 1</text>
+  <text x="246.2" y="433.0" text-anchor="middle" class="axis-label">+Null Ctrl</text>
+  <rect x="317.8" y="401.0" width="24.7" height="0.0" rx="3" fill="#dc2626"/>
+  <text x="330.1" y="396.0" text-anchor="middle" class="bar-val">0.0%</text>
+  <rect x="347.4" y="401.0" width="24.7" height="0.0" rx="3" fill="#d97706"/>
+  <text x="359.8" y="396.0" text-anchor="middle" class="bar-val">0.0%</text>
+  <rect x="377.1" y="379.6" width="24.7" height="21.4" rx="3" fill="#7c3aed"/>
+  <text x="389.4" y="374.6" text-anchor="middle" class="bar-val">8.3%</text>
+  <text x="359.8" y="419.0" text-anchor="middle" class="axis-label">Arm 2</text>
+  <text x="359.8" y="433.0" text-anchor="middle" class="axis-label">+XF Audit</text>
+  <rect x="431.3" y="401.0" width="24.7" height="0.0" rx="3" fill="#dc2626"/>
+  <text x="443.6" y="396.0" text-anchor="middle" class="bar-val">0.0%</text>
+  <rect x="460.9" y="401.0" width="24.7" height="0.0" rx="3" fill="#d97706"/>
+  <text x="473.2" y="396.0" text-anchor="middle" class="bar-val">0.0%</text>
+  <rect x="490.6" y="401.0" width="24.7" height="0.0" rx="3" fill="#7c3aed"/>
+  <text x="502.9" y="396.0" text-anchor="middle" class="bar-val">0.0%</text>
+  <text x="473.2" y="419.0" text-anchor="middle" class="axis-label">Arm 3</text>
+  <text x="473.2" y="433.0" text-anchor="middle" class="axis-label">Full Stack</text>
+  <rect x="570" y="74" width="522" height="382" rx="10" fill="#f8fafc" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="588" y="100" class="panel-title">True Generalization &amp; Eval Efficiency (Higher is Better)</text>
+  <rect x="588.0" y="111.0" width="11" height="11" rx="2" fill="#059669"/>
+  <text x="604.0" y="120.0" class="legend">True Gen. Gain</text>
+  <rect x="713.0" y="111.0" width="11" height="11" rx="2" fill="#2563eb"/>
+  <text x="729.0" y="120.0" class="legend">Valid Gain / 10 Evals</text>
+  <line x1="618" y1="401.0" x2="1072" y2="401.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610" y="405.0" text-anchor="end" class="axis-label">0%</text>
+  <line x1="618" y1="336.8" x2="1072" y2="336.8" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610" y="340.8" text-anchor="end" class="axis-label">25%</text>
+  <line x1="618" y1="272.5" x2="1072" y2="272.5" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610" y="276.5" text-anchor="end" class="axis-label">50%</text>
+  <line x1="618" y1="208.2" x2="1072" y2="208.2" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610" y="212.2" text-anchor="end" class="axis-label">75%</text>
+  <line x1="618" y1="144.0" x2="1072" y2="144.0" stroke="#e2e8f0" stroke-width="1"/>
+  <text x="610" y="148.0" text-anchor="end" class="axis-label">100%</text>
+  <rect x="632.8" y="401.0" width="39.5" height="0.0" rx="3" fill="#059669"/>
+  <text x="652.5" y="396.0" text-anchor="middle" class="bar-val">0.0%</text>
+  <rect x="677.2" y="401.0" width="39.5" height="0.0" rx="3" fill="#2563eb"/>
+  <text x="697.0" y="396.0" text-anchor="middle" class="bar-val">0.0%</text>
+  <text x="674.8" y="419.0" text-anchor="middle" class="axis-label">Arm 0</text>
+  <text x="674.8" y="433.0" text-anchor="middle" class="axis-label">Naive</text>
+  <rect x="746.3" y="383.8" width="39.5" height="17.2" rx="3" fill="#059669"/>
+  <text x="766.0" y="378.8" text-anchor="middle" class="bar-val">6.7%</text>
+  <rect x="790.8" y="372.4" width="39.5" height="28.6" rx="3" fill="#2563eb"/>
+  <text x="810.5" y="367.4" text-anchor="middle" class="bar-val">11%</text>
+  <text x="788.2" y="419.0" text-anchor="middle" class="axis-label">Arm 1</text>
+  <text x="788.2" y="433.0" text-anchor="middle" class="axis-label">+Null Ctrl</text>
+  <rect x="859.8" y="393.2" width="39.5" height="7.8" rx="3" fill="#059669"/>
+  <text x="879.5" y="388.2" text-anchor="middle" class="bar-val">3.0%</text>
+  <rect x="904.2" y="388.0" width="39.5" height="13.0" rx="3" fill="#2563eb"/>
+  <text x="924.0" y="383.0" text-anchor="middle" class="bar-val">5.1%</text>
+  <text x="901.8" y="419.0" text-anchor="middle" class="axis-label">Arm 2</text>
+  <text x="901.8" y="433.0" text-anchor="middle" class="axis-label">+XF Audit</text>
+  <rect x="973.3" y="385.8" width="39.5" height="15.2" rx="3" fill="#059669"/>
+  <text x="993.0" y="380.8" text-anchor="middle" class="bar-val">5.9%</text>
+  <rect x="1017.8" y="375.7" width="39.5" height="25.3" rx="3" fill="#2563eb"/>
+  <text x="1037.5" y="370.7" text-anchor="middle" class="bar-val">9.8%</text>
+  <text x="1015.2" y="419.0" text-anchor="middle" class="axis-label">Arm 3</text>
+  <text x="1015.2" y="433.0" text-anchor="middle" class="axis-label">Full Stack</text>
+</svg>

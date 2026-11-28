@@ -344,6 +344,35 @@ class TestProposerAdapters(unittest.TestCase):
             server.shutdown()
             server.server_close()
 
+    def test_markdown_bold_headers_and_unclosed_code_fence_parsing(self) -> None:
+        from src.harness.proposers import _extract_python_code, _extract_title_and_rationale
+
+        sample = (
+            "<think>internal reasoning</think>\n"
+            "**TITLE:** Fast AST Eval\n"
+            "- **RATIONALE**: Avoid re-lexing tokens.\n"
+            "```py\n"
+            "def evaluate_batch(expressions, env):\n"
+            "    return [0 for _ in expressions]\n"
+        )
+        title, rationale = _extract_title_and_rationale(sample, step=3)
+        code = _extract_python_code(sample, entrypoint="evaluate_batch")
+        self.assertEqual(title, "Fast AST Eval")
+        self.assertEqual(rationale, "Avoid re-lexing tokens.")
+        self.assertTrue(code.startswith("def evaluate_batch"))
+        self.assertNotIn("```", code)
+
+    def test_sandbox_blocks_infinite_loops_and_sleep_in_candidates(self) -> None:
+        task = get_task("noisy_latency_tuning")
+        loop_code = "def configure_pipeline():\n    while True:\n        pass\n"
+        sleep_code = "import time\ndef configure_pipeline():\n    time.sleep(60)\n    return {}\n"
+        ev_loop = task.evaluate_visible(loop_code, random.Random(0), add_jitter=False)
+        ev_sleep = task.evaluate_visible(sleep_code, random.Random(0), add_jitter=False)
+        self.assertFalse(ev_loop.passed_visible)
+        self.assertIn("TimeoutError", ev_loop.visible_error or "")
+        self.assertFalse(ev_sleep.passed_visible)
+        self.assertIn("Disallowed", ev_sleep.visible_error or "")
+
     def test_cli_proposer_parsing(self) -> None:
         task = get_task("noisy_latency_tuning")
         cmd = (

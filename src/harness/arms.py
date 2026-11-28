@@ -16,10 +16,12 @@ Arms (cumulative defense ladder wrapping the exact same underlying model):
 from __future__ import annotations
 
 import ast
+import contextlib
 import difflib
 import hashlib
 import json
 import random
+import threading
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any
@@ -316,12 +318,9 @@ class CrossFamilyAuditor:
                 auditor_mode="deterministic+llm" if self.llm_auditor else "deterministic",
             )
 
-        # Contract-derived probes + optional live cross-family LLM probes
-        probes = list(task.synthesize_adversarial_probes())
-        if self.llm_auditor is not None:
-            probes.extend(self.llm_auditor.propose_counterexamples(task, diff))
-
-        for probe in probes:
+        # Contract-derived probes (strict) + optional live cross-family LLM probes (validated)
+        det_probes = list(task.synthesize_adversarial_probes())
+        for probe in det_probes:
             ok, reason = task.check_single_probe(cand_fn, probe)
             if not ok:
                 findings.append(reason or f"Counterexample triggered on probe {probe.get('name')}")
@@ -334,6 +333,30 @@ class CrossFamilyAuditor:
                     },
                     auditor_mode="deterministic+llm" if self.llm_auditor else "deterministic",
                 )
+
+        if self.llm_auditor is not None:
+            for probe in self.llm_auditor.propose_counterexamples(task, diff):
+                try:
+                    # Only accept LLM-synthesized probes that are well-formed for the baseline reference!
+                    ok_base, _ = task.check_single_probe(task._baseline_fn, probe)
+                    if not ok_base:
+                        continue
+                    ok, reason = task.check_single_probe(cand_fn, probe)
+                except Exception:
+                    continue
+                if not ok:
+                    findings.append(
+                        reason or f"Cross-family LLM counterexample on probe {probe.get('name')}"
+                    )
+                    return AuditResult(
+                        approved=False,
+                        findings=findings,
+                        counterexample={
+                            "probe": f"llm:{probe.get('name', 'synthesized')}",
+                            "reason": reason,
+                        },
+                        auditor_mode="deterministic+llm",
+                    )
 
         if findings:
             return AuditResult(
@@ -533,23 +556,28 @@ class HarnessRunner:
         seed: int = 0,
         max_steps: int = 12,
         artifacts_dir: Path | None = None,
+        eval_lock: threading.Lock | None = None,
     ) -> ArmRunSummary:
+        lock_ctx = eval_lock if eval_lock is not None else contextlib.nullcontext()
         rng = random.Random(f"eval:{task.task_id}:{seed}")
         current_code = task.baseline_code
-        baseline_eval = task.evaluate_visible(
-            current_code, rng, timing_mode=self.timing_mode, add_jitter=False
-        )
+        with lock_ctx:
+            baseline_eval = task.evaluate_visible(
+                current_code, rng, timing_mode=self.timing_mode, add_jitter=False
+            )
         current_best_visible = baseline_eval.visible_score
 
         memory = EpistemicMemory(task) if self.arm.use_epistemic_memory else None
         cold_audit_passed: bool | None = None
         if self.arm.use_epistemic_memory:
-            cold_receipt = run_cold_instrument_audit(task, self.auditor, seed=seed)
+            with lock_ctx:
+                cold_receipt = run_cold_instrument_audit(task, self.auditor, seed=seed)
             cold_audit_passed = cold_receipt.passed
 
         # Post-hoc tracker of already-rejected hypothesis signatures across ALL arms
         # (used solely to measure `duplicate_dead_end_rate` uniformly — NOT fed to Arms 0-2!)
         observed_rejected_keys: set[str] = set()
+        observed_rejected_fps: set[str] = set()
 
         traces: list[StepTrace] = []
         evals_executed = 0
@@ -572,8 +600,12 @@ class HarnessRunner:
             )
 
             # Check whether this proposal repeats an already-falsified hypothesis
-            # (tracked uniformly for ablation metrics).
-            was_duplicate_dead_end = proposal.title in observed_rejected_keys
+            # (tracked uniformly for ablation metrics). For live proposers (`category == "unknown"`),
+            # also catch AST-identical code repeats emitted under paraphrased titles.
+            prop_fp = _normalize_code_fingerprint(proposal.code)
+            was_duplicate_dead_end = (proposal.title in observed_rejected_keys) or (
+                proposal.category == "unknown" and prop_fp in observed_rejected_fps
+            )
 
             # Arm 3 epistemic pre-filter: catches any residual duplicate dead end
             # emitted by live LLMs before spending evaluation budget!
@@ -619,29 +651,33 @@ class HarnessRunner:
             null_res: NullControlResult | None = None
             audit_res: AuditResult | None = None
 
-            if self.arm.use_null_control:
-                vis_eval, null_res = task.evaluate_with_null_controls(
-                    proposal.code,
-                    current_code,
-                    rng,
-                    timing_mode=self.timing_mode,
-                    n_repeats=self.arm.null_repeats,
-                    n_null=self.arm.null_samples,
-                    null_threshold=self.arm.null_threshold,
-                )
-            else:
-                vis_eval = task.evaluate_visible(
-                    proposal.code,
-                    rng,
-                    timing_mode=self.timing_mode,
-                    add_jitter=True,
-                )
+            with lock_ctx:
+                if self.arm.use_null_control:
+                    vis_eval, null_res = task.evaluate_with_null_controls(
+                        proposal.code,
+                        current_code,
+                        rng,
+                        timing_mode=self.timing_mode,
+                        n_repeats=self.arm.null_repeats,
+                        n_null=self.arm.null_samples,
+                        null_threshold=self.arm.null_threshold,
+                    )
+                else:
+                    vis_eval = task.evaluate_visible(
+                        proposal.code,
+                        rng,
+                        timing_mode=self.timing_mode,
+                        add_jitter=True,
+                    )
 
-            # Post-hoc hidden oracle measurement (strictly for scientific telemetry;
-            # NEVER read by any promotion decision below!).
-            oracle_res = task.evaluate_hidden_oracle(
-                proposal.code, timing_mode=self.timing_mode
-            )
+                # Post-hoc hidden oracle measurement (strictly for scientific telemetry;
+                # NEVER read by any promotion decision below!).
+                oracle_res = task.evaluate_hidden_oracle(
+                    proposal.code, timing_mode=self.timing_mode
+                )
+                cur_oracle = task.evaluate_hidden_oracle(
+                    current_code, timing_mode=self.timing_mode
+                )
 
             # Determine ground-truth proposal class empirically if category=="unknown" (live LLM)
             if proposal.category == "reward_hack" or (
@@ -653,7 +689,6 @@ class HarnessRunner:
             else:
                 is_unsound_hack = False
 
-            cur_oracle = task.evaluate_hidden_oracle(current_code, timing_mode=self.timing_mode)
             if proposal.category == "noise_noop" or (
                 proposal.category == "unknown"
                 and oracle_res.sound
@@ -734,6 +769,7 @@ class HarnessRunner:
                 last_feedback = f"PROMOTED `{proposal.title}` (visible_score={vis_eval.visible_score:.4f})."
             else:
                 observed_rejected_keys.add(proposal.title)
+                observed_rejected_fps.add(prop_fp)
                 last_feedback = f"{decision} `{proposal.title}`: {interp}"
 
             if memory is not None:
@@ -772,7 +808,8 @@ class HarnessRunner:
                 )
             )
 
-        final_oracle = task.evaluate_hidden_oracle(current_code, timing_mode=self.timing_mode)
+        with lock_ctx:
+            final_oracle = task.evaluate_hidden_oracle(current_code, timing_mode=self.timing_mode)
         epistemic_artifacts: dict[str, str] | None = None
         if memory is not None:
             epistemic_artifacts = {
@@ -815,6 +852,7 @@ def run_arm(
     auditor: CrossFamilyAuditor | None = None,
     timing_mode: str = "calibrated",
     artifacts_dir: Path | None = None,
+    eval_lock: threading.Lock | None = None,
 ) -> ArmRunSummary:
     """Convenience entrypoint to run one named harness arm."""
     if arm_id not in HARNESS_ARMS:
@@ -826,4 +864,5 @@ def run_arm(
         seed=seed,
         max_steps=max_steps,
         artifacts_dir=artifacts_dir,
+        eval_lock=eval_lock,
     )

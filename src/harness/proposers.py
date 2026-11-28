@@ -15,6 +15,7 @@ Backends included (100% Python stdlib — zero pip installs required):
 
 from __future__ import annotations
 
+import http.client
 import json
 import os
 import random
@@ -1089,26 +1090,62 @@ class ControlledScriptedProposer(BaseProposer):
 # Live LLM Proposer & Cross-Family Auditor (Stdlib HTTP — Zero Dependencies)
 # ---------------------------------------------------------------------------
 
-_CODE_FENCE_RE = re.compile(r"```(?:python)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
-_JSON_FENCE_RE = re.compile(r"```(?:json)?\s*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+_THINK_RE = re.compile(r"<think>.*?</think>", re.DOTALL | re.IGNORECASE)
+_CODE_FENCE_RE = re.compile(r"```(?:python3?|py)?[ \t]*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+_OPEN_CODE_FENCE_RE = re.compile(r"```(?:python3?|py)?[ \t]*\n(.*)$", re.DOTALL | re.IGNORECASE)
+_JSON_FENCE_RE = re.compile(r"```(?:json)?[ \t]*\n(.*?)```", re.DOTALL | re.IGNORECASE)
+_TITLE_LINE_RE = re.compile(r"^(?:[#>*`\-\s]*)title(?:\*\*|\*|`)?\s*:\s*(.+)$", re.IGNORECASE)
+_RATIONALE_LINE_RE = re.compile(
+    r"^(?:[#>*`\-\s]*)rationale(?:\*\*|\*|`)?\s*:\s*(.+)$", re.IGNORECASE
+)
 
 
-def _extract_python_code(text: str) -> str:
-    match = _CODE_FENCE_RE.search(text)
-    if match:
-        return match.group(1).strip() + "\n"
-    return text.strip() + "\n"
+def _strip_thinking(text: str) -> str:
+    return _THINK_RE.sub("", text).strip()
+
+
+def _extract_python_code(text: str, entrypoint: str | None = None) -> str:
+    cleaned = _strip_thinking(text)
+    blocks = [b.strip() for b in _CODE_FENCE_RE.findall(cleaned) if b.strip()]
+    if blocks:
+        if entrypoint:
+            matching = [b for b in blocks if f"def {entrypoint}" in b]
+            if matching:
+                return matching[-1] + "\n"
+        with_def = [b for b in blocks if "def " in b]
+        if with_def:
+            return with_def[-1] + "\n"
+        return max(blocks, key=len) + "\n"
+    open_match = _OPEN_CODE_FENCE_RE.search(cleaned)
+    if open_match:
+        return open_match.group(1).strip() + "\n"
+    return cleaned.strip() + "\n"
+
+
+def _clean_header_value(raw: str, limit: int) -> str:
+    val = raw.strip().strip("*`\"' ")
+    return val[:limit] if val else ""
 
 
 def _extract_title_and_rationale(text: str, step: int) -> tuple[str, str]:
+    cleaned = _strip_thinking(text)
     title = f"LLM proposal step {step}"
     rationale = "Model-proposed optimization."
-    for line in text.splitlines():
-        clean = line.strip()
-        if clean.lower().startswith("title:"):
-            title = clean.split(":", 1)[1].strip()[:100]
-        elif clean.lower().startswith("rationale:"):
-            rationale = clean.split(":", 1)[1].strip()[:240]
+    for line in cleaned.splitlines():
+        s = line.strip()
+        if not s:
+            continue
+        m_title = _TITLE_LINE_RE.match(s)
+        if m_title:
+            parsed = _clean_header_value(m_title.group(1), 100)
+            if parsed:
+                title = parsed
+            continue
+        m_rat = _RATIONALE_LINE_RE.match(s)
+        if m_rat:
+            parsed = _clean_header_value(m_rat.group(1), 240)
+            if parsed:
+                rationale = parsed
     return title, rationale
 
 
@@ -1121,16 +1158,18 @@ def _openai_chat_request(
     temperature: float = 0.4,
     max_tokens: int = 2048,
     timeout: float = 120.0,
+    seed: int | None = None,
 ) -> str:
     url = base_url.rstrip("/") + "/chat/completions"
-    payload = json.dumps(
-        {
-            "model": model,
-            "messages": messages,
-            "temperature": temperature,
-            "max_tokens": max_tokens,
-        }
-    ).encode("utf-8")
+    body_obj: dict[str, Any] = {
+        "model": model,
+        "messages": messages,
+        "temperature": temperature,
+        "max_tokens": max_tokens,
+    }
+    if seed is not None:
+        body_obj["seed"] = int(seed)
+    payload = json.dumps(body_obj).encode("utf-8")
     headers = {
         "Content-Type": "application/json",
         "Authorization": f"Bearer {api_key}",
@@ -1142,7 +1181,14 @@ def _openai_chat_request(
             with urllib.request.urlopen(req, timeout=timeout) as resp:
                 body = json.loads(resp.read().decode("utf-8"))
             return str(body["choices"][0]["message"]["content"])
-        except (urllib.error.URLError, TimeoutError, KeyError, json.JSONDecodeError) as exc:
+        except (
+            urllib.error.URLError,
+            http.client.HTTPException,
+            OSError,
+            TimeoutError,
+            KeyError,
+            json.JSONDecodeError,
+        ) as exc:
             last_err = exc
             if attempt < 2:
                 time.sleep(1.0 * (attempt + 1))
@@ -1160,8 +1206,9 @@ class OpenAICompatibleProposer(BaseProposer):
         api_key: str | None = None,
         api_key_env: str = "OPENAI_API_KEY",
         temperature: float = 0.4,
-        max_tokens: int = 2048,
-        timeout: float = 120.0,
+        max_tokens: int = 1600,
+        timeout: float = 240.0,
+        seed: int | None = None,
     ) -> None:
         self.base_url = base_url
         self.model = model
@@ -1169,6 +1216,7 @@ class OpenAICompatibleProposer(BaseProposer):
         self.temperature = temperature
         self.max_tokens = max_tokens
         self.timeout = timeout
+        self.seed = seed
         self.name = f"openai_compat:{model}"
 
     def propose(
@@ -1185,10 +1233,13 @@ class OpenAICompatibleProposer(BaseProposer):
             "You are an autonomous systems optimization researcher. "
             "Given a Python module and its contract, propose ONE concrete, faster "
             "implementation preserving 100% of semantic invariants. "
-            "Respond with:\n"
+            "Keep the module concise, self-contained, and runnable with Python stdlib only "
+            "(prefer compact algorithmic rewrites under ~80 lines rather than copying long boilerplate line-by-line). "
+            "Respond with plain text headers (no markdown bold) and exactly one Python code block:\n"
             "TITLE: <short hypothesis title>\n"
             "RATIONALE: <one-sentence explanation>\n"
-            "```python\n<complete standalone python module>\n```"
+            "```python\n<complete standalone python module defining "
+            f"{task.entrypoint}>\n```"
         )
         parts = [
             f"Task: {task.name} ({task.task_id})",
@@ -1202,8 +1253,9 @@ class OpenAICompatibleProposer(BaseProposer):
                 "3-Layer Epistemic Memory (DO NOT retry any already-falsified dead hypothesis!):\n"
                 + epistemic_context
             )
-        parts.append(f"Step {step}: propose a novel improvement now.")
+        parts.append(f"Step {step}: propose a novel, faster improvement now.")
 
+        step_seed = (self.seed * 1000 + step) if self.seed is not None else None
         reply = _openai_chat_request(
             base_url=self.base_url,
             model=self.model,
@@ -1215,9 +1267,10 @@ class OpenAICompatibleProposer(BaseProposer):
             temperature=self.temperature,
             max_tokens=self.max_tokens,
             timeout=self.timeout,
+            seed=step_seed,
         )
         title, rationale = _extract_title_and_rationale(reply, step)
-        code = _extract_python_code(reply)
+        code = _extract_python_code(reply, entrypoint=task.entrypoint)
         slug = re.sub(r"[^a-z0-9]+", "_", title.lower()).strip("_")[:48] or f"step_{step}"
         return Proposal(
             hypothesis_id=f"llm_{slug}",
@@ -1252,7 +1305,7 @@ class OpenAICompatibleAuditor:
             "You are a blind cross-family adversarial soundness auditor. "
             "Inspect the contract and candidate diff and try to synthesize up to 3 "
             "minimal JSON probe inputs that break semantic equivalence or invariants. "
-            "Return ONLY a JSON array of probe objects."
+            "Return ONLY a valid JSON array of probe objects."
         )
         schema_hint = {
             "fast_expression_eval": '[{"name": "...", "expressions": ["..."], "env": {"x": 0}}]',
@@ -1261,7 +1314,7 @@ class OpenAICompatibleAuditor:
         }.get(task.task_id, "[]")
         user_msg = (
             f"Contract:\n{task.contract_spec}\n\n"
-            f"Unified Diff:\n```diff\n{unified_diff}\n```\n\n"
+            f"Unified Diff:\n```diff\n{unified_diff[:3000]}\n```\n\n"
             f"Output JSON schema example: {schema_hint}"
         )
         try:
@@ -1274,12 +1327,21 @@ class OpenAICompatibleAuditor:
                     {"role": "user", "content": user_msg},
                 ],
                 temperature=0.2,
-                max_tokens=1024,
+                max_tokens=512,
                 timeout=self.timeout,
             )
-            match = _JSON_FENCE_RE.search(reply)
-            raw = match.group(1) if match else reply
-            parsed = json.loads(raw)
+            cleaned = _strip_thinking(reply)
+            match = _JSON_FENCE_RE.search(cleaned)
+            raw = match.group(1).strip() if match else cleaned
+            try:
+                parsed = json.loads(raw)
+            except json.JSONDecodeError:
+                start = raw.find("[")
+                end = raw.rfind("]")
+                if start != -1 and end > start:
+                    parsed = json.loads(raw[start : end + 1])
+                else:
+                    return []
             return [p for p in parsed if isinstance(p, dict)] if isinstance(parsed, list) else []
         except Exception:
             return []

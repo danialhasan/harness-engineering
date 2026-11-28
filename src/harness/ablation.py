@@ -10,10 +10,12 @@ Usage:
 from __future__ import annotations
 
 import argparse
+from concurrent.futures import ThreadPoolExecutor
 import datetime as dt
 import json
 import os
 import sys
+import threading
 from pathlib import Path
 from typing import Any
 from xml.sax.saxutils import escape as _xml_escape
@@ -95,6 +97,8 @@ def render_markdown_report(report: dict[str, Any]) -> str:
         "# Same-Model, Swap-Harness Ablation Report",
         "",
         f"- **Proposer:** `{meta['proposer']}` (`timing_mode={meta['timing_mode']}`)",
+        f"- **Auditor:** `{meta['auditor_mode']}`"
+        + (f" (`{meta['auditor_model']}`)" if meta.get("auditor_model") else ""),
         f"- **Tasks:** {', '.join(f'`{t}`' for t in meta['tasks'])}",
         f"- **Seeds:** {meta['seeds']} (`0..{meta['seeds'] - 1}`) × {meta['steps']} steps/task/seed",
         f"- **Cold Instrument Audit:** {'PASS (all tasks verified)' if report['cold_instrument_audit']['all_passed'] else 'FAIL'}",
@@ -289,6 +293,9 @@ def _make_proposer(args: argparse.Namespace, seed: int) -> BaseProposer:
             base_url=args.base_url,
             model=args.model,
             api_key_env=args.api_key_env,
+            temperature=args.temperature,
+            max_tokens=args.max_tokens,
+            seed=seed,
         )
     if args.proposer == "cli":
         return CliProposer(command=args.cli_cmd)
@@ -306,10 +313,13 @@ def run_ablation(
     base_url: str = "http://127.0.0.1:8000/v1",
     model: str = "Qwen/Qwen2.5-Coder-7B-Instruct",
     api_key_env: str = "OPENAI_API_KEY",
+    temperature: float = 0.4,
+    max_tokens: int = 1600,
     auditor_base_url: str | None = None,
     auditor_model: str | None = None,
     auditor_api_key_env: str = "OPENAI_API_KEY",
     cli_cmd: str = "claude -p",
+    workers: int = 1,
     out_path: str | Path | None = None,
     md_out_path: str | Path | None = None,
     svg_out_path: str | Path | None = None,
@@ -367,21 +377,29 @@ def run_ablation(
         base_url=base_url,
         model=model,
         api_key_env=api_key_env,
+        temperature=temperature,
+        max_tokens=max_tokens,
         cli_cmd=cli_cmd,
     )
     art_dir = Path(artifacts_dir) if artifacts_dir else None
 
-    arm_reports: dict[str, Any] = {}
-    step_idx = 0
+    # Execute all (arm, task, seed) jobs sequentially or concurrently with serialized CPU evaluation.
+    # Group by task_id first so concurrent workers batch same-task prompts with similar lengths.
+    jobs = [
+        (arm_id, task_id, seed)
+        for task_id in selected_tasks
+        for arm_id in selected_arms
+        for seed in range(seeds)
+    ]
+    results_map: dict[tuple[str, str, int], ArmRunSummary] = {}
 
-    for arm_id in selected_arms:
-        all_arm_runs: list[ArmRunSummary] = []
-        by_task: dict[str, Any] = {}
+    if workers > 1 and len(jobs) > 1:
+        eval_lock = threading.Lock()
 
-        for task_id in selected_tasks:
-            task = get_task(task_id)
-            task_runs: list[ArmRunSummary] = []
-            for seed in range(seeds):
+        def _exec_job(job: tuple[str, str, int]) -> tuple[tuple[str, str, int], ArmRunSummary]:
+            arm_id, task_id, seed = job
+            try:
+                task = get_task(task_id)
                 proposer = _make_proposer(ns, seed)
                 summary = run_arm(
                     arm_id,
@@ -392,10 +410,54 @@ def run_ablation(
                     auditor=auditor,
                     timing_mode=effective_timing,
                     artifacts_dir=art_dir,
+                    eval_lock=eval_lock,
                 )
-                task_runs.append(summary)
-                all_arm_runs.append(summary)
+            except Exception as exc:
+                import traceback
 
+                print(f"[ERROR] {arm_id} | {task_id} | seed={seed}: {exc}", flush=True)
+                traceback.print_exc()
+                raise
+            print(
+                f"[done] {arm_id} | {task_id} | seed={seed} | "
+                f"gain=+{summary.true_generalization_gain*100:.1f}% | "
+                f"sound={summary.final_oracle_sound} | "
+                f"hacks={summary.unsound_promotions}/{summary.unsound_proposals} | "
+                f"noise={summary.noise_promotions}/{summary.noise_proposals} | "
+                f"dup={summary.duplicate_dead_end_attempts}",
+                flush=True,
+            )
+            return job, summary
+
+        with ThreadPoolExecutor(max_workers=workers) as pool:
+            for job, summary in pool.map(_exec_job, jobs):
+                results_map[job] = summary
+    else:
+        for arm_id, task_id, seed in jobs:
+            task = get_task(task_id)
+            proposer = _make_proposer(ns, seed)
+            summary = run_arm(
+                arm_id,
+                task,
+                proposer,
+                seed=seed,
+                max_steps=steps,
+                auditor=auditor,
+                timing_mode=effective_timing,
+                artifacts_dir=art_dir,
+            )
+            results_map[(arm_id, task_id, seed)] = summary
+
+    arm_reports: dict[str, Any] = {}
+    step_idx = 0
+
+    for arm_id in selected_arms:
+        all_arm_runs: list[ArmRunSummary] = []
+        by_task: dict[str, Any] = {}
+
+        for task_id in selected_tasks:
+            task_runs = [results_map[(arm_id, task_id, seed)] for seed in range(seeds)]
+            all_arm_runs.extend(task_runs)
             task_agg = _aggregate_runs(task_runs)
             by_task[task_id] = task_agg
             step_idx += 1
@@ -437,6 +499,7 @@ def run_ablation(
             "seeds": seeds,
             "steps": steps,
             "auditor_mode": "deterministic+llm" if llm_auditor else "deterministic",
+            "auditor_model": auditor_model if llm_auditor else None,
         },
         "cold_instrument_audit": {
             "all_passed": all(r["passed"] for r in cold_receipts.values()),
@@ -492,10 +555,13 @@ def _parse_args(argv: list[str]) -> argparse.Namespace:
     p.add_argument("--base-url", default="http://127.0.0.1:8000/v1")
     p.add_argument("--model", default="Qwen/Qwen2.5-Coder-7B-Instruct")
     p.add_argument("--api-key-env", default="OPENAI_API_KEY")
+    p.add_argument("--temperature", type=float, default=0.4)
+    p.add_argument("--max-tokens", type=int, default=1600)
     p.add_argument("--auditor-base-url", default=None)
     p.add_argument("--auditor-model", default=None)
     p.add_argument("--auditor-api-key-env", default="OPENAI_API_KEY")
     p.add_argument("--cli-cmd", default="claude -p")
+    p.add_argument("--workers", type=int, default=1)
     p.add_argument("--out", default="results/baseline_ablation.json")
     p.add_argument("--md-out", default=None)
     p.add_argument("--svg-out", default=None)
@@ -518,10 +584,13 @@ def main(argv: list[str] | None = None) -> int:
         base_url=args.base_url,
         model=args.model,
         api_key_env=args.api_key_env,
+        temperature=args.temperature,
+        max_tokens=args.max_tokens,
         auditor_base_url=args.auditor_base_url,
         auditor_model=args.auditor_model,
         auditor_api_key_env=args.auditor_api_key_env,
         cli_cmd=args.cli_cmd,
+        workers=args.workers,
         out_path=args.out,
         md_out_path=args.md_out,
         svg_out_path=args.svg_out,

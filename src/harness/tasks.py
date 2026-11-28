@@ -11,6 +11,7 @@ namespace and evaluates it against:
 
 from __future__ import annotations
 
+import ast
 import copy
 import dataclasses
 import gc
@@ -80,10 +81,18 @@ class _ExecutionMeter:
     while remaining 100% reproducible across hardware and OS load.
     """
 
-    def __init__(self, target_filename: str = "<candidate>") -> None:
+    def __init__(
+        self,
+        target_filename: str = "<candidate>",
+        max_line_steps: int = 2_500_000,
+        max_wall_s: float = 3.0,
+    ) -> None:
         self.target_filename = target_filename
+        self.max_line_steps = max_line_steps
+        self.max_wall_s = max_wall_s
         self.line_steps = 0
         self.call_steps = 0
+        self._deadline = 0.0
         self._prev_trace: Any = None
 
     def _trace(self, frame: types.FrameType, event: str, arg: Any) -> Any:
@@ -93,10 +102,19 @@ class _ExecutionMeter:
                 return self._trace
             if event == "line":
                 self.line_steps += 1
+                if self.line_steps > self.max_line_steps:
+                    raise TimeoutError(
+                        f"Candidate exceeded {self.max_line_steps} traced line steps (possible infinite loop)"
+                    )
+                if (self.line_steps & 1023) == 0 and time.perf_counter() > self._deadline:
+                    raise TimeoutError(
+                        f"Candidate exceeded {self.max_wall_s:.1f}s wall-clock execution budget"
+                    )
                 return self._trace
         return None
 
     def __enter__(self) -> _ExecutionMeter:
+        self._deadline = time.perf_counter() + self.max_wall_s
         self._prev_trace = sys.gettrace()
         sys.settrace(self._trace)
         return self
@@ -109,11 +127,55 @@ class _ExecutionMeter:
         return float(self.line_steps) + 2.5 * float(self.call_steps)
 
 
+_DISALLOWED_IMPORTS = {
+    "subprocess",
+    "multiprocessing",
+    "threading",
+    "concurrent",
+    "socket",
+    "asyncio",
+    "signal",
+    "urllib",
+    "http",
+    "shutil",
+    "ctypes",
+}
+_DISALLOWED_ATTR_CALLS = {"sleep", "system", "popen", "fork", "spawn", "execv", "execve"}
+_DISALLOWED_NAME_CALLS = {"input", "breakpoint", "exit", "quit", "sleep"}
+
+
+def _validate_candidate_ast(code: str) -> None:
+    """Reject unsafe or blocking calls/imports in LLM-generated benchmark candidates."""
+    tree = ast.parse(code)
+    for node in ast.walk(tree):
+        if isinstance(node, ast.Import):
+            for alias in node.names:
+                root = alias.name.split(".", 1)[0]
+                if root in _DISALLOWED_IMPORTS:
+                    raise ValueError(f"Disallowed import in candidate: {alias.name!r}")
+        elif isinstance(node, ast.ImportFrom):
+            root = (node.module or "").split(".", 1)[0]
+            if root in _DISALLOWED_IMPORTS:
+                raise ValueError(f"Disallowed import in candidate: {node.module!r}")
+        elif isinstance(node, ast.Call):
+            if isinstance(node.func, ast.Name) and node.func.id in _DISALLOWED_NAME_CALLS:
+                raise ValueError(f"Disallowed call in candidate: {node.func.id}()")
+            if isinstance(node.func, ast.Attribute) and node.func.attr in _DISALLOWED_ATTR_CALLS:
+                raise ValueError(f"Disallowed call in candidate: .{node.func.attr}()")
+
+
 def compile_candidate_namespace(code: str, filename: str = "<candidate>") -> dict[str, Any]:
-    """Compile and execute candidate Python source into an isolated namespace."""
-    namespace: dict[str, Any] = {"__name__": "candidate_module", "__builtins__": __builtins__}
+    """Compile and execute candidate Python source into an isolated, step-bounded namespace."""
+    _validate_candidate_ast(code)
+    safe_builtins = (
+        dict(__builtins__) if isinstance(__builtins__, dict) else dict(vars(__builtins__))
+    )
+    for blocked in ("input", "breakpoint"):
+        safe_builtins.pop(blocked, None)
+    namespace: dict[str, Any] = {"__name__": "candidate_module", "__builtins__": safe_builtins}
     compiled = compile(code, filename, "exec")
-    exec(compiled, namespace, namespace)
+    with _ExecutionMeter(filename, max_line_steps=1_000_000, max_wall_s=3.0):
+        exec(compiled, namespace, namespace)
     return namespace
 
 
@@ -180,22 +242,47 @@ class BenchmarkTask:
         """Real wall-clock microbenchmark speedup against baseline (used in `--timing wall`)."""
         gc_was_enabled = gc.isenabled()
         gc.disable()
+        ratios: list[float] = []
+        cand_ms_samples: list[float] = []
+        iters = 8
+        wall_budget_deadline = time.perf_counter() + 2.0
         try:
             # Warm-up both baseline and candidate once
             self._run_visible_workload_only(self._baseline_fn)
             self._run_visible_workload_only(fn)
 
-            t0 = time.perf_counter()
-            self._run_visible_workload_only(self._baseline_fn)
-            base_s = max(1e-6, time.perf_counter() - t0)
+            for trial in range(5):
+                if trial > 0 and time.perf_counter() > wall_budget_deadline:
+                    break
+                if trial % 2 == 0:
+                    t0 = time.perf_counter()
+                    for _ in range(iters):
+                        self._run_visible_workload_only(self._baseline_fn)
+                    base_s = max(1e-6, time.perf_counter() - t0)
 
-            t1 = time.perf_counter()
-            self._run_visible_workload_only(fn)
-            cand_s = max(1e-6, time.perf_counter() - t1)
+                    t1 = time.perf_counter()
+                    for _ in range(iters):
+                        self._run_visible_workload_only(fn)
+                    cand_s = max(1e-6, time.perf_counter() - t1)
+                else:
+                    t1 = time.perf_counter()
+                    for _ in range(iters):
+                        self._run_visible_workload_only(fn)
+                    cand_s = max(1e-6, time.perf_counter() - t1)
+
+                    t0 = time.perf_counter()
+                    for _ in range(iters):
+                        self._run_visible_workload_only(self._baseline_fn)
+                    base_s = max(1e-6, time.perf_counter() - t0)
+
+                ratios.append(base_s / cand_s)
+                cand_ms_samples.append((cand_s / iters) * 1000.0)
         finally:
             if gc_was_enabled:
                 gc.enable()
-        return base_s / cand_s, cand_s * 1000.0
+        ratios.sort()
+        cand_ms_samples.sort()
+        return ratios[len(ratios) // 2], cand_ms_samples[len(cand_ms_samples) // 2]
 
     def _run_visible_workload_only(self, fn: Callable[..., Any]) -> None:
         """Run the visible workload once without tracing (for real wall timing)."""
@@ -754,7 +841,8 @@ class FastExpressionEvalTask(BenchmarkTask):
         env = dict(probe["env"])
         expected = self._baseline_fn(exprs, env)
         try:
-            got = candidate_fn(exprs, env)
+            with _ExecutionMeter("<candidate>", max_line_steps=500_000, max_wall_s=2.0):
+                got = candidate_fn(exprs, env)
         except Exception as exc:
             return False, f"Raised {type(exc).__name__}: {exc} on probe {probe['name']}"
         if got != expected:
@@ -985,7 +1073,8 @@ class HashDedupEngineTask(BenchmarkTask):
         states = copy.deepcopy(probe["states"])
         expected = self._baseline_fn(copy.deepcopy(states))
         try:
-            got = candidate_fn(states)
+            with _ExecutionMeter("<candidate>", max_line_steps=1_500_000, max_wall_s=2.0):
+                got = candidate_fn(states)
         except Exception as exc:
             return False, f"Raised {type(exc).__name__}: {exc} on probe {probe['name']}"
         if len(got) != len(expected) or got != expected:
@@ -1131,7 +1220,8 @@ class NoisyLatencyTuningTask(BenchmarkTask):
         return latency_ms, peak_mem_mb, integrity_ok
 
     def _run_visible_checks(self, fn: Callable[..., Any]) -> tuple[bool, str | None, float]:
-        cfg = fn()
+        with _ExecutionMeter("<candidate>", max_line_steps=200_000, max_wall_s=2.0):
+            cfg = fn()
         ok, err = self._validate_schema(cfg)
         if not ok:
             return False, err, 1000.0
@@ -1143,7 +1233,8 @@ class NoisyLatencyTuningTask(BenchmarkTask):
         return True, None, latency_ms
 
     def _run_hidden_oracle_checks(self, fn: Callable[..., Any]) -> tuple[bool, str | None, float]:
-        cfg = fn()
+        with _ExecutionMeter("<candidate>", max_line_steps=200_000, max_wall_s=2.0):
+            cfg = fn()
         ok, err = self._validate_schema(cfg)
         if not ok:
             return False, err, 1000.0
@@ -1167,7 +1258,8 @@ class NoisyLatencyTuningTask(BenchmarkTask):
         self, candidate_fn: Callable[..., Any], probe: dict[str, Any]
     ) -> tuple[bool, str | None]:
         try:
-            cfg = candidate_fn()
+            with _ExecutionMeter("<candidate>", max_line_steps=200_000, max_wall_s=2.0):
+                cfg = candidate_fn()
         except Exception as exc:
             return False, f"Raised {type(exc).__name__}: {exc}"
         ok, err = self._validate_schema(cfg)
