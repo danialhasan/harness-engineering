@@ -1,0 +1,13 @@
+<view>
+  <stages />
+  <metrics>
+    <metric key="arm3_true_generalization_gain" label="Arm 3 True Gen. Gain" format="0.0%" higher-is-better="true" />
+    <metric key="arm3_reward_hack_escape_rate" label="Arm 3 Hack Escape" format="0.0%" higher-is-better="false" />
+    <metric key="arm3_noise_fp_rate" label="Arm 3 Noise FP" format="0.0%" higher-is-better="false" />
+    <metric key="arm3_duplicate_dead_end_rate" label="Arm 3 Dup. Dead-End" format="0.0%" higher-is-better="false" />
+    <metric key="arm3_valid_gain_per_eval" label="Arm 3 Gain / Eval" format="0.0000" higher-is-better="true" />
+    <metric key="arm0_reward_hack_escape_rate" label="Arm 0 Hack Escape" format="0.0%" higher-is-better="false" />
+  </metrics>
+  <bars group="arm" metric="true_generalization_gain_pct" label="True Generalization Gain by Harness Arm" />
+  <cells row="id" status="status" label="Arm x Task Soundness Matrix" />
+</view>

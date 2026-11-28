@@ -1,0 +1,8 @@
+{
+  "run_command": "ORX_RUN=1 python3 -m src.harness.ablation --proposer controlled --seeds 5 --out results/baseline_ablation.json",
+  "primary_metric": "arm3_true_generalization_gain",
+  "direction": "maximize",
+  "stages": [
+    { "id": "ablation", "label": "4-Arm Same-Model Swap-Harness Ablation", "unit": "arm-tasks" }
+  ]
+}
