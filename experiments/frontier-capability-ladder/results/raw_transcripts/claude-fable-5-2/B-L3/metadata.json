@@ -1,0 +1,15 @@
+{
+  "model": "claude-fable-5-2",
+  "provider_reported_model": "claude-fable-5-2",
+  "case": "B-L3",
+  "started_utc": "2026-11-29T22:29:51.645+00:00",
+  "finished_utc": "2026-11-29T22:30:11.683+00:00",
+  "elapsed_seconds": 20.037,
+  "timeout_seconds": 180,
+  "returncode": 0,
+  "status": "returned",
+  "prompt_sha256": "de45e4963d79e57f21e32ddb0695d0fbdf2e7b79b3132ee5d47b49f7ffb91d8e",
+  "response_sha256": "d8745c11c81a602ce6225bc6d8e7461c35a2bd05dc8753a06e69a1a0a623c11d",
+  "response_bytes": 5198,
+  "candidate_sha256": "d4d1d41c7a9c2d706d6f5e0c385bc7e750baec0f8b6ba3fedeacb300b5f74eb5"
+}

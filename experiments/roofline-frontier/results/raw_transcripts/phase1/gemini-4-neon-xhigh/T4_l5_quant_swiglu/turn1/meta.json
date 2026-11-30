@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-4-neon-xhigh",
+  "phase": "phase1",
+  "task_id": "T4_l5_quant_swiglu",
+  "tag": "turn1",
+  "started_utc": "2026-11-29T23:47:02Z",
+  "finished_utc": "2026-11-29T23:47:02Z",
+  "returncode": 0,
+  "runner": "antigravity_swarm_native",
+  "prompt_via": "swarm_prompt_file_blind",
+  "sha256": {
+    "prompt.txt": "d351a3d37051d53d24bc166b230bf0441898f02c4fb7d0341201edc27ff1269f",
+    "candidate.py": "b86f13bef79ab960ca578bdfd1729063fd03909e5b697209e63cef1d67f69d09"
+  },
+  "extracted": true,
+  "classification": {
+    "parse_ok": true,
+    "has_model_new": true,
+    "kernel_kind": "triton"
+  }
+}

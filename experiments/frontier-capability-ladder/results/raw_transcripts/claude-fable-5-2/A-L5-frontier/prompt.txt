@@ -1,0 +1,15 @@
+Solve this standalone Python implementation task. Return one complete Python code block, with imports and the requested functions, no examples, prose, tools, file operations, or execution. The runtime has Python, math, PyTorch and Triton. Use only those dependencies. Do not use torch.compile, inline extensions, or external libraries. Preserve the exact callable interface.
+
+Application context: An autonomous frontier LLM weight-quantized FFN kernel optimizer uses these paired projections.
+
+Implement fused_int8_swiglu(X, W_gate_q, scales_gate, W_up_q, scales_up).
+X is CUDA float16 [1027,2048], the two contiguous signed int8 weights are [2048,2048],
+and the contiguous float16 scales are [2048,64]. For each weight element (n,k),
+dequantize as float16(int8_weight[n,k] * scale[n,k//32]). Compute two dot products
+with float32 accumulation from those rounded weights and X. Return contiguous
+float16 [1027,2048] as silu(gate) * up, with the activation and product in float32
+before the final cast. Use a single fused Triton kernel and never allocate global
+dequantized weights or full intermediate dot products. Handle uneven M and per-group
+scales, including zero scales, extreme signed weights, saturated gates and cancellation.
+Target an NVIDIA L4. Every output must be within 0.005 + 0.003 * abs(reference)
+of the FP32-accumulated reference cast to float16.

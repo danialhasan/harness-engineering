@@ -1,0 +1,42 @@
+{
+  "model_id": "claude-opus-5-5",
+  "phase": "phase1",
+  "task_id": "T5_l7_paged_kv_decode",
+  "tag": "turn1",
+  "started_utc": "2026-11-29T23:43:51Z",
+  "finished_utc": "2026-11-29T23:45:15Z",
+  "elapsed_s": 83.95,
+  "returncode": 0,
+  "argv": [
+    "claude",
+    "-p",
+    "--model",
+    "opus",
+    "--effort",
+    "high",
+    "--output-format",
+    "json",
+    "--no-session-persistence",
+    "--setting-sources",
+    "",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}"
+  ],
+  "prompt_via": "stdin",
+  "sha256": {
+    "prompt.txt": "7dd23b62b45f42664a157834d003b777cb6af8bb4c7317753e23ea7c5cc49afe",
+    "stdout.txt": "3bb2b121dfe1eebc776b811f64e43e1fc1bade1d7934f6cf1339e4b3d2fc56f2",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response.txt": "f482d28d0256ad1a54d5457efdcf095d32c57fa722891b1412903d21ee8db9ea",
+    "candidate.py": "40454b2a63c8f94a0d0ec49d676d7ffae1b2fe20367ad6312da98ef337b72996"
+  },
+  "extracted": true,
+  "classification": {
+    "parse_ok": true,
+    "has_model_new": true,
+    "kernel_kind": "triton"
+  }
+}

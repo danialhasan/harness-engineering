@@ -7,4 +7,8 @@ __pycache__/
 *.egg-info/
 results/*.tmp.json
 .harness_runs/
+.scratch/
+**/.scratch/
+rl_env/.cache/
+experiments/roofline-frontier/results/staging/
 .DS_Store

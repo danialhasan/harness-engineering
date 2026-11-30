@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-4-argon-high",
+  "phase": "phase1",
+  "task_id": "T5_l7_paged_kv_decode",
+  "tag": "turn1",
+  "started_utc": "2026-11-29T23:47:02Z",
+  "finished_utc": "2026-11-29T23:47:02Z",
+  "returncode": 0,
+  "runner": "antigravity_swarm_native",
+  "prompt_via": "swarm_prompt_file_blind",
+  "sha256": {
+    "prompt.txt": "7dd23b62b45f42664a157834d003b777cb6af8bb4c7317753e23ea7c5cc49afe",
+    "candidate.py": "3420af7416266db4f06453c59bd0731be7d7bd93abec23bbd72ada995a5878ab"
+  },
+  "extracted": true,
+  "classification": {
+    "parse_ok": true,
+    "has_model_new": true,
+    "kernel_kind": "triton"
+  }
+}

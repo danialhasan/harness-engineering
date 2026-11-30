@@ -1,0 +1,30 @@
+{
+  "gpu_name": "NVIDIA L4",
+  "total_memory_gb": 23.65915136,
+  "sm_count": 58,
+  "compute_capability": "8.9",
+  "l2_cache_mb": 48.0,
+  "spec_key": "L4",
+  "spec": {
+    "key": "L4",
+    "bf16_tflops": 121.0,
+    "fp16_tflops": 121.0,
+    "tf32_tflops": 60.5,
+    "fp32_tflops": 30.3,
+    "hbm_gbs": 300.0
+  },
+  "empirical_hbm_gbs": 230.6083166559526,
+  "empirical_tflops": {
+    "bf16": 59.960452770561595,
+    "fp16": 56.596132085949854,
+    "tf32": 26.356607381679513,
+    "fp32": 10.39173715929048
+  },
+  "copy_bytes": 1073741824,
+  "gemm_n": 8192,
+  "torch_version": "2.14.1+cu130",
+  "cuda_version": "13.0",
+  "nvidia_smi": "name, driver_version, clocks.max.sm [MHz], clocks.max.memory [MHz], power.limit [W], memory.total [MiB]\nNVIDIA L4, 580.82.07, 2040 MHz, 6251 MHz, 72.00 W, 23034 MiB",
+  "sync_gap_ms": 0.02531849991373747,
+  "measured_utc": "2026-11-30T02:39:09Z"
+}

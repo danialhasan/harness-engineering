@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-4-carbon-high",
+  "phase": "phase1",
+  "task_id": "T3_kbv_l3_48",
+  "tag": "turn1",
+  "started_utc": "2026-11-29T23:47:02Z",
+  "finished_utc": "2026-11-29T23:47:02Z",
+  "returncode": 0,
+  "runner": "antigravity_swarm_native",
+  "prompt_via": "swarm_prompt_file_blind",
+  "sha256": {
+    "prompt.txt": "51b878faa1d4d2d901d3e13aec8702fd7870f016587f975b7d1115dcdfdeb8fa",
+    "candidate.py": "31a34e4f88abf22836d11987fd4dbc5cfbf5977b3abbcb06ec797efe6605192e"
+  },
+  "extracted": true,
+  "classification": {
+    "parse_ok": true,
+    "has_model_new": true,
+    "kernel_kind": "triton"
+  }
+}

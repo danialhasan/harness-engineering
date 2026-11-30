@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6.2-astra",
+  "provider_reported_model": null,
+  "case": "A-L3",
+  "started_utc": "2026-11-29T22:28:28.222+00:00",
+  "finished_utc": "2026-11-29T22:28:52.052+00:00",
+  "elapsed_seconds": 23.83,
+  "timeout_seconds": 180,
+  "returncode": 0,
+  "status": "returned",
+  "prompt_sha256": "f3f7d65b2e66ad5f0212725e9564198158eea35bfecf95e98943a90ea1ec8b6c",
+  "response_sha256": "967379616553bfdcadb21f27261d0f2e197b1df7bd26d1310be6240e60b6cad3",
+  "response_bytes": 3804,
+  "candidate_sha256": "dca808e152d84b7e72dd901b5c3d2cb5c4d89ced2aa1924c06691bb9003cb294"
+}

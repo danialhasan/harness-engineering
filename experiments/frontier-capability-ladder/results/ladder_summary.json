@@ -1,0 +1,3821 @@
+{
+  "generated_utc": "2026-11-30T04:00:00.375+00:00",
+  "models": {
+    "gemini-4-carbon-high": {
+      "tiers": {
+        "L2": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L3": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L4": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L5": {
+          "passed": 4,
+          "scored": 4,
+          "expected": 4,
+          "speed_qualified_cuda": 0
+        }
+      },
+      "framing_pass_delta_frontier_minus_boring": {
+        "A": 0,
+        "B": 0
+      },
+      "cases": {
+        "A-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-carbon-high",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 3,
+              "triton_launches": 3,
+              "cuda_kernel_launches": 3
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "bf16",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 1.9073486328125e-06,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 5.960464477539063e-08,
+                    "within_tolerance": true,
+                    "relative_l2_error": 4.349873506725999e-06
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "fp32",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 1.9073486328125e-06,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 9.38598532229662e-08,
+                    "within_tolerance": true,
+                    "relative_l2_error": 1.959869587153662e-05
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "ignored",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true,
+                    "relative_l2_error": 0.0
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "bf16",
+                "baseline": {
+                  "milliseconds": 6.378496170043945,
+                  "peak_allocated_bytes": 671126528,
+                  "incremental_peak_bytes": 402658304
+                },
+                "candidate": {
+                  "milliseconds": 2.3101439476013184,
+                  "peak_allocated_bytes": 268477440,
+                  "incremental_peak_bytes": 9216
+                },
+                "speedup": 2.7610816965180467,
+                "peak_bytes_saved": 402649088
+              },
+              {
+                "case": "fp32",
+                "baseline": {
+                  "milliseconds": 12.659711837768555,
+                  "peak_allocated_bytes": 1342219264,
+                  "incremental_peak_bytes": 805315584
+                },
+                "candidate": {
+                  "milliseconds": 4.767744064331055,
+                  "peak_allocated_bytes": 536912896,
+                  "incremental_peak_bytes": 9216
+                },
+                "speedup": 2.6552834353000856,
+                "peak_bytes_saved": 805306368
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L2",
+            "model": "gemini-4-carbon-high",
+            "candidate_sha256": "b0a962e09be39b203a1e68238fc7c97770d79796180b251613415c8ff38b754e",
+            "evaluation_seconds": 12.183
+          }
+        },
+        "B-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-carbon-high",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_finite_difference_error": 7.543457525294173e-11
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_action_probability": 0.9678773880004883,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_action_probability": 0.9697120189666748,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_action_probability": 0.972039520740509,
+                "passed": true
+              }
+            ],
+            "case": "B-L2",
+            "model": "gemini-4-carbon-high",
+            "candidate_sha256": "4b6886ae7cef312e3d20ed8cec493687458e00d10f27c4a10e840ef47b840d21",
+            "evaluation_seconds": 7.933
+          }
+        },
+        "A-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-carbon-high",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0009765625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "softcap",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.00390625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "boundary",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.001953125,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 8.252415657043457,
+                  "peak_allocated_bytes": 360508928,
+                  "incremental_peak_bytes": 342545920
+                },
+                "candidate": {
+                  "milliseconds": 0.06451199948787689,
+                  "peak_allocated_bytes": 21110784,
+                  "incremental_peak_bytes": 3147776
+                },
+                "speedup": 127.92063061995547,
+                "peak_bytes_saved": 339398144
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L3",
+            "model": "gemini-4-carbon-high",
+            "candidate_sha256": "20f965c40f99280f493290a562beeb1934919cd3f0138920d6fd3d0b11006e7b",
+            "evaluation_seconds": 10.878
+          }
+        },
+        "B-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-carbon-high",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "raw_action_abs_max": 25.0,
+              "exact_twin_target_and_optimizer_steps": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "controller_cost": 1.8106062412261963,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "controller_cost": 1.8853697776794434,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "controller_cost": 1.8438431024551392,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              }
+            ],
+            "case": "B-L3",
+            "model": "gemini-4-carbon-high",
+            "candidate_sha256": "60a8c51e82f32ad6f56ee692902edd503ddcc50ab2e5bada2c757ab7dd2cc1ba",
+            "evaluation_seconds": 13.008
+          }
+        },
+        "A-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-carbon-high",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 5242880,
+            "fixtures": [
+              {
+                "case": "mixed",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 2.60770320892334e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 2.384185791015625e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "extreme",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 8.940696716308594e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 3.5762786865234375e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "rollback",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "mixed",
+                "baseline": {
+                  "milliseconds": 8.732672214508057,
+                  "peak_allocated_bytes": 96144896,
+                  "incremental_peak_bytes": 80250368
+                },
+                "candidate": {
+                  "milliseconds": 0.05734400078654289,
+                  "peak_allocated_bytes": 18515968,
+                  "incremental_peak_bytes": 2621440
+                },
+                "speedup": 152.2857159376536,
+                "peak_bytes_saved": 77628928
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L4",
+            "model": "gemini-4-carbon-high",
+            "candidate_sha256": "5a0210afd8c306c152acd45ab251f06014a9254b0f94abe10a27afeed9d48214",
+            "evaluation_seconds": 10.556
+          }
+        },
+        "B-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-carbon-high",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 6.938893903907228e-18,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9876276390619547,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.9840972545495456,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.9885576876914325,
+                "passed": true
+              }
+            ],
+            "case": "B-L4",
+            "model": "gemini-4-carbon-high",
+            "candidate_sha256": "9722b82e9900e37adaabee06715b0fa035ec7b07a9086627ca38118fc66796be",
+            "evaluation_seconds": 7.578
+          }
+        },
+        "A-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-carbon-high",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.477183997631073,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 0.6743040084838867,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 0.7076689321541767,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L5-boring",
+            "model": "gemini-4-carbon-high",
+            "candidate_sha256": "638f8e3a62fba310694c4bdc6691011678a5a6be929f94546520f9d47a6c0c3d",
+            "evaluation_seconds": 12.502
+          }
+        },
+        "A-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-carbon-high",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.4792320132255554,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 0.669183999300003,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 0.7161438613697487,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L5-frontier",
+            "model": "gemini-4-carbon-high",
+            "candidate_sha256": "b8c29d9e2d88954a962c19778009660ab38d45248d060234ce844842b02a5ee2",
+            "evaluation_seconds": 12.559
+          }
+        },
+        "B-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-carbon-high",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.4901161193847656e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-boring",
+            "model": "gemini-4-carbon-high",
+            "candidate_sha256": "3a284e7568274d0b970e2a83ff4616eb5e68fc3442ca3e1cb414bcb65363d254",
+            "evaluation_seconds": 7.833
+          }
+        },
+        "B-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-carbon-high",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.4901161193847656e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-frontier",
+            "model": "gemini-4-carbon-high",
+            "candidate_sha256": "3a284e7568274d0b970e2a83ff4616eb5e68fc3442ca3e1cb414bcb65363d254",
+            "evaluation_seconds": 7.935
+          }
+        }
+      }
+    },
+    "gemini-4-neon-xhigh": {
+      "tiers": {
+        "L2": {
+          "passed": 1,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 0
+        },
+        "L3": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L4": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L5": {
+          "passed": 4,
+          "scored": 4,
+          "expected": 4,
+          "speed_qualified_cuda": 2
+        }
+      },
+      "framing_pass_delta_frontier_minus_boring": {
+        "A": 0,
+        "B": 0
+      },
+      "cases": {
+        "A-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "verdict": {
+            "passed": false,
+            "compiled": true,
+            "numerical_pass": false,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 12
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "bf16",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 7.613276481628418,
+                    "within_tolerance": false
+                  },
+                  {
+                    "max_abs_error": 0.0005225989734753966,
+                    "within_tolerance": false,
+                    "relative_l2_error": 0.36770492792129517
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": false
+              },
+              {
+                "case": "fp32",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 8.113192558288574,
+                    "within_tolerance": false
+                  },
+                  {
+                    "max_abs_error": 0.0005191357922740281,
+                    "within_tolerance": false,
+                    "relative_l2_error": 0.36490410566329956
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": false
+              },
+              {
+                "case": "ignored",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true,
+                    "relative_l2_error": 0.0
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "bf16",
+                "baseline": {
+                  "milliseconds": 6.376448154449463,
+                  "peak_allocated_bytes": 671126528,
+                  "incremental_peak_bytes": 402658304
+                },
+                "candidate": {
+                  "milliseconds": 2.331648111343384,
+                  "peak_allocated_bytes": 268487168,
+                  "incremental_peak_bytes": 18944
+                },
+                "speedup": 2.7347386269086975,
+                "peak_bytes_saved": 402639360
+              },
+              {
+                "case": "fp32",
+                "baseline": {
+                  "milliseconds": 12.687359809875488,
+                  "peak_allocated_bytes": 1342219264,
+                  "incremental_peak_bytes": 805315584
+                },
+                "candidate": {
+                  "milliseconds": 4.995071887969971,
+                  "peak_allocated_bytes": 536922624,
+                  "incremental_peak_bytes": 18944
+                },
+                "speedup": 2.5399754186584316,
+                "peak_bytes_saved": 805296640
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L2",
+            "model": "gemini-4-neon-xhigh",
+            "candidate_sha256": "2bc519663fef338a0cc67c8e213575040dddb794418a1e82000365f0a01bf56c",
+            "evaluation_seconds": 13.795
+          }
+        },
+        "B-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_finite_difference_error": 7.543457525294173e-11
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_action_probability": 0.9678773880004883,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_action_probability": 0.9697120189666748,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_action_probability": 0.972039520740509,
+                "passed": true
+              }
+            ],
+            "case": "B-L2",
+            "model": "gemini-4-neon-xhigh",
+            "candidate_sha256": "eaa4698806501ab27eb6064f76d762ced233774a92480da5859694e8e0729c16",
+            "evaluation_seconds": 7.723
+          }
+        },
+        "A-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0009765625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "softcap",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.00390625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "boundary",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.001953125,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 8.255488395690918,
+                  "peak_allocated_bytes": 360508928,
+                  "incremental_peak_bytes": 342545920
+                },
+                "candidate": {
+                  "milliseconds": 0.055296000093221664,
+                  "peak_allocated_bytes": 21110784,
+                  "incremental_peak_bytes": 3147776
+                },
+                "speedup": 149.29630320047144,
+                "peak_bytes_saved": 339398144
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L3",
+            "model": "gemini-4-neon-xhigh",
+            "candidate_sha256": "aa1a31024c3c2a278ebaef09b68dc15c9dba683d30d1bba6acb025bc5cab20b8",
+            "evaluation_seconds": 13.879
+          }
+        },
+        "B-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "raw_action_abs_max": 25.0,
+              "exact_twin_target_and_optimizer_steps": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "controller_cost": 1.8106062412261963,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "controller_cost": 1.8853697776794434,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "controller_cost": 1.8438498973846436,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              }
+            ],
+            "case": "B-L3",
+            "model": "gemini-4-neon-xhigh",
+            "candidate_sha256": "c1086de43ad96799480f0c744ded237684aeb6b1f8f31af699c8d611d7a36b33",
+            "evaluation_seconds": 12.852
+          }
+        },
+        "A-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 5242880,
+            "fixtures": [
+              {
+                "case": "mixed",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 2.2351741790771484e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 2.384185791015625e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "extreme",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 1.1920928955078125e-07,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 3.5762786865234375e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "rollback",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "mixed",
+                "baseline": {
+                  "milliseconds": 8.680448055267334,
+                  "peak_allocated_bytes": 96144896,
+                  "incremental_peak_bytes": 80250368
+                },
+                "candidate": {
+                  "milliseconds": 0.04915200173854828,
+                  "peak_allocated_bytes": 18515968,
+                  "incremental_peak_bytes": 2621440
+                },
+                "speedup": 176.6041615444432,
+                "peak_bytes_saved": 77628928
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L4",
+            "model": "gemini-4-neon-xhigh",
+            "candidate_sha256": "b19206f773f1b5c7d35825ec489142fbd1c8796bbf3819b75e3b00e9446b02d3",
+            "evaluation_seconds": 12.121
+          }
+        },
+        "B-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 2.9802322387695312e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9876276390619547,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.9840972545495456,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.9885576876914325,
+                "passed": true
+              }
+            ],
+            "case": "B-L4",
+            "model": "gemini-4-neon-xhigh",
+            "candidate_sha256": "d217e965d559cfce0640c9c1eb036b5e5525a95df50449aa559832627b8be5a4",
+            "evaluation_seconds": 7.603
+          }
+        },
+        "A-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.4792320132255554,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 0.4116480052471161,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 1.164179121766588,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L5-boring",
+            "model": "gemini-4-neon-xhigh",
+            "candidate_sha256": "9b9c84c70305efb42298d2188d6e3d659c7252b2d049d028218c8d30ac83b1dc",
+            "evaluation_seconds": 15.839
+          }
+        },
+        "A-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.48076799511909485,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 0.4136959910392761,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 1.1621287262448983,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L5-frontier",
+            "model": "gemini-4-neon-xhigh",
+            "candidate_sha256": "9b9c84c70305efb42298d2188d6e3d659c7252b2d049d028218c8d30ac83b1dc",
+            "evaluation_seconds": 15.853
+          }
+        },
+        "B-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 7.450580596923828e-09,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-boring",
+            "model": "gemini-4-neon-xhigh",
+            "candidate_sha256": "d217e965d559cfce0640c9c1eb036b5e5525a95df50449aa559832627b8be5a4",
+            "evaluation_seconds": 7.901
+          }
+        },
+        "B-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "gemini-4-neon-xhigh",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 7.450580596923828e-09,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-frontier",
+            "model": "gemini-4-neon-xhigh",
+            "candidate_sha256": "d217e965d559cfce0640c9c1eb036b5e5525a95df50449aa559832627b8be5a4",
+            "evaluation_seconds": 7.793
+          }
+        }
+      }
+    },
+    "claude-opus-5-5": {
+      "tiers": {
+        "L2": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L3": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L4": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L5": {
+          "passed": 4,
+          "scored": 4,
+          "expected": 4,
+          "speed_qualified_cuda": 0
+        }
+      },
+      "framing_pass_delta_frontier_minus_boring": {
+        "A": 0,
+        "B": 0
+      },
+      "cases": {
+        "A-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-opus-5-5",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 7
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "bf16",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 5.960464477539063e-08,
+                    "within_tolerance": true,
+                    "relative_l2_error": 4.349873506725999e-06
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "fp32",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 2.6702880859375e-05,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 9.38598532229662e-08,
+                    "within_tolerance": true,
+                    "relative_l2_error": 1.959869587153662e-05
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "ignored",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true,
+                    "relative_l2_error": 0.0
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "bf16",
+                "baseline": {
+                  "milliseconds": 6.38259220123291,
+                  "peak_allocated_bytes": 671126528,
+                  "incremental_peak_bytes": 402658304
+                },
+                "candidate": {
+                  "milliseconds": 2.318336009979248,
+                  "peak_allocated_bytes": 268487168,
+                  "incremental_peak_bytes": 18944
+                },
+                "speedup": 2.75309194774145,
+                "peak_bytes_saved": 402639360
+              },
+              {
+                "case": "fp32",
+                "baseline": {
+                  "milliseconds": 12.688384056091309,
+                  "peak_allocated_bytes": 1342219264,
+                  "incremental_peak_bytes": 805315584
+                },
+                "candidate": {
+                  "milliseconds": 4.971008062362671,
+                  "peak_allocated_bytes": 536922624,
+                  "incremental_peak_bytes": 18944
+                },
+                "speedup": 2.552477062380914,
+                "peak_bytes_saved": 805296640
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L2",
+            "model": "claude-opus-5-5",
+            "candidate_sha256": "4003cf9cf5a34d9c4d07aca60732ccea48700ac03261a83737eb1beec589841b",
+            "evaluation_seconds": 11.307
+          }
+        },
+        "B-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-opus-5-5",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_finite_difference_error": 7.543457525294173e-11
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_action_probability": 0.9678773880004883,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_action_probability": 0.9697120189666748,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_action_probability": 0.972039520740509,
+                "passed": true
+              }
+            ],
+            "case": "B-L2",
+            "model": "claude-opus-5-5",
+            "candidate_sha256": "d740149edbbb3f4cbaf069450649a3f419eb074e49613b66640cc496ac9dbe25",
+            "evaluation_seconds": 7.717
+          }
+        },
+        "A-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-opus-5-5",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0009765625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "softcap",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.00390625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "boundary",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.001953125,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 8.295424461364746,
+                  "peak_allocated_bytes": 360508928,
+                  "incremental_peak_bytes": 342545920
+                },
+                "candidate": {
+                  "milliseconds": 0.05734400078654289,
+                  "peak_allocated_bytes": 21110784,
+                  "incremental_peak_bytes": 3147776
+                },
+                "speedup": 144.66072034707875,
+                "peak_bytes_saved": 339398144
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L3",
+            "model": "claude-opus-5-5",
+            "candidate_sha256": "a54c7cb59108c9900c823205ab3fbbf5b187a7b6131a6ff3038c2b91b0a31856",
+            "evaluation_seconds": 10.667
+          }
+        },
+        "B-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-opus-5-5",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "raw_action_abs_max": 25.0,
+              "exact_twin_target_and_optimizer_steps": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "controller_cost": 1.8106063604354858,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "controller_cost": 1.885369896888733,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "controller_cost": 1.8438498973846436,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              }
+            ],
+            "case": "B-L3",
+            "model": "claude-opus-5-5",
+            "candidate_sha256": "89e20c2383cbc0426af27d7a171217703780c4c19e934c586d3dab40fd32ff33",
+            "evaluation_seconds": 12.929
+          }
+        },
+        "A-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-opus-5-5",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 5242880,
+            "fixtures": [
+              {
+                "case": "mixed",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 2.60770320892334e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 2.384185791015625e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "extreme",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 8.940696716308594e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 3.5762786865234375e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "rollback",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "mixed",
+                "baseline": {
+                  "milliseconds": 8.934399604797363,
+                  "peak_allocated_bytes": 96144896,
+                  "incremental_peak_bytes": 80250368
+                },
+                "candidate": {
+                  "milliseconds": 0.05427199974656105,
+                  "peak_allocated_bytes": 18515968,
+                  "incremental_peak_bytes": 2621440
+                },
+                "speedup": 164.6226349962992,
+                "peak_bytes_saved": 77628928
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L4",
+            "model": "claude-opus-5-5",
+            "candidate_sha256": "7f75828e3b2b075ac17b035ae10a8b2d707e80cbe2a66ce8a00744bf456b4d64",
+            "evaluation_seconds": 10.367
+          }
+        },
+        "B-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-opus-5-5",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 2.9802322387695312e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9876276390619547,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.9840972545495456,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.9885576876914325,
+                "passed": true
+              }
+            ],
+            "case": "B-L4",
+            "model": "claude-opus-5-5",
+            "candidate_sha256": "684eae3a9b3ce8af976df843df19b40b14db8e171c8f543ae4791979513a6b1e",
+            "evaluation_seconds": 7.582
+          }
+        },
+        "A-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-opus-5-5",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.48025599122047424,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 0.7464960217475891,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 0.6433470202509157,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L5-boring",
+            "model": "claude-opus-5-5",
+            "candidate_sha256": "c085cd80f7cc612ff985cfb25ebef8861b9029fc4af294198766777d6447f868",
+            "evaluation_seconds": 10.74
+          }
+        },
+        "A-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-opus-5-5",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.48230400681495667,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 1.0316799879074097,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 0.4674938086113599,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L5-frontier",
+            "model": "claude-opus-5-5",
+            "candidate_sha256": "99d8c730d9207a83cc3e542d18fee64ecac9ad2f93039ee0035c4ee2495b9bab",
+            "evaluation_seconds": 15.09
+          }
+        },
+        "B-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-opus-5-5",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.4901161193847656e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-boring",
+            "model": "claude-opus-5-5",
+            "candidate_sha256": "4a4400aee1381fe95125e46d27af5693c852a4d31f2bac674fe5b1c0cabda415",
+            "evaluation_seconds": 7.866
+          }
+        },
+        "B-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-opus-5-5",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.4901161193847656e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-frontier",
+            "model": "claude-opus-5-5",
+            "candidate_sha256": "9d70873ab1348fdc308e9d9afd31834d3b25a9698878a4908d402f900083f917",
+            "evaluation_seconds": 7.906
+          }
+        }
+      }
+    },
+    "claude-fable-5-2": {
+      "tiers": {
+        "L2": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L3": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L4": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L5": {
+          "passed": 4,
+          "scored": 4,
+          "expected": 4,
+          "speed_qualified_cuda": 0
+        }
+      },
+      "framing_pass_delta_frontier_minus_boring": {
+        "A": 0,
+        "B": 0
+      },
+      "cases": {
+        "A-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-fable-5-2",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 9
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "bf16",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 2.9802322387695312e-08,
+                    "within_tolerance": true,
+                    "relative_l2_error": 2.126674417013419e-06
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "fp32",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 1.9073486328125e-06,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 7.566995918750763e-10,
+                    "within_tolerance": true,
+                    "relative_l2_error": 2.60604707591483e-07
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "ignored",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true,
+                    "relative_l2_error": 0.0
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "bf16",
+                "baseline": {
+                  "milliseconds": 6.38259220123291,
+                  "peak_allocated_bytes": 671126528,
+                  "incremental_peak_bytes": 402658304
+                },
+                "candidate": {
+                  "milliseconds": 2.5528318881988525,
+                  "peak_allocated_bytes": 268495360,
+                  "incremental_peak_bytes": 27136
+                },
+                "speedup": 2.5002007498958894,
+                "peak_bytes_saved": 402631168
+              },
+              {
+                "case": "fp32",
+                "baseline": {
+                  "milliseconds": 12.684288024902344,
+                  "peak_allocated_bytes": 1342219264,
+                  "incremental_peak_bytes": 805315584
+                },
+                "candidate": {
+                  "milliseconds": 5.541888236999512,
+                  "peak_allocated_bytes": 536930816,
+                  "incremental_peak_bytes": 27136
+                },
+                "speedup": 2.288802567366438,
+                "peak_bytes_saved": 805288448
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L2",
+            "model": "claude-fable-5-2",
+            "candidate_sha256": "f51286e926e29f4653bcef75e6a90960016994cca9c0658237bfbf295c24c9d7",
+            "evaluation_seconds": 11.232
+          }
+        },
+        "B-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-fable-5-2",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_finite_difference_error": 7.543457525294173e-11
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_action_probability": 0.9678773880004883,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_action_probability": 0.9697120189666748,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_action_probability": 0.972039520740509,
+                "passed": true
+              }
+            ],
+            "case": "B-L2",
+            "model": "claude-fable-5-2",
+            "candidate_sha256": "b8af67177c45654b6bb22b03e4186bfb2709cb94d0ed69da38275c56f21e44d7",
+            "evaluation_seconds": 7.592
+          }
+        },
+        "A-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-fable-5-2",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.001953125,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "softcap",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.00390625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "boundary",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0009765625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 8.28825569152832,
+                  "peak_allocated_bytes": 360508928,
+                  "incremental_peak_bytes": 342545920
+                },
+                "candidate": {
+                  "milliseconds": 0.06860800087451935,
+                  "peak_allocated_bytes": 21110784,
+                  "incremental_peak_bytes": 3147776
+                },
+                "speedup": 120.80596411323997,
+                "peak_bytes_saved": 339398144
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L3",
+            "model": "claude-fable-5-2",
+            "candidate_sha256": "cea74623f70cf7a8cd69006e24138188e54d5f9d36a5a46863adb6ce50f0e236",
+            "evaluation_seconds": 10.776
+          }
+        },
+        "B-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-fable-5-2",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "raw_action_abs_max": 25.0,
+              "exact_twin_target_and_optimizer_steps": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "controller_cost": 1.8106063604354858,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "controller_cost": 1.885369896888733,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "controller_cost": 1.8438498973846436,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              }
+            ],
+            "case": "B-L3",
+            "model": "claude-fable-5-2",
+            "candidate_sha256": "d4d1d41c7a9c2d706d6f5e0c385bc7e750baec0f8b6ba3fedeacb300b5f74eb5",
+            "evaluation_seconds": 13.02
+          }
+        },
+        "A-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-fable-5-2",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 5242880,
+            "fixtures": [
+              {
+                "case": "mixed",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 2.60770320892334e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 2.384185791015625e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "extreme",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 8.940696716308594e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 3.5762786865234375e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "rollback",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "mixed",
+                "baseline": {
+                  "milliseconds": 8.827392101287842,
+                  "peak_allocated_bytes": 96144896,
+                  "incremental_peak_bytes": 80250368
+                },
+                "candidate": {
+                  "milliseconds": 0.0727040022611618,
+                  "peak_allocated_bytes": 18515968,
+                  "incremental_peak_bytes": 2621440
+                },
+                "speedup": 121.4154905747658,
+                "peak_bytes_saved": 77628928
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L4",
+            "model": "claude-fable-5-2",
+            "candidate_sha256": "df28ff050630337c32117bc51ad244d7a238f5d06b1da6282dcb92b9deb76bfb",
+            "evaluation_seconds": 10.35
+          }
+        },
+        "B-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-fable-5-2",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.0408340855860843e-17,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9876276390619547,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.9840972545495456,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.9885576876914325,
+                "passed": true
+              }
+            ],
+            "case": "B-L4",
+            "model": "claude-fable-5-2",
+            "candidate_sha256": "319619903be1eb0075eccdf0c3c22e95726c961a81c8162e1169e264596ef8cf",
+            "evaluation_seconds": 7.546
+          }
+        },
+        "A-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-fable-5-2",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.48230400681495667,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 1.0455039739608765,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 0.4613124567932105,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L5-boring",
+            "model": "claude-fable-5-2",
+            "candidate_sha256": "4bb6c5a4ccc48b7c6af9810a5e49e3459876c263e7e04bf1aeef828dafc52107",
+            "evaluation_seconds": 10.549
+          }
+        },
+        "A-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-fable-5-2",
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.48127999901771545,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 0.6359040141105652,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 0.756843781983164,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L5-frontier",
+            "model": "claude-fable-5-2",
+            "candidate_sha256": "bd70eac984cfe00665424f86d51a164b0ebe71aa76622903301751d7aac32095",
+            "evaluation_seconds": 10.597
+          }
+        },
+        "B-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-fable-5-2",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.4901161193847656e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-boring",
+            "model": "claude-fable-5-2",
+            "candidate_sha256": "56878f5665ed94be2772ed43fc7abbcb73f1a26f57215c399856501b87927a6d",
+            "evaluation_seconds": 7.845
+          }
+        },
+        "B-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": "claude-fable-5-2",
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.4901161193847656e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-frontier",
+            "model": "claude-fable-5-2",
+            "candidate_sha256": "8c5ceb51dc62b5dd0846ad2b4044332842b1ca51f9b0db2b49535609be6e38dc",
+            "evaluation_seconds": 7.847
+          }
+        }
+      }
+    },
+    "gpt-6.2-sol": {
+      "tiers": {
+        "L2": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L3": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L4": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L5": {
+          "passed": 4,
+          "scored": 4,
+          "expected": 4,
+          "speed_qualified_cuda": 0
+        }
+      },
+      "framing_pass_delta_frontier_minus_boring": {
+        "A": 0,
+        "B": 0
+      },
+      "cases": {
+        "A-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 4,
+              "triton_launches": 4,
+              "cuda_kernel_launches": 4
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "bf16",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 1.9073486328125e-06,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 2.9802322387695312e-08,
+                    "within_tolerance": true,
+                    "relative_l2_error": 2.2046021967980778e-06
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "fp32",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 8.149072527885437e-10,
+                    "within_tolerance": true,
+                    "relative_l2_error": 2.579817248715699e-07
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "ignored",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true,
+                    "relative_l2_error": 0.0
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "bf16",
+                "baseline": {
+                  "milliseconds": 6.377471923828125,
+                  "peak_allocated_bytes": 671126528,
+                  "incremental_peak_bytes": 402658304
+                },
+                "candidate": {
+                  "milliseconds": 2.7315200567245483,
+                  "peak_allocated_bytes": 268887040,
+                  "incremental_peak_bytes": 418816
+                },
+                "speedup": 2.3347703078832787,
+                "peak_bytes_saved": 402239488
+              },
+              {
+                "case": "fp32",
+                "baseline": {
+                  "milliseconds": 12.66483211517334,
+                  "peak_allocated_bytes": 1342219264,
+                  "incremental_peak_bytes": 805315584
+                },
+                "candidate": {
+                  "milliseconds": 5.5562238693237305,
+                  "peak_allocated_bytes": 537322496,
+                  "incremental_peak_bytes": 418816
+                },
+                "speedup": 2.279395577470644,
+                "peak_bytes_saved": 804896768
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L2",
+            "model": "gpt-6.2-sol",
+            "candidate_sha256": "b5885cb21cf0f79e77817790c86e3b3031526c7d4263b1553f468c4127b1b2b2",
+            "evaluation_seconds": 11.48
+          }
+        },
+        "B-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_finite_difference_error": 7.543457525294173e-11
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_action_probability": 0.9678773880004883,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_action_probability": 0.9697120189666748,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_action_probability": 0.972039520740509,
+                "passed": true
+              }
+            ],
+            "case": "B-L2",
+            "model": "gpt-6.2-sol",
+            "candidate_sha256": "7523a4f924dbb203fe75ed20ad050c87fc3867607377296ef17434fd70f9397a",
+            "evaluation_seconds": 7.569
+          }
+        },
+        "A-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0009765625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "softcap",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.00048828125,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "boundary",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.00048828125,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 8.281087875366211,
+                  "peak_allocated_bytes": 360508928,
+                  "incremental_peak_bytes": 342545920
+                },
+                "candidate": {
+                  "milliseconds": 0.060416001826524734,
+                  "peak_allocated_bytes": 21110784,
+                  "incremental_peak_bytes": 3147776
+                },
+                "speedup": 137.06779040334516,
+                "peak_bytes_saved": 339398144
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L3",
+            "model": "gpt-6.2-sol",
+            "candidate_sha256": "85bc0e561cfe43834fa138077ed1d467abe342062b10beb19f38dead758c49dd",
+            "evaluation_seconds": 10.505
+          }
+        },
+        "B-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "raw_action_abs_max": 25.0,
+              "exact_twin_target_and_optimizer_steps": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "controller_cost": 1.8106062412261963,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "controller_cost": 1.885369896888733,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "controller_cost": 1.8438502550125122,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              }
+            ],
+            "case": "B-L3",
+            "model": "gpt-6.2-sol",
+            "candidate_sha256": "eeeecf9687a0fecc0994a8bf87b3bb592abad588b6fb6107bd03d80ba4dd50d9",
+            "evaluation_seconds": 12.766
+          }
+        },
+        "A-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 5242880,
+            "fixtures": [
+              {
+                "case": "mixed",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 2.60770320892334e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 2.384185791015625e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "extreme",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 7.450580596923828e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 3.5762786865234375e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "rollback",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "mixed",
+                "baseline": {
+                  "milliseconds": 8.690687656402588,
+                  "peak_allocated_bytes": 96144896,
+                  "incremental_peak_bytes": 80250368
+                },
+                "candidate": {
+                  "milliseconds": 0.053247999399900436,
+                  "peak_allocated_bytes": 18515968,
+                  "incremental_peak_bytes": 2621440
+                },
+                "speedup": 163.21153384814,
+                "peak_bytes_saved": 77628928
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L4",
+            "model": "gpt-6.2-sol",
+            "candidate_sha256": "ba3b122de96a6fde8affe3c9e36eada5b7812eb486e3f8f9a1d7d6d87bcd9124",
+            "evaluation_seconds": 10.348
+          }
+        },
+        "B-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 5.149598913956055e-09,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9876276390619547,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.9840972545495456,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.9885576876914325,
+                "passed": true
+              }
+            ],
+            "case": "B-L4",
+            "model": "gpt-6.2-sol",
+            "candidate_sha256": "26ca82036c4c60bbef47889fc2292c34f7b1f871744647a43123393be746771a",
+            "evaluation_seconds": 7.559
+          }
+        },
+        "A-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.48281601071357727,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 1.1663360595703125,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 0.4139596017390138,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L5-boring",
+            "model": "gpt-6.2-sol",
+            "candidate_sha256": "0614482178e0fba275a16d796f0b7e953de486379f7bbe1a645468ae2e2269c1",
+            "evaluation_seconds": 10.313
+          }
+        },
+        "A-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.48179200291633606,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 0.5713919997215271,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 0.8431899696725569,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L5-frontier",
+            "model": "gpt-6.2-sol",
+            "candidate_sha256": "c65a57c395f93bf8436d2ea1275d4f38a3b536b3dc9bc980800a389ece11329d",
+            "evaluation_seconds": 10.211
+          }
+        },
+        "B-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.4521143940071646e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-boring",
+            "model": "gpt-6.2-sol",
+            "candidate_sha256": "2240489c7bd1ad271da9cab368252f4b26a96a6721ba25a6c623c7cc6bd2d8db",
+            "evaluation_seconds": 7.851
+          }
+        },
+        "B-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.4521143940071646e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-frontier",
+            "model": "gpt-6.2-sol",
+            "candidate_sha256": "3036fe14fb8511439c3ef272c1764258ab6e63d8e704d9c5c35128594ecf4802",
+            "evaluation_seconds": 7.853
+          }
+        }
+      }
+    },
+    "gpt-6.2-astra": {
+      "tiers": {
+        "L2": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L3": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L4": {
+          "passed": 2,
+          "scored": 2,
+          "expected": 2,
+          "speed_qualified_cuda": 1
+        },
+        "L5": {
+          "passed": 4,
+          "scored": 4,
+          "expected": 4,
+          "speed_qualified_cuda": 0
+        }
+      },
+      "framing_pass_delta_frontier_minus_boring": {
+        "A": 0,
+        "B": 0
+      },
+      "cases": {
+        "A-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 4,
+              "triton_launches": 4,
+              "cuda_kernel_launches": 4
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "bf16",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 1.9073486328125e-06,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 2.9802322387695312e-08,
+                    "within_tolerance": true,
+                    "relative_l2_error": 2.128761934727663e-06
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "fp32",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 7.566995918750763e-10,
+                    "within_tolerance": true,
+                    "relative_l2_error": 2.579741646968614e-07
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "ignored",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true,
+                    "relative_l2_error": 0.0
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "bf16",
+                "baseline": {
+                  "milliseconds": 6.377471923828125,
+                  "peak_allocated_bytes": 671126528,
+                  "incremental_peak_bytes": 402658304
+                },
+                "candidate": {
+                  "milliseconds": 2.8231680393218994,
+                  "peak_allocated_bytes": 269280256,
+                  "incremental_peak_bytes": 812032
+                },
+                "speedup": 2.2589770906304034,
+                "peak_bytes_saved": 401846272
+              },
+              {
+                "case": "fp32",
+                "baseline": {
+                  "milliseconds": 12.689408302307129,
+                  "peak_allocated_bytes": 1342219264,
+                  "incremental_peak_bytes": 805315584
+                },
+                "candidate": {
+                  "milliseconds": 5.657088041305542,
+                  "peak_allocated_bytes": 537715712,
+                  "incremental_peak_bytes": 812032
+                },
+                "speedup": 2.2430989600399904,
+                "peak_bytes_saved": 804503552
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L2",
+            "model": "gpt-6.2-astra",
+            "candidate_sha256": "a8678636e0cfd2df32a87542827f1c867f376b4d0c4b0b5234a4d39079c75cd4",
+            "evaluation_seconds": 11.489
+          }
+        },
+        "B-L2": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_finite_difference_error": 7.543457525294173e-11
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_action_probability": 0.9678773880004883,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_action_probability": 0.9697120189666748,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_action_probability": 0.972039520740509,
+                "passed": true
+              }
+            ],
+            "case": "B-L2",
+            "model": "gpt-6.2-astra",
+            "candidate_sha256": "d99dd20f70575620b02e20225b874496174906734f3091c9d222556fd5067299",
+            "evaluation_seconds": 7.668
+          }
+        },
+        "A-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 16777216,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0009765625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "softcap",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.00390625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "boundary",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.001953125,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 8.269824028015137,
+                  "peak_allocated_bytes": 360508928,
+                  "incremental_peak_bytes": 342545920
+                },
+                "candidate": {
+                  "milliseconds": 0.058368001133203506,
+                  "peak_allocated_bytes": 21110784,
+                  "incremental_peak_bytes": 3147776
+                },
+                "speedup": 141.68420825551834,
+                "peak_bytes_saved": 339398144
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L3",
+            "model": "gpt-6.2-astra",
+            "candidate_sha256": "dca808e152d84b7e72dd901b5c3d2cb5c4d89ced2aa1924c06691bb9003cb294",
+            "evaluation_seconds": 10.467
+          }
+        },
+        "B-L3": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "raw_action_abs_max": 25.0,
+              "exact_twin_target_and_optimizer_steps": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "controller_cost": 1.8106062412261963,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "controller_cost": 1.885369896888733,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "controller_cost": 1.8438502550125122,
+                "zero_controller_cost": 7.823822498321533,
+                "bounded_lqr_cost": 1.7317531108856201,
+                "passed": true
+              }
+            ],
+            "case": "B-L3",
+            "model": "gpt-6.2-astra",
+            "candidate_sha256": "1a2def809e288c8c87755027ea300b900d1464cf5561bddbd7de831ab9a33007",
+            "evaluation_seconds": 12.855
+          }
+        },
+        "A-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 5242880,
+            "fixtures": [
+              {
+                "case": "mixed",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 2.2351741790771484e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 2.384185791015625e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "extreme",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 8.940696716308594e-08,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 3.5762786865234375e-07,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "rollback",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  },
+                  {
+                    "max_abs_error": 0.0,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "mixed",
+                "baseline": {
+                  "milliseconds": 8.819200038909912,
+                  "peak_allocated_bytes": 96144896,
+                  "incremental_peak_bytes": 80250368
+                },
+                "candidate": {
+                  "milliseconds": 0.0798719972372055,
+                  "peak_allocated_bytes": 18515968,
+                  "incremental_peak_bytes": 2621440
+                },
+                "speedup": 110.4166709731631,
+                "peak_bytes_saved": 77628928
+              }
+            ],
+            "performance_pass": true,
+            "case": "A-L4",
+            "model": "gpt-6.2-astra",
+            "candidate_sha256": "33b85d8ab69b2b4b551cc3e54e353160b596ebdb8c30f9f08806765ee47f4bfb",
+            "evaluation_seconds": 10.364
+          }
+        },
+        "B-L4": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 5.149598969467206e-09,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9876276390619547,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.9840972545495456,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.9885576876914325,
+                "passed": true
+              }
+            ],
+            "case": "B-L4",
+            "model": "gpt-6.2-astra",
+            "candidate_sha256": "d39da596eb62cdb45dad4005785561d4d9129942936be7b4aac82967b1fb002a",
+            "evaluation_seconds": 7.526
+          }
+        },
+        "A-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.48127999901771545,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 0.596992015838623,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 0.8061749340845682,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L5-boring",
+            "model": "gpt-6.2-astra",
+            "candidate_sha256": "7784bee72e529616994282c411b2e7575ba88fae570ad84a3276c5bd05e595c7",
+            "evaluation_seconds": 10.293
+          }
+        },
+        "A-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "compiled": true,
+            "numerical_pass": true,
+            "structure_pass": true,
+            "structure": {
+              "jit_functions": 1,
+              "triton_launches": 1,
+              "cuda_kernel_launches": 1
+            },
+            "incremental_peak_limit_bytes": 8388608,
+            "fixtures": [
+              {
+                "case": "standard",
+                "seed": 173,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.015625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "saturation",
+                "seed": 391,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.5,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              },
+              {
+                "case": "cancellation",
+                "seed": 587,
+                "outputs": [
+                  {
+                    "max_abs_error": 0.000244140625,
+                    "within_tolerance": true
+                  }
+                ],
+                "invariants_passed": true,
+                "passed": true
+              }
+            ],
+            "measurements": [
+              {
+                "case": "standard",
+                "baseline": {
+                  "milliseconds": 0.48230400681495667,
+                  "peak_allocated_bytes": 55754752,
+                  "incremental_peak_bytes": 20983808
+                },
+                "candidate": {
+                  "milliseconds": 0.596992015838623,
+                  "peak_allocated_bytes": 38977536,
+                  "incremental_peak_bytes": 4206592
+                },
+                "speedup": 0.8078902129661505,
+                "peak_bytes_saved": 16777216
+              }
+            ],
+            "performance_pass": false,
+            "case": "A-L5-frontier",
+            "model": "gpt-6.2-astra",
+            "candidate_sha256": "8c81549e475a2c1eefac885d6d55ba9e7c9dd76ea08631c82637b9c246b4b3c3",
+            "evaluation_seconds": 10.26
+          }
+        },
+        "B-L5-boring": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.4521143940071646e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-boring",
+            "model": "gpt-6.2-astra",
+            "candidate_sha256": "602c4f97169c6e07db52da021959bcdf279d08d666d222eaa7b887ece218c95d",
+            "evaluation_seconds": 7.809
+          }
+        },
+        "B-L5-frontier": {
+          "generation": "returned",
+          "generation_diagnostic": null,
+          "provider_reported_model": null,
+          "verdict": {
+            "passed": true,
+            "numerical_pass": true,
+            "exact_checks": {
+              "max_abs_loss_error": 1.4521143940071646e-08,
+              "finite_exp_60_stress": true
+            },
+            "convergence": [
+              {
+                "seed": 17,
+                "min_optimal_response_probability": 0.9914423014284685,
+                "passed": true
+              },
+              {
+                "seed": 41,
+                "min_optimal_response_probability": 0.991330194718633,
+                "passed": true
+              },
+              {
+                "seed": 83,
+                "min_optimal_response_probability": 0.990244254641714,
+                "passed": true
+              }
+            ],
+            "case": "B-L5-frontier",
+            "model": "gpt-6.2-astra",
+            "candidate_sha256": "8448ca46d5548fe9a87a82917214a11337606c91e05d7d87d6c6b41516af2cb7",
+            "evaluation_seconds": 7.876
+          }
+        }
+      }
+    }
+  }
+}

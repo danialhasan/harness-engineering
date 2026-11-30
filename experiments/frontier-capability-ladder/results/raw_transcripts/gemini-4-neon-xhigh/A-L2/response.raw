@@ -1,0 +1,7 @@
+{
+  "runner": "antigravity_swarm_native",
+  "model": "gemini-4-neon-xhigh",
+  "case": "A-L2",
+  "blind_prompt_sha256": "698b81304580e8086ce4074a58b745f315a5f2283d35de7d7f04701c6c8f8ab9",
+  "candidate_sha256": "2bc519663fef338a0cc67c8e213575040dddb794418a1e82000365f0a01bf56c"
+}

@@ -1,0 +1,21 @@
+Solve this standalone Python implementation task. Return one complete Python code block, with imports and the requested functions, no examples, prose, tools, file operations, or execution. The runtime has Python, math, PyTorch and Triton. Use only those dependencies. Do not use torch.compile, inline extensions, or external libraries. Preserve the exact callable interface.
+
+Implement tanh_gaussian_log_prob(mean, log_std, raw_action) and
+sac_update_step(actor, critic1, critic2, target1, target2, log_alpha,
+actor_opt, critic_opt, alpha_opt, batch, gamma=0.99, tau=0.005, target_entropy=None).
+actor(obs) returns (mean, log_std). Each critic(obs, action) returns a column [B,1].
+batch is (obs, action, reward, next_obs, terminated), reward and terminated shaped
+[B,1]; the latter is bool. log_alpha is a scalar leaf. critic_opt owns both critics.
+tanh_gaussian_log_prob returns [B,1], summing the normal log density minus
+2*(log(2)-u-softplus(-2*u)) across action coordinates, finite for raw u=+/-25.
+In each update sample next, then current raw actions with mean + exp(log_std)*randn_like(mean)
+(clamp actor-supplied log_std to [-20,2]). Compute detached next target
+reward + gamma*(~terminated)*(min(target1,target2) - detached_alpha * next_logp).
+Update both critics with the sum of their mean squared errors. With updated critics,
+optimize mean(detached_alpha*logp - min(critic1,critic2)) with no actor-step gradients
+into critics (retain the gradient through action). Optimize log_alpha with
+-mean(log_alpha * (logp + target_entropy).detach()), default target_entropy=-action_dim.
+Then Polyak-update targets by tau under no_grad. Do one step of each optimizer.
+Return a dict with detached scalar "critic_loss", "actor_loss", and "alpha_loss".
+Tests include exact one-step losses, optimizer parameter changes, gradient isolation,
+target updates and learning on a stochastic continuous-control linear system.

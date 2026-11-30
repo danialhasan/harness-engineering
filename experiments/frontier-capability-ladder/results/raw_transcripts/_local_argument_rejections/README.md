@@ -1,0 +1,1 @@
+These two archived groups contain local command-line argument rejections. The Gemini client rejected the argument syntax before attempting authentication or making a model request. The main checkpoint directory holds the actual 180-second attempts and any authentication rejections before submission.

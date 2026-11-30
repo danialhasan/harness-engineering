@@ -1,0 +1,21 @@
+{
+  "model_id": "gemini-4-hydrogen-xhigh",
+  "phase": "phase1",
+  "task_id": "T3_kbv_l3_48",
+  "tag": "turn1",
+  "started_utc": "2026-11-29T23:47:02Z",
+  "finished_utc": "2026-11-29T23:47:02Z",
+  "returncode": 0,
+  "runner": "antigravity_swarm_native",
+  "prompt_via": "swarm_prompt_file_blind",
+  "sha256": {
+    "prompt.txt": "51b878faa1d4d2d901d3e13aec8702fd7870f016587f975b7d1115dcdfdeb8fa",
+    "candidate.py": "ad0c43ba07191e0d2094ab0c98db64cb413f7da07111ee44e888dec8c22b68f3"
+  },
+  "extracted": true,
+  "classification": {
+    "parse_ok": true,
+    "has_model_new": true,
+    "kernel_kind": "triton"
+  }
+}

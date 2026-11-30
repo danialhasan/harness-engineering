@@ -1,0 +1,16 @@
+{
+  "model": "gemini-4-neon-high",
+  "provider_reported_model": null,
+  "case": "B-L4",
+  "started_utc": "2026-11-29T23:05:23.236+00:00",
+  "finished_utc": "2026-11-29T23:08:23.265+00:00",
+  "elapsed_seconds": 180.031,
+  "timeout_seconds": 180,
+  "returncode": -9,
+  "status": "timeout",
+  "diagnostic": "cli_timeout",
+  "prompt_sha256": "424f0865d46fdef65d320399023958cdc8fe491373b1ccad4f49a12ae32b523d",
+  "response_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+  "response_bytes": 0,
+  "candidate_sha256": null
+}

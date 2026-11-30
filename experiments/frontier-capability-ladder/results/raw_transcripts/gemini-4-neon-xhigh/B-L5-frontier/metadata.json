@@ -1,0 +1,17 @@
+{
+  "model": "gemini-4-neon-xhigh",
+  "provider_reported_model": "gemini-4-neon-xhigh",
+  "case": "B-L5-frontier",
+  "started_utc": "2026-11-30T00:48:24.752+00:00",
+  "finished_utc": "2026-11-30T00:48:24.752+00:00",
+  "elapsed_seconds": 0.0,
+  "timeout_seconds": 0,
+  "returncode": 0,
+  "status": "returned",
+  "diagnostic": null,
+  "runner": "antigravity_swarm_native",
+  "prompt_sha256": "82a6edde7e5ac0998aaa51dcf2a4e3a2edd233659c88a028e7db1bc162144506",
+  "response_sha256": "8c2d2da64d6510289fcf9ba373593a7578e647cbf1a43ecbcd79f02265943225",
+  "response_bytes": 286,
+  "candidate_sha256": "d217e965d559cfce0640c9c1eb036b5e5525a95df50449aa559832627b8be5a4"
+}

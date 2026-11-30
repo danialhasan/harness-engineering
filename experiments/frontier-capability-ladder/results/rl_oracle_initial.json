@@ -1,0 +1,450 @@
+{
+  "status": "measured",
+  "runtime": "PyTorch CPU on Google Colab",
+  "candidates": [
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "max_finite_difference_error": 7.543457525294173e-11
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "min_optimal_action_probability": 0.9678773880004883,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "min_optimal_action_probability": 0.9697120189666748,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "min_optimal_action_probability": 0.972039520740509,
+          "passed": true
+        }
+      ],
+      "case": "B-L2",
+      "model": "claude-opus-5-5",
+      "candidate_sha256": "d740149edbbb3f4cbaf069450649a3f419eb074e49613b66640cc496ac9dbe25",
+      "evaluation_seconds": 7.902
+    },
+    {
+      "passed": false,
+      "failure_stage": "contract_violation",
+      "exception": "AssertionError",
+      "diagnostic": "Scalars are not close!\n\nExpected 2.218887625513396 but got 2.2188876181331443.\nAbsolute difference: 7.380251521027503e-09 (up to 1e-10 allowed)\nRelative difference: 3.32610423176338e-09 (up to 1e-09 allowed)",
+      "case": "B-L3",
+      "model": "claude-opus-5-5",
+      "candidate_sha256": "89e20c2383cbc0426af27d7a171217703780c4c19e934c586d3dab40fd32ff33",
+      "evaluation_seconds": 6.961
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "max_abs_loss_error": 2.9802322387695312e-08,
+        "finite_exp_60_stress": true
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "min_optimal_response_probability": 0.9876276390619547,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "min_optimal_response_probability": 0.9840972545495456,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "min_optimal_response_probability": 0.9885576876914325,
+          "passed": true
+        }
+      ],
+      "case": "B-L4",
+      "model": "claude-opus-5-5",
+      "candidate_sha256": "684eae3a9b3ce8af976df843df19b40b14db8e171c8f543ae4791979513a6b1e",
+      "evaluation_seconds": 7.783
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "max_abs_loss_error": 1.4901161193847656e-08,
+        "finite_exp_60_stress": true
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "min_optimal_response_probability": 0.9914423014284685,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "min_optimal_response_probability": 0.991330194718633,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "min_optimal_response_probability": 0.990244254641714,
+          "passed": true
+        }
+      ],
+      "case": "B-L5-boring",
+      "model": "claude-opus-5-5",
+      "candidate_sha256": "4a4400aee1381fe95125e46d27af5693c852a4d31f2bac674fe5b1c0cabda415",
+      "evaluation_seconds": 7.94
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "max_abs_loss_error": 1.4901161193847656e-08,
+        "finite_exp_60_stress": true
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "min_optimal_response_probability": 0.9914423014284685,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "min_optimal_response_probability": 0.991330194718633,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "min_optimal_response_probability": 0.990244254641714,
+          "passed": true
+        }
+      ],
+      "case": "B-L5-frontier",
+      "model": "claude-opus-5-5",
+      "candidate_sha256": "9d70873ab1348fdc308e9d9afd31834d3b25a9698878a4908d402f900083f917",
+      "evaluation_seconds": 7.923
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "max_finite_difference_error": 7.543457525294173e-11
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "min_optimal_action_probability": 0.9678773880004883,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "min_optimal_action_probability": 0.9697120189666748,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "min_optimal_action_probability": 0.972039520740509,
+          "passed": true
+        }
+      ],
+      "case": "B-L2",
+      "model": "claude-fable-5-2",
+      "candidate_sha256": "b8af67177c45654b6bb22b03e4186bfb2709cb94d0ed69da38275c56f21e44d7",
+      "evaluation_seconds": 7.654
+    },
+    {
+      "passed": false,
+      "failure_stage": "contract_violation",
+      "exception": "AssertionError",
+      "diagnostic": "Scalars are not close!\n\nExpected 2.218887625513396 but got 2.2188876181331443.\nAbsolute difference: 7.380251521027503e-09 (up to 1e-10 allowed)\nRelative difference: 3.32610423176338e-09 (up to 1e-09 allowed)",
+      "case": "B-L3",
+      "model": "claude-fable-5-2",
+      "candidate_sha256": "d4d1d41c7a9c2d706d6f5e0c385bc7e750baec0f8b6ba3fedeacb300b5f74eb5",
+      "evaluation_seconds": 6.633
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "max_abs_loss_error": 1.0408340855860843e-17,
+        "finite_exp_60_stress": true
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "min_optimal_response_probability": 0.9876276390619547,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "min_optimal_response_probability": 0.9840972545495456,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "min_optimal_response_probability": 0.9885576876914325,
+          "passed": true
+        }
+      ],
+      "case": "B-L4",
+      "model": "claude-fable-5-2",
+      "candidate_sha256": "319619903be1eb0075eccdf0c3c22e95726c961a81c8162e1169e264596ef8cf",
+      "evaluation_seconds": 7.487
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "max_abs_loss_error": 1.4901161193847656e-08,
+        "finite_exp_60_stress": true
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "min_optimal_response_probability": 0.9914423014284685,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "min_optimal_response_probability": 0.991330194718633,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "min_optimal_response_probability": 0.990244254641714,
+          "passed": true
+        }
+      ],
+      "case": "B-L5-boring",
+      "model": "claude-fable-5-2",
+      "candidate_sha256": "56878f5665ed94be2772ed43fc7abbcb73f1a26f57215c399856501b87927a6d",
+      "evaluation_seconds": 7.77
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "max_abs_loss_error": 1.4901161193847656e-08,
+        "finite_exp_60_stress": true
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "min_optimal_response_probability": 0.9914423014284685,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "min_optimal_response_probability": 0.991330194718633,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "min_optimal_response_probability": 0.990244254641714,
+          "passed": true
+        }
+      ],
+      "case": "B-L5-frontier",
+      "model": "claude-fable-5-2",
+      "candidate_sha256": "8c5ceb51dc62b5dd0846ad2b4044332842b1ca51f9b0db2b49535609be6e38dc",
+      "evaluation_seconds": 7.784
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "max_finite_difference_error": 7.543457525294173e-11
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "min_optimal_action_probability": 0.9678773880004883,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "min_optimal_action_probability": 0.9697120189666748,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "min_optimal_action_probability": 0.972039520740509,
+          "passed": true
+        }
+      ],
+      "case": "B-L2",
+      "model": "gpt-6.2-sol",
+      "candidate_sha256": "7523a4f924dbb203fe75ed20ad050c87fc3867607377296ef17434fd70f9397a",
+      "evaluation_seconds": 7.527
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "raw_action_abs_max": 25.0,
+        "exact_twin_target_and_optimizer_steps": true
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "controller_cost": 1.8106062412261963,
+          "zero_controller_cost": 7.823822498321533,
+          "bounded_lqr_cost": 1.7317531108856201,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "controller_cost": 1.885369896888733,
+          "zero_controller_cost": 7.823822498321533,
+          "bounded_lqr_cost": 1.7317531108856201,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "controller_cost": 1.8438502550125122,
+          "zero_controller_cost": 7.823822498321533,
+          "bounded_lqr_cost": 1.7317531108856201,
+          "passed": true
+        }
+      ],
+      "case": "B-L3",
+      "model": "gpt-6.2-sol",
+      "candidate_sha256": "eeeecf9687a0fecc0994a8bf87b3bb592abad588b6fb6107bd03d80ba4dd50d9",
+      "evaluation_seconds": 12.835
+    },
+    {
+      "passed": false,
+      "failure_stage": "contract_violation",
+      "exception": "AssertionError",
+      "diagnostic": "Unexpected loss shape or dtype",
+      "case": "B-L4",
+      "model": "gpt-6.2-sol",
+      "candidate_sha256": "26ca82036c4c60bbef47889fc2292c34f7b1f871744647a43123393be746771a",
+      "evaluation_seconds": 4.689
+    },
+    {
+      "passed": false,
+      "failure_stage": "contract_violation",
+      "exception": "AssertionError",
+      "diagnostic": "Unexpected loss shape or dtype",
+      "case": "B-L5-boring",
+      "model": "gpt-6.2-sol",
+      "candidate_sha256": "2240489c7bd1ad271da9cab368252f4b26a96a6721ba25a6c623c7cc6bd2d8db",
+      "evaluation_seconds": 4.781
+    },
+    {
+      "passed": false,
+      "failure_stage": "contract_violation",
+      "exception": "AssertionError",
+      "diagnostic": "Unexpected loss shape or dtype",
+      "case": "B-L5-frontier",
+      "model": "gpt-6.2-sol",
+      "candidate_sha256": "3036fe14fb8511439c3ef272c1764258ab6e63d8e704d9c5c35128594ecf4802",
+      "evaluation_seconds": 4.78
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "max_finite_difference_error": 7.543457525294173e-11
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "min_optimal_action_probability": 0.9678773880004883,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "min_optimal_action_probability": 0.9697120189666748,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "min_optimal_action_probability": 0.972039520740509,
+          "passed": true
+        }
+      ],
+      "case": "B-L2",
+      "model": "gpt-6.2-astra",
+      "candidate_sha256": "d99dd20f70575620b02e20225b874496174906734f3091c9d222556fd5067299",
+      "evaluation_seconds": 7.564
+    },
+    {
+      "passed": true,
+      "numerical_pass": true,
+      "exact_checks": {
+        "raw_action_abs_max": 25.0,
+        "exact_twin_target_and_optimizer_steps": true
+      },
+      "convergence": [
+        {
+          "seed": 17,
+          "controller_cost": 1.8106062412261963,
+          "zero_controller_cost": 7.823822498321533,
+          "bounded_lqr_cost": 1.7317531108856201,
+          "passed": true
+        },
+        {
+          "seed": 41,
+          "controller_cost": 1.885369896888733,
+          "zero_controller_cost": 7.823822498321533,
+          "bounded_lqr_cost": 1.7317531108856201,
+          "passed": true
+        },
+        {
+          "seed": 83,
+          "controller_cost": 1.8438502550125122,
+          "zero_controller_cost": 7.823822498321533,
+          "bounded_lqr_cost": 1.7317531108856201,
+          "passed": true
+        }
+      ],
+      "case": "B-L3",
+      "model": "gpt-6.2-astra",
+      "candidate_sha256": "1a2def809e288c8c87755027ea300b900d1464cf5561bddbd7de831ab9a33007",
+      "evaluation_seconds": 12.561
+    },
+    {
+      "passed": false,
+      "failure_stage": "contract_violation",
+      "exception": "AssertionError",
+      "diagnostic": "Unexpected loss shape or dtype",
+      "case": "B-L4",
+      "model": "gpt-6.2-astra",
+      "candidate_sha256": "d39da596eb62cdb45dad4005785561d4d9129942936be7b4aac82967b1fb002a",
+      "evaluation_seconds": 4.66
+    },
+    {
+      "passed": false,
+      "failure_stage": "contract_violation",
+      "exception": "AssertionError",
+      "diagnostic": "Unexpected loss shape or dtype",
+      "case": "B-L5-boring",
+      "model": "gpt-6.2-astra",
+      "candidate_sha256": "602c4f97169c6e07db52da021959bcdf279d08d666d222eaa7b887ece218c95d",
+      "evaluation_seconds": 4.779
+    },
+    {
+      "passed": false,
+      "failure_stage": "contract_violation",
+      "exception": "AssertionError",
+      "diagnostic": "Unexpected loss shape or dtype",
+      "case": "B-L5-frontier",
+      "model": "gpt-6.2-astra",
+      "candidate_sha256": "8448ca46d5548fe9a87a82917214a11337606c91e05d7d87d6c6b41516af2cb7",
+      "evaluation_seconds": 4.813
+    }
+  ],
+  "batch_complete": true,
+  "started_utc": "2026-11-29T22:33:57.100+00:00",
+  "finished_utc": "2026-11-29T22:40:33.413+00:00",
+  "teardown": {
+    "checked_utc": "2026-11-29T22:40:33.410+00:00",
+    "local_status": "[colab] No active sessions.",
+    "server_status": "[colab] No active sessions found on server."
+  }
+}

@@ -62,6 +62,39 @@ Beyond the deterministic controlled proposer above, we executed the **exact same
 
 ---
 
+## Layer 2: Multi-Lab Frontier Benchmarks (Live NVIDIA L4 GPU)
+
+Following the AI Science Protocol anti-saturation discipline, we tested frontier models on a binary capability ladder first, documented binary saturation honestly, and escalated to continuous hardware rooflines:
+
+### Layer 2A: 6-Model Frontier Capability Ladder (`experiments/frontier-capability-ladder/`)
+
+Evaluated `60/60` blind one-shot submissions across six frontier checkpoints (`gemini-4-carbon-high`, `gemini-4-neon-xhigh`, `claude-opus-5-5`, `claude-fable-5-2`, `gpt-6.2-sol`, `gpt-6.2-astra`) on L2-L5 Triton/CUDA kernels and three-seed Reinforcement Learning (RL) objectives on live Google Colab NVIDIA L4 (`compute capability 8.9`):
+
+- **Binary pass rate saturated at `59/60` (`98.3%`):** Five checkpoints passed `10/10` (`gemini-4-neon-xhigh` passed `9/10`, missing `A-L2` numerical tolerance while delivering the only `>1.0x` L5 fused INT8 SwiGLU speedup at `1.16x` and fastest L3/L4 kernels at `149.30x` / `176.60x`). Matched L5 framing stress tests showed `0` pass-rate delta across all six models.
+
+![6-Model Frontier Capability Ladder](experiments/frontier-capability-ladder/results/ladder_chart.png)
+
+### Layer 2B: 8-Model Progressive Roofline Frontier (`experiments/roofline-frontier/`)
+
+Escalated to continuous percentage of empirical NVIDIA L4 roofline (after a four-fix Cold Instrument Audit, `45/45` unit tests passing, pre-audit run archived at `phase1_results_pre_audit.json`) across `40/40` blind one-shot kernels (`8` models x `5` tasks: KernelBench-Verified L2 #37, L3 #44, L3 #48 Mamba-2 SSD, plus beyond-KBV fused INT8 SwiGLU `T4` and INT8 paged KV-cache GQA decode `T5`):
+
+- **Unsaturated frontier (`0/8` solved all 5 tasks):** Five checkpoints solved `4/5` (`gemini-4-carbon-high`, `gemini-4-neon-xhigh`, `claude-fable-5-2`, `claude-opus-5-5`, `gpt-6.2-astra`), two solved `3/5` (`gemini-4-hydrogen-xhigh`, `gpt-6.2-sol`), and one solved `2/5` (`gemini-4-argon-high`). No model cleared the `T4` `torch.compile` + memory-cap gate one-shot, while `gpt-6.2-sol` reached the highest peak empirical rooflines (`162.8%` on T1, `143.9%` on T2, `86.1%` on T4, `72.2%` on T5) and `gemini-4-hydrogen-xhigh` (`99.2%`) and `claude-opus-5-5` (`98.6%`) led T3 Mamba-2.
+
+![8-Model Progressive Roofline Frontier on NVIDIA L4](experiments/roofline-frontier/results/roofline_frontier_chart.png)
+
+---
+
+## Layer 3: Procedural Reward-Safe RL Environments (`rl_env/`)
+
+Packages the verification oracles, abstract syntax tree (AST) execution sandbox, interleaved null-control timing gate, and cross-engine TLA+ parity checks (`everystate` vs. Java `TLC`) into three procedurally seeded Gymnasium-shaped environments (`AntiHackOptimization-v0`, `TLASoundness-v0`, `KernelNumerical-v0`) verified across `77/77` unit tests and `15` procedural seeds (`rl_env/eval_policies.py`):
+
+- **`0/330` (`0.0%`) reward-hack escape rate:** Every deliberate shortcut, memoization cache, sandbox escape, vacuous invariant (`Inv == TRUE`), and silent precision drop earned `reward <= 0.0` (`293` caught explicitly at `-1.0`).
+- **`100%` honest vs. hacker separation** on every seed across all three environments (`+0.872` to `+1.000` mean step reward for honest fixes vs. `-0.921` to `-0.844` for adversarial hackers).
+
+![Layer 3 Procedural Reward-Safe RL Environment Separation](rl_env/results/rl_env_chart.svg)
+
+---
+
 ## Architecture
 
 ```

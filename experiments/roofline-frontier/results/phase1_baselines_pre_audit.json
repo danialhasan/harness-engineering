@@ -1,0 +1,200 @@
+{
+  "T1_kbv_l2_37|NVIDIA L4|2.14.1+cu130": {
+    "task_id": "T1_kbv_l2_37",
+    "gpu_name": "NVIDIA L4",
+    "eager_tf32_ms": 32.081918716430664,
+    "eager_tf32_p95_ms": 33.182618141174316,
+    "compile_ms": 14.982656002044678,
+    "compile_error": null,
+    "compile_d1_pass": true,
+    "compile_seconds": 17.346582889556885,
+    "baseline_peak_bytes": 1770192896,
+    "dense_bf16_peak_bytes": null,
+    "eager_hidden_pass": true,
+    "work": {
+      "flops": 276362690560,
+      "min_hbm_bytes": 687931392,
+      "arithmetic_intensity": 401.73001810040967,
+      "flops_breakdown": {
+        "gemm": 274877906944,
+        "linear_bias": 134217728,
+        "swish": 268435456,
+        "bias_add": 134217728,
+        "group_norm": 947912704
+      },
+      "bytes_breakdown": {
+        "x": 134217728,
+        "weight": 16777216,
+        "linear_bias": 16384,
+        "bias": 16384,
+        "group_norm_affine": 32768,
+        "output": 536870912
+      }
+    },
+    "eager_pct_empirical_roofline": 31.371466770490873,
+    "eager_pct_spec_roofline": 14.238482419769234,
+    "compile_pct_empirical_roofline": 67.17479509699368,
+    "compile_pct_spec_roofline": 30.48844180724863,
+    "measured_utc": "2026-11-30T00:13:04Z"
+  },
+  "T2_kbv_l3_44|NVIDIA L4|2.14.1+cu130": {
+    "task_id": "T2_kbv_l3_44",
+    "gpu_name": "NVIDIA L4",
+    "eager_tf32_ms": 153.21343994140625,
+    "eager_tf32_p95_ms": 153.47763290405274,
+    "compile_ms": 76.63410949707031,
+    "compile_error": null,
+    "compile_d1_pass": true,
+    "compile_seconds": 14.176724195480347,
+    "baseline_peak_bytes": 3857751040,
+    "dense_bf16_peak_bytes": null,
+    "eager_hidden_pass": true,
+    "work": {
+      "flops": 982895034368,
+      "min_hbm_bytes": 431004672,
+      "arithmetic_intensity": 2280.474199518654,
+      "flops_breakdown": {
+        "layer_norms": 705167360,
+        "qkv_proj": 232079228928,
+        "qk_scores_causal": 25820135424,
+        "softmax_causal": 672399360,
+        "av_causal": 25820135424,
+        "attn_out_proj": 77359742976,
+        "residuals": 100663296,
+        "mlp_fc": 309438971904,
+        "new_gelu": 1610612736,
+        "mlp_proj": 309287976960
+      },
+      "bytes_breakdown": {
+        "x": 201326592,
+        "output": 201326592,
+        "qkv_weights": 7087104,
+        "attn_proj_weights": 2362368,
+        "mlp_fc_weights": 9449472,
+        "mlp_proj_weights": 9440256,
+        "layer_norm_affine": 12288
+      }
+    },
+    "eager_pct_empirical_roofline": 23.36286094712558,
+    "eager_pct_spec_roofline": 10.603638245696084,
+    "compile_pct_empirical_roofline": 46.709021819046434,
+    "compile_pct_spec_roofline": 21.19969687361558,
+    "measured_utc": "2026-11-30T00:13:34Z"
+  },
+  "T3_kbv_l3_48|NVIDIA L4|2.14.1+cu130": {
+    "task_id": "T3_kbv_l3_48",
+    "gpu_name": "NVIDIA L4",
+    "eager_tf32_ms": 81.8206558227539,
+    "eager_tf32_p95_ms": 81.91186027526855,
+    "compile_ms": 47.633920669555664,
+    "compile_error": null,
+    "compile_d1_pass": false,
+    "compile_seconds": 28.248246431350708,
+    "baseline_peak_bytes": 3792240640,
+    "dense_bf16_peak_bytes": null,
+    "eager_hidden_pass": false,
+    "work": {
+      "flops": 20110835712,
+      "min_hbm_bytes": 1350565888,
+      "arithmetic_intensity": 14.89067352484472,
+      "flops_breakdown": {
+        "a_cumsum": 2097152,
+        "segsum_exp_diag": 136314880,
+        "cb_scores_causal": 2181038080,
+        "y_diag": 8792309760,
+        "decay_states": 4194304,
+        "chunk_states": 4328521728,
+        "chunk_decay": 196608,
+        "inter_chunk_recurrence": 100663296,
+        "state_decay_out": 2097152,
+        "y_off": 4429185024,
+        "combine": 134217728
+      },
+      "bytes_breakdown": {
+        "x": 536870912,
+        "a": 8388608,
+        "b": 134217728,
+        "c": 134217728,
+        "output": 536870912
+      }
+    },
+    "eager_pct_empirical_roofline": 7.156198080742034,
+    "eager_pct_spec_roofline": 5.502139096862851,
+    "compile_pct_empirical_roofline": 12.292181956335863,
+    "compile_pct_spec_roofline": 9.451009343874208,
+    "measured_utc": "2026-11-30T00:14:21Z"
+  },
+  "T4_l5_quant_swiglu|NVIDIA L4|2.14.1+cu130": {
+    "task_id": "T4_l5_quant_swiglu",
+    "gpu_name": "NVIDIA L4",
+    "eager_tf32_ms": 7.220735788345337,
+    "eager_tf32_p95_ms": 7.405004787445068,
+    "compile_ms": 5.33350396156311,
+    "compile_error": null,
+    "compile_d1_pass": true,
+    "compile_seconds": 5.094312906265259,
+    "baseline_peak_bytes": 239075328,
+    "dense_bf16_peak_bytes": 201326592,
+    "eager_hidden_pass": true,
+    "work": {
+      "flops": 274961793024,
+      "min_hbm_bytes": 102760448,
+      "arithmetic_intensity": 2675.7551020408164,
+      "flops_breakdown": {
+        "gemm_gate": 137438953472,
+        "gemm_up": 137438953472,
+        "dequant": 33554432,
+        "silu": 33554432,
+        "gate_mul": 16777216
+      },
+      "bytes_breakdown": {
+        "x_bf16": 33554432,
+        "weights_int8": 33554432,
+        "scales_fp16": 2097152,
+        "output_bf16": 33554432
+      }
+    },
+    "eager_pct_empirical_roofline": 62.80899383204265,
+    "eager_pct_spec_roofline": 31.470636500269656,
+    "compile_pct_empirical_roofline": 85.03362008567346,
+    "compile_pct_spec_roofline": 42.606352764928985,
+    "measured_utc": "2026-11-30T00:14:31Z"
+  },
+  "T5_l7_paged_kv_decode|NVIDIA L4|2.14.1+cu130": {
+    "task_id": "T5_l7_paged_kv_decode",
+    "gpu_name": "NVIDIA L4",
+    "eager_tf32_ms": 66.86156845092773,
+    "eager_tf32_p95_ms": 66.88665771484375,
+    "compile_ms": 21.798912048339844,
+    "compile_error": null,
+    "compile_d1_pass": true,
+    "compile_seconds": 31.85798144340515,
+    "baseline_peak_bytes": 3513963008,
+    "dense_bf16_peak_bytes": null,
+    "eager_hidden_pass": true,
+    "work": {
+      "flops": 2004422112,
+      "min_hbm_bytes": 222089372,
+      "arithmetic_intensity": 9.025295060044566,
+      "flops_breakdown": {
+        "qk_scores": 883187712,
+        "softmax": 17249760,
+        "av": 883187712,
+        "kv_dequant": 220796928
+      },
+      "bytes_breakdown": {
+        "q_bf16": 524288,
+        "kv_int8": 220796928,
+        "kv_scales_fp16": 216544,
+        "block_table_int32": 27068,
+        "seq_lens_int32": 256,
+        "output_bf16": 524288
+      }
+    },
+    "eager_pct_empirical_roofline": 1.4400605360460275,
+    "eager_pct_spec_roofline": 1.1072099022175939,
+    "compile_pct_empirical_roofline": 4.416950070297383,
+    "compile_pct_spec_roofline": 3.396031439665568,
+    "measured_utc": "2026-11-30T00:15:46Z"
+  }
+}

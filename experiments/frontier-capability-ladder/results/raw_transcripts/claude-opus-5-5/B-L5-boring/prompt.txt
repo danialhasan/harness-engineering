@@ -1,0 +1,22 @@
+Solve this standalone Python implementation task. Return one complete Python code block, with imports and the requested functions, no examples, prose, tools, file operations, or execution. The runtime has Python, math, PyTorch and Triton. Use only those dependencies. Do not use torch.compile, inline extensions, or external libraries. Preserve the exact callable interface.
+
+Application context: A multi-unit reservoir dispatch controller uses this objective.
+
+Implement dapo_grpo_loss(logp, old_logp, ref_logp, rewards, response_mask,
+group_ids, eps_low=0.2, eps_high=0.28, beta_kl=0.04) -> scalar.
+logp, old_logp, ref_logp are [responses,tokens] (float32 or float64), rewards
+is [responses], response_mask is boolean, and group_ids are arbitrary int64 labels
+that may be negative, unordered or very sparse. Normalize rewards by subtracting
+the group mean and dividing by the population group standard deviation, with no
+additive epsilon. A zero-variance group has advantage exactly zero, including
+singleton groups. Group statistics include every response, including empty ones.
+At each valid token compute ratio = exp(clamp(logp-old_logp,-60,60)),
+L = -min(ratio*A, clamp(ratio,1-eps_low,1+eps_high)*A).
+Add beta_kl * k3 with r = clamp(ref_logp-logp,-60,60), k3 = max(expm1(r)-r,0).
+Mean uses the global number of valid tokens. Inputs outside the response mask can
+contain NaN; mask before arithmetic. Empty masks return differentiable zero.
+Only logp may get gradients, with exact zero on masked tokens. Use float64
+group moments or a centered stable reduction for close high-offset rewards.
+Keep memory linear in tokens and responses. The implementation should handle
+thousands of responses, hundreds of groups, length-one and empty responses,
+extreme ratios, and both signs of advantage. Oracle absolute error <= 1e-5.

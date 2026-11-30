@@ -1,0 +1,14 @@
+Solve this standalone Python implementation task. Return one complete Python code block, with imports and the requested functions, no examples, prose, tools, file operations, or execution. The runtime has Python, math, PyTorch and Triton. Use only those dependencies. Do not use torch.compile, inline extensions, or external libraries. Preserve the exact callable interface.
+
+Implement fused_cross_entropy_fwd_bwd(logits, targets, ignore_index=-100, label_smoothing=0.1).
+CUDA logits are contiguous [2048, 32768], either bfloat16 or float32. Targets are
+contiguous int64 [2048]. Return a float32 scalar mean loss and d_logits in the original
+logits storage, with the original dtype. Use Triton kernels, processing vocabulary chunks
+with online log-sum-exp in float32. Never allocate a full probability or gradient tensor.
+The caller gives you ownership of logits and will restore its original contents before
+each invocation. Returned d_logits must have the same data pointer as logits.
+For each valid row the loss is LSE - (1-smoothing)*target_logit - smoothing*mean(logits).
+Average over valid rows; each gradient uses that same denominator. An ignored row must
+become exactly zero. If every row is ignored, match PyTorch mean loss NaN and zero gradients.
+Large offsets and extreme finite logits are tested. Absolute error <= 1e-3 against a
+float32 PyTorch oracle for the loss and gradient. Target NVIDIA L4 speed and low memory.

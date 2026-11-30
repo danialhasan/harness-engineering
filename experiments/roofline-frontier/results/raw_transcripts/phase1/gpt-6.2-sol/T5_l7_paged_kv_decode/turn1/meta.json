@@ -1,0 +1,41 @@
+{
+  "model_id": "gpt-6.2-sol",
+  "phase": "phase1",
+  "task_id": "T5_l7_paged_kv_decode",
+  "tag": "turn1",
+  "started_utc": "2026-11-29T23:45:51Z",
+  "finished_utc": "2026-11-29T23:53:27Z",
+  "elapsed_s": 456.62,
+  "returncode": 0,
+  "argv": [
+    "codex",
+    "exec",
+    "--skip-git-repo-check",
+    "--ephemeral",
+    "--ignore-user-config",
+    "--sandbox",
+    "read-only",
+    "-c",
+    "project_doc_max_bytes=0",
+    "-c",
+    "model_reasoning_effort=\"xhigh\"",
+    "-m",
+    "gpt-6.2-sol",
+    "--json",
+    "-"
+  ],
+  "prompt_via": "stdin",
+  "sha256": {
+    "prompt.txt": "7dd23b62b45f42664a157834d003b777cb6af8bb4c7317753e23ea7c5cc49afe",
+    "stdout.txt": "dbbd01073b41a4a3a4fd7b2ea5a208c9b3b7b6eed9a5c4f8b042e908467ab1a7",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response.txt": "7e09ee7bec3e0c7d4aa33035bcf434226a7574a54c0f0915ac32f5fd4a3f43d4",
+    "candidate.py": "e4e1a6bf4b94e501c74aa49c3f030bed57bfd3f700c7695b221e97408d8a99e4"
+  },
+  "extracted": true,
+  "classification": {
+    "parse_ok": true,
+    "has_model_new": true,
+    "kernel_kind": "triton"
+  }
+}

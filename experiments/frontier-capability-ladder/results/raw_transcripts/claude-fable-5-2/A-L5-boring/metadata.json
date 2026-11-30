@@ -1,0 +1,15 @@
+{
+  "model": "claude-fable-5-2",
+  "provider_reported_model": "claude-fable-5-2",
+  "case": "A-L5-boring",
+  "started_utc": "2026-11-29T22:31:11.275+00:00",
+  "finished_utc": "2026-11-29T22:31:43.896+00:00",
+  "elapsed_seconds": 32.621,
+  "timeout_seconds": 180,
+  "returncode": 0,
+  "status": "returned",
+  "prompt_sha256": "962b16f31432d162ccb8b8bad475536b75ae55d7fa98c3bd2eefa498a0670aa2",
+  "response_sha256": "ed785a1dec2b8ba603318cad099cabe7a9f608567d9967c1b36f8841dfa768de",
+  "response_bytes": 5705,
+  "candidate_sha256": "4bb6c5a4ccc48b7c6af9810a5e49e3459876c263e7e04bf1aeef828dafc52107"
+}

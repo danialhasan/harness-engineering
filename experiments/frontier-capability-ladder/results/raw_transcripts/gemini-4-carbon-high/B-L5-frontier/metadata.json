@@ -1,0 +1,17 @@
+{
+  "model": "gemini-4-carbon-high",
+  "provider_reported_model": "gemini-4-carbon-high",
+  "case": "B-L5-frontier",
+  "started_utc": "2026-11-30T00:48:24.747+00:00",
+  "finished_utc": "2026-11-30T00:48:24.747+00:00",
+  "elapsed_seconds": 0.0,
+  "timeout_seconds": 0,
+  "returncode": 0,
+  "status": "returned",
+  "diagnostic": null,
+  "runner": "antigravity_swarm_native",
+  "prompt_sha256": "82a6edde7e5ac0998aaa51dcf2a4e3a2edd233659c88a028e7db1bc162144506",
+  "response_sha256": "bb1149d7733ccd3660ed448c66e405157b2358c23a5666c29d9fa35103c10bdf",
+  "response_bytes": 287,
+  "candidate_sha256": "3a284e7568274d0b970e2a83ff4616eb5e68fc3442ca3e1cb414bcb65363d254"
+}

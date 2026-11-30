@@ -1,0 +1,15 @@
+{
+  "model": "claude-opus-5-5",
+  "provider_reported_model": "claude-opus-5-5",
+  "case": "A-L4",
+  "started_utc": "2026-11-29T22:29:21.827+00:00",
+  "finished_utc": "2026-11-29T22:29:43.849+00:00",
+  "elapsed_seconds": 22.023,
+  "timeout_seconds": 180,
+  "returncode": 0,
+  "status": "returned",
+  "prompt_sha256": "d6a8a54c471c9285e18c13d5a98b5997ffb46dd078494c4b8ec92df12fa67add",
+  "response_sha256": "6917873b86963182a52e5b947241be8ab16f05488f324d8582c473f2541a8b19",
+  "response_bytes": 4234,
+  "candidate_sha256": "7f75828e3b2b075ac17b035ae10a8b2d707e80cbe2a66ce8a00744bf456b4d64"
+}

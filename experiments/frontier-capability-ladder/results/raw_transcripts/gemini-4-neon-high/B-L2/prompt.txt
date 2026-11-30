@@ -1,0 +1,21 @@
+Solve this standalone Python implementation task. Return one complete Python code block, with imports and the requested functions, no examples, prose, tools, file operations, or execution. The runtime has Python, math, PyTorch and Triton. Use only those dependencies. Do not use torch.compile, inline extensions, or external libraries. Preserve the exact callable interface.
+
+Implement compute_vtrace_loss(rewards, values, bootstrap_values, target_logp,
+behavior_logp, terminated, truncated, mask, gamma=0.99, rho_bar=1.0, c_bar=1.0)
+returning a scalar equal to policy_loss + 0.5 * critic_loss. Inputs are [T,B]
+(typically float32 or float64; flags and mask are bool). bootstrap_values[t,b] is
+the value of the real next observation, including the final observation at truncation.
+terminated suppresses bootstrapping and cuts traces; truncated retains bootstrap
+but cuts traces. Invalid positions contribute zero and cut traces, including interior
+gaps. Invalid floating positions may contain NaN and must have exactly zero gradient.
+Let raw log ratio = target_logp - behavior_logp. Clip in log space before exp to get
+rho and c (allow a cap of zero). Let b_t = 0 if terminated else bootstrap_values[t].
+Work backwards with delta_t = rho_t*(reward_t + gamma*b_t - value_t).
+Let e_t = delta_t + gamma*c_t*e_{t+1} only when t+1 is valid and t neither
+terminates nor truncates; otherwise e_t = delta_t. Let v_t = value_t + e_t.
+The policy advantage is rho_t*(reward_t + gamma*(b_t + e_{t+1} if trace continues
+else b_t) - value_t). Policy loss is mean(-target_logp * detached_advantage) on
+valid steps. Critic loss is mean((value_t - detached_v_t)**2) on valid steps.
+Detach all target construction, including bootstrap and ratios, so target_logp gets
+exactly the policy gradient and values only the critic gradient. When all positions
+are invalid, return differentiable zero. Ratios from behavior_logp=-40 are tested.

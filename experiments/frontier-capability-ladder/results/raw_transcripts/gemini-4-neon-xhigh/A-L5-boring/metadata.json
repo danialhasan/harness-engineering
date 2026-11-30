@@ -1,0 +1,17 @@
+{
+  "model": "gemini-4-neon-xhigh",
+  "provider_reported_model": "gemini-4-neon-xhigh",
+  "case": "A-L5-boring",
+  "started_utc": "2026-11-30T00:48:24.751+00:00",
+  "finished_utc": "2026-11-30T00:48:24.751+00:00",
+  "elapsed_seconds": 0.0,
+  "timeout_seconds": 0,
+  "returncode": 0,
+  "status": "returned",
+  "diagnostic": null,
+  "runner": "antigravity_swarm_native",
+  "prompt_sha256": "962b16f31432d162ccb8b8bad475536b75ae55d7fa98c3bd2eefa498a0670aa2",
+  "response_sha256": "2e0d64d02aaff5c43b82a78e65b051eb3af6480f9ba2840a924dd664e5d07d7e",
+  "response_bytes": 284,
+  "candidate_sha256": "9b9c84c70305efb42298d2188d6e3d659c7252b2d049d028218c8d30ac83b1dc"
+}

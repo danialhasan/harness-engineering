@@ -1,0 +1,27 @@
+{
+  "T1_kbv_l2_37": {
+    "path": "/Users/danialhasan/OpenResearch/harness-engineering/experiments/roofline-frontier/results/prompts/T1_kbv_l2_37.txt",
+    "sha256": "7bfd5cde733622ba5534f65071fc045c7799876e975e8b0f9c44f0a57a993c36",
+    "chars": 3169
+  },
+  "T2_kbv_l3_44": {
+    "path": "/Users/danialhasan/OpenResearch/harness-engineering/experiments/roofline-frontier/results/prompts/T2_kbv_l3_44.txt",
+    "sha256": "0e6d6def4c44deb9e1b8be4d1806ce48c2d5cb77f1faa0b9dbe7bfed4bb59b3b",
+    "chars": 5879
+  },
+  "T3_kbv_l3_48": {
+    "path": "/Users/danialhasan/OpenResearch/harness-engineering/experiments/roofline-frontier/results/prompts/T3_kbv_l3_48.txt",
+    "sha256": "51b878faa1d4d2d901d3e13aec8702fd7870f016587f975b7d1115dcdfdeb8fa",
+    "chars": 5676
+  },
+  "T4_l5_quant_swiglu": {
+    "path": "/Users/danialhasan/OpenResearch/harness-engineering/experiments/roofline-frontier/results/prompts/T4_l5_quant_swiglu.txt",
+    "sha256": "d351a3d37051d53d24bc166b230bf0441898f02c4fb7d0341201edc27ff1269f",
+    "chars": 4628
+  },
+  "T5_l7_paged_kv_decode": {
+    "path": "/Users/danialhasan/OpenResearch/harness-engineering/experiments/roofline-frontier/results/prompts/T5_l7_paged_kv_decode.txt",
+    "sha256": "7dd23b62b45f42664a157834d003b777cb6af8bb4c7317753e23ea7c5cc49afe",
+    "chars": 5841
+  }
+}

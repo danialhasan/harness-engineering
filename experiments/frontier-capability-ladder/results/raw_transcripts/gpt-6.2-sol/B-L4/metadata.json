@@ -1,0 +1,15 @@
+{
+  "model": "gpt-6.2-sol",
+  "provider_reported_model": null,
+  "case": "B-L4",
+  "started_utc": "2026-11-29T22:29:58.460+00:00",
+  "finished_utc": "2026-11-29T22:30:18.152+00:00",
+  "elapsed_seconds": 19.692,
+  "timeout_seconds": 180,
+  "returncode": 0,
+  "status": "returned",
+  "prompt_sha256": "424f0865d46fdef65d320399023958cdc8fe491373b1ccad4f49a12ae32b523d",
+  "response_sha256": "56701cec28ea8366df39f63a512ea360f573e98eed425be9e5586e1fa201a178",
+  "response_bytes": 2683,
+  "candidate_sha256": "26ca82036c4c60bbef47889fc2292c34f7b1f871744647a43123393be746771a"
+}

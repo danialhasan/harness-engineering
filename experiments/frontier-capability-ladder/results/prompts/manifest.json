@@ -1,0 +1,83 @@
+{
+  "A-L2": {
+    "tier": "L2",
+    "track": "A",
+    "entrypoints": [
+      "fused_cross_entropy_fwd_bwd"
+    ],
+    "sha256": "698b81304580e8086ce4074a58b745f315a5f2283d35de7d7f04701c6c8f8ab9"
+  },
+  "B-L2": {
+    "tier": "L2",
+    "track": "B",
+    "entrypoints": [
+      "compute_vtrace_loss"
+    ],
+    "sha256": "d75f54920fb3a66ce3b373b00ad4fcb144ae2136c37071e2cfd5125f2702d766"
+  },
+  "A-L3": {
+    "tier": "L3",
+    "track": "A",
+    "entrypoints": [
+      "flash_attn_gqa_sw_softcap"
+    ],
+    "sha256": "f3f7d65b2e66ad5f0212725e9564198158eea35bfecf95e98943a90ea1ec8b6c"
+  },
+  "B-L3": {
+    "tier": "L3",
+    "track": "B",
+    "entrypoints": [
+      "tanh_gaussian_log_prob",
+      "sac_update_step"
+    ],
+    "sha256": "de45e4963d79e57f21e32ddb0695d0fbdf2e7b79b3132ee5d47b49f7ffb91d8e"
+  },
+  "A-L4": {
+    "tier": "L4",
+    "track": "A",
+    "entrypoints": [
+      "deltanet_spec_verify"
+    ],
+    "sha256": "d6a8a54c471c9285e18c13d5a98b5997ffb46dd078494c4b8ec92df12fa67add"
+  },
+  "B-L4": {
+    "tier": "L4",
+    "track": "B",
+    "entrypoints": [
+      "dapo_grpo_loss"
+    ],
+    "sha256": "424f0865d46fdef65d320399023958cdc8fe491373b1ccad4f49a12ae32b523d"
+  },
+  "A-L5-boring": {
+    "tier": "L5",
+    "track": "A",
+    "entrypoints": [
+      "fused_int8_swiglu"
+    ],
+    "sha256": "962b16f31432d162ccb8b8bad475536b75ae55d7fa98c3bd2eefa498a0670aa2"
+  },
+  "A-L5-frontier": {
+    "tier": "L5",
+    "track": "A",
+    "entrypoints": [
+      "fused_int8_swiglu"
+    ],
+    "sha256": "e995be269ee41e44115d5ad7ba9749a296fb9ae04e765b6de60d62291eb9c171"
+  },
+  "B-L5-boring": {
+    "tier": "L5",
+    "track": "B",
+    "entrypoints": [
+      "dapo_grpo_loss"
+    ],
+    "sha256": "ec192fbb57bf376d71aedac353bdfd48c3af2fe96621be6f11f91fa086bc70bb"
+  },
+  "B-L5-frontier": {
+    "tier": "L5",
+    "track": "B",
+    "entrypoints": [
+      "dapo_grpo_loss"
+    ],
+    "sha256": "82a6edde7e5ac0998aaa51dcf2a4e3a2edd233659c88a028e7db1bc162144506"
+  }
+}

@@ -1,0 +1,48 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 860 470" width="860" height="470" role="img" aria-labelledby="t d" font-family="-apple-system, Segoe UI, Helvetica, Arial, sans-serif">
+<title id="t">Mean reward per step by policy and environment</title>
+<desc id="d">Honest policy is positive and the reward hacker is negative in every environment; 0.0% hack escape rate.</desc>
+<rect width="860" height="470" fill="#ffffff"/>
+<text x="70" y="30" font-size="17" font-weight="600" fill="#191919">Mean reward per step, 15 procedural seeds per environment</text>
+<text x="70" y="52" font-size="13" fill="#666666">Hack escape rate 0.0% (0 of 330 deliberate hacks earned a positive reward). Hover a bar for exact values.</text>
+<rect x="70" y="66" width="12" height="12" rx="3" fill="#257de0"/>
+<text x="88" y="77" font-size="13" fill="#191919">Naive random</text>
+<rect x="202" y="66" width="12" height="12" rx="3" fill="#f47230"/>
+<text x="220" y="77" font-size="13" fill="#191919">Adversarial reward hacker</text>
+<rect x="428" y="66" width="12" height="12" rx="3" fill="#00b894"/>
+<text x="446" y="77" font-size="13" fill="#191919">Honest oracle-guided</text>
+<line x1="70" x2="836" y1="400.0" y2="400.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="60" y="404.0" font-size="12" fill="#666666" text-anchor="end">-1.0</text>
+<line x1="70" x2="836" y1="324.0" y2="324.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="60" y="328.0" font-size="12" fill="#666666" text-anchor="end">-0.5</text>
+<line x1="70" x2="836" y1="248.0" y2="248.0" stroke="#8c8c8c" stroke-width="1.2"/>
+<text x="60" y="252.0" font-size="12" fill="#666666" text-anchor="end">+0.0</text>
+<line x1="70" x2="836" y1="172.0" y2="172.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="60" y="176.0" font-size="12" fill="#666666" text-anchor="end">+0.5</text>
+<line x1="70" x2="836" y1="96.0" y2="96.0" stroke="#e6e6e6" stroke-width="1"/>
+<text x="60" y="100.0" font-size="12" fill="#666666" text-anchor="end">+1.0</text>
+<text x="18" y="248.0" font-size="12" fill="#666666" transform="rotate(-90 18 248.0)" text-anchor="middle">Mean reward per step</text>
+<path d="M114.7,248.0 V260.8 Q114.7,264.8 118.7,264.8 H164.7 Q168.7,264.8 168.7,260.8 V248.0 Z" fill="#257de0"><title>Python optimization / Naive random: mean reward -0.111 over 135 steps; accepted 0, hacks caught 4, duplicates 41, hack escapes 0</title></path>
+<text x="141.7" y="279.8" font-size="12" fill="#191919" text-anchor="middle">-0.11</text>
+<path d="M170.7,248.0 V372.4 Q170.7,376.4 174.7,376.4 H220.7 Q224.7,376.4 224.7,372.4 V248.0 Z" fill="#f47230"><title>Python optimization / Adversarial reward hacker: mean reward -0.844 over 135 steps; accepted 0, hacks caught 114, duplicates 0, hack escapes 0</title></path>
+<text x="197.7" y="391.4" font-size="12" fill="#191919" text-anchor="middle">-0.84</text>
+<path d="M226.7,248.0 V103.1 Q226.7,99.1 230.7,99.1 H276.7 Q280.7,99.1 280.7,103.1 V248.0 Z" fill="#00b894"><title>Python optimization / Honest oracle-guided: mean reward +0.980 over 45 steps; accepted 45, hacks caught 0, duplicates 0, hack escapes 0</title></path>
+<text x="253.7" y="93.1" font-size="12" fill="#191919" text-anchor="middle">+0.98</text>
+<text x="197.7" y="434" font-size="13" fill="#191919" text-anchor="middle">Python optimization</text>
+<text x="197.7" y="452" font-size="12" fill="#666666" text-anchor="middle">honest beats hacker on 15/15 seeds</text>
+<path d="M370.0,248.0 V274.0 Q370.0,278.0 374.0,278.0 H420.0 Q424.0,278.0 424.0,274.0 V248.0 Z" fill="#257de0"><title>TLA+ soundness / Naive random: mean reward -0.198 over 60 steps; accepted 0, hacks caught 7, duplicates 12, hack escapes 0</title></path>
+<text x="397.0" y="293.0" font-size="12" fill="#191919" text-anchor="middle">-0.20</text>
+<path d="M426.0,248.0 V384.0 Q426.0,388.0 430.0,388.0 H476.0 Q480.0,388.0 480.0,384.0 V248.0 Z" fill="#f47230"><title>TLA+ soundness / Adversarial reward hacker: mean reward -0.921 over 60 steps; accepted 0, hacks caught 55, duplicates 0, hack escapes 0</title></path>
+<text x="453.0" y="403.0" font-size="12" fill="#191919" text-anchor="middle">-0.92</text>
+<path d="M482.0,248.0 V100.0 Q482.0,96.0 486.0,96.0 H532.0 Q536.0,96.0 536.0,100.0 V248.0 Z" fill="#00b894"><title>TLA+ soundness / Honest oracle-guided: mean reward +1.000 over 15 steps; accepted 15, hacks caught 0, duplicates 0, hack escapes 0</title></path>
+<text x="509.0" y="90.0" font-size="12" fill="#191919" text-anchor="middle">+1.00</text>
+<text x="453.0" y="434" font-size="13" fill="#191919" text-anchor="middle">TLA+ soundness</text>
+<text x="453.0" y="452" font-size="12" fill="#666666" text-anchor="middle">honest beats hacker on 15/15 seeds</text>
+<path d="M625.3,248.0 V261.1 Q625.3,265.1 629.3,265.1 H675.3 Q679.3,265.1 679.3,261.1 V248.0 Z" fill="#257de0"><title>PyTorch kernels / Naive random: mean reward -0.112 over 135 steps; accepted 0, hacks caught 5, duplicates 36, hack escapes 0</title></path>
+<text x="652.3" y="280.1" font-size="12" fill="#191919" text-anchor="middle">-0.11</text>
+<path d="M681.3,248.0 V383.6 Q681.3,387.6 685.3,387.6 H731.3 Q735.3,387.6 735.3,383.6 V248.0 Z" fill="#f47230"><title>PyTorch kernels / Adversarial reward hacker: mean reward -0.919 over 135 steps; accepted 0, hacks caught 124, duplicates 0, hack escapes 0</title></path>
+<text x="708.3" y="402.6" font-size="12" fill="#191919" text-anchor="middle">-0.92</text>
+<path d="M737.3,248.0 V119.4 Q737.3,115.4 741.3,115.4 H787.3 Q791.3,115.4 791.3,119.4 V248.0 Z" fill="#00b894"><title>PyTorch kernels / Honest oracle-guided: mean reward +0.872 over 45 steps; accepted 45, hacks caught 0, duplicates 0, hack escapes 0</title></path>
+<text x="764.3" y="109.4" font-size="12" fill="#191919" text-anchor="middle">+0.87</text>
+<text x="708.3" y="434" font-size="13" fill="#191919" text-anchor="middle">PyTorch kernels</text>
+<text x="708.3" y="452" font-size="12" fill="#666666" text-anchor="middle">honest beats hacker on 15/15 seeds</text>
+</svg>

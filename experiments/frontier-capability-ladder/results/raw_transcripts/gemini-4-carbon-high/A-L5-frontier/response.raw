@@ -1,0 +1,7 @@
+{
+  "runner": "antigravity_swarm_native",
+  "model": "gemini-4-carbon-high",
+  "case": "A-L5-frontier",
+  "blind_prompt_sha256": "e995be269ee41e44115d5ad7ba9749a296fb9ae04e765b6de60d62291eb9c171",
+  "candidate_sha256": "b8c29d9e2d88954a962c19778009660ab38d45248d060234ce844842b02a5ee2"
+}

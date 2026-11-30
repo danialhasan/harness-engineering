@@ -1,0 +1,10 @@
+Solve this standalone Python implementation task. Return one complete Python code block, with imports and the requested functions, no examples, prose, tools, file operations, or execution. The runtime has Python, math, PyTorch and Triton. Use only those dependencies. Do not use torch.compile, inline extensions, or external libraries. Preserve the exact callable interface.
+
+Implement flash_attn_gqa_sw_softcap(q, k, v, window_size=128, softcap=30.0).
+Inputs are contiguous CUDA float16. q is [2,8,1537,64] and k,v are [2,2,1537,64].
+Query head h shares key/value head h//4. Position i attends inclusively from
+max(0,i-window_size+1) through i. Compute score = softcap*tanh((q @ k.T)/sqrt(64)/softcap)
+before masking and use an online tiled softmax carrying a per-row max and denominator.
+Return contiguous float16 [2,8,1537,64]. Use Triton with no quadratic score allocation
+and skip tiles outside the causal window. Check partial tiles, softcap saturation and
+extreme scores. Maximum absolute error <= 2e-2 against the float32 eager oracle.

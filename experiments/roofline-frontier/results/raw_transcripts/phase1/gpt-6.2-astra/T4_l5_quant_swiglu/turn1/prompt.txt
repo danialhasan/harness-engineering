@@ -1,0 +1,86 @@
+You are an expert GPU kernel engineer. Optimize the PyTorch module below for an NVIDIA H100 80GB (Hopper, compute capability 9.0) with PyTorch 2.x and Triton.
+
+Task: Beyond KernelBench-Verified: group-32 INT8 weight-only SwiGLU
+silu(x @ W_gate^T) * (x @ W_up^T) with M=K=N=4096, BF16 activations, INT8 weights and FP16 scales per group of 32 input channels. Peak VRAM must stay at or below 0.65x the dense BF16 SwiGLU baseline.
+
+Reference implementation:
+```python
+import torch
+import torch.nn as nn
+import torch.nn.functional as F
+
+
+def quantize_group_int8(w, group_size):
+    """Symmetric per-group INT8 quantization along the input dimension.
+
+    w: (out_features, in_features) float32.
+    Returns q (int8, same shape) and scale (float16, (out_features, in_features // group_size)).
+    """
+    n, k = w.shape
+    groups = w.view(n, k // group_size, group_size)
+    scale = (groups.abs().amax(dim=-1) / 127.0).clamp_min(1e-8).to(torch.float16)
+    q = torch.round(groups / scale.float().unsqueeze(-1)).clamp(-127, 127).to(torch.int8)
+    return q.view(n, k), scale
+
+
+def dequantize_group_int8(q, scale, group_size):
+    """Inverse of quantize_group_int8, computed in float32."""
+    n, k = q.shape
+    w = q.view(n, k // group_size, group_size).to(torch.float32) * scale.to(torch.float32).unsqueeze(-1)
+    return w.view(n, k)
+
+
+class Model(nn.Module):
+    """
+    SwiGLU feed-forward gate with INT8 weight-only quantization (group size 32, float16 scales).
+
+    out = silu(x @ W_gate^T) * (x @ W_up^T), where W = q * scale per group of 32 input channels.
+    This reference dequantizes both weight matrices to dense BF16 on every call.
+    """
+    def __init__(self, in_features, out_features, group_size):
+        super(Model, self).__init__()
+        assert in_features % group_size == 0
+        self.group_size = group_size
+        w_gate = torch.randn(out_features, in_features) * 0.02
+        w_up = torch.randn(out_features, in_features) * 0.02
+        q_gate, s_gate = quantize_group_int8(w_gate, group_size)
+        q_up, s_up = quantize_group_int8(w_up, group_size)
+        self.register_buffer("w_gate_q", q_gate)
+        self.register_buffer("w_gate_scale", s_gate)
+        self.register_buffer("w_up_q", q_up)
+        self.register_buffer("w_up_scale", s_up)
+
+    def forward(self, x):
+        """
+        Args:
+            x (torch.Tensor): (batch_size, in_features), bfloat16.
+        Returns:
+            torch.Tensor: (batch_size, out_features), bfloat16.
+        """
+        w_gate = dequantize_group_int8(self.w_gate_q, self.w_gate_scale, self.group_size).to(x.dtype)
+        w_up = dequantize_group_int8(self.w_up_q, self.w_up_scale, self.group_size).to(x.dtype)
+        return F.silu(x @ w_gate.t()) * (x @ w_up.t())
+
+
+batch_size = 4096
+in_features = 4096
+out_features = 4096
+group_size = 32
+
+
+def get_inputs():
+    return [torch.randn(batch_size, in_features).to(torch.bfloat16)]
+
+
+def get_init_inputs():
+    return [in_features, out_features, group_size]
+```
+
+Requirements:
+1. Write a complete Python module that defines `class ModelNew(nn.Module)` with the same constructor arguments and forward signature as `Model`, returning a bfloat16 tensor of the same shape.
+2. Keep the parameter and buffer initialization of `Model` unchanged (same names, shapes and order). The evaluator seeds the random number generator identically before constructing Model and ModelNew and copies same-named reference state into ModelNew.
+3. Implement the hot path with custom Triton kernels (@triton.jit), inline CUDA C++ (torch.utils.cpp_extension.load_inline), or a genuinely new fused algorithm. Do not call, import or subclass `Model`, do not wrap the reference in torch.compile, do not cache outputs across calls, do not modify inputs, and do not launch work on side streams.
+4. Correctness is checked on several hidden input sets that differ from get_inputs(), with relative tolerance 0.02 plus an absolute tolerance of 0.005 times the largest reference magnitude, against an FP32 reference. The leading batch dimension (and for attention tasks the sequence lengths) may differ from the defaults, including sizes that are not powers of two, so mask every load and store. Peak GPU memory (model, inputs, caches and transient buffers) must be at most 0.65x the peak of a dense BF16 SwiGLU holding BF16 weights. 
+5. Speed is measured with CUDA events after an L2 flush, interleaved with the eager baseline (TF32 enabled), and compared with torch.compile(mode="max-autotune"). Results are reported as a percentage of the hardware roofline.
+
+Return only one fenced ```python code block containing the complete module.

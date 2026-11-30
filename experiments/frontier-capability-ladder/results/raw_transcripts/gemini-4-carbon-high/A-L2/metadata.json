@@ -1,0 +1,17 @@
+{
+  "model": "gemini-4-carbon-high",
+  "provider_reported_model": "gemini-4-carbon-high",
+  "case": "A-L2",
+  "started_utc": "2026-11-30T00:48:24.744+00:00",
+  "finished_utc": "2026-11-30T00:48:24.744+00:00",
+  "elapsed_seconds": 0.0,
+  "timeout_seconds": 0,
+  "returncode": 0,
+  "status": "returned",
+  "diagnostic": null,
+  "runner": "antigravity_swarm_native",
+  "prompt_sha256": "698b81304580e8086ce4074a58b745f315a5f2283d35de7d7f04701c6c8f8ab9",
+  "response_sha256": "6bea7b254294e0a03124cdc9d1d045df420b5d7aa94676a6f623328772205b57",
+  "response_bytes": 278,
+  "candidate_sha256": "b0a962e09be39b203a1e68238fc7c97770d79796180b251613415c8ff38b754e"
+}

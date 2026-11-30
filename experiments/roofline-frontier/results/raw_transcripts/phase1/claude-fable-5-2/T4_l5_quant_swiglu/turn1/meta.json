@@ -1,0 +1,42 @@
+{
+  "model_id": "claude-fable-5-2",
+  "phase": "phase1",
+  "task_id": "T4_l5_quant_swiglu",
+  "tag": "turn1",
+  "started_utc": "2026-11-29T23:42:22Z",
+  "finished_utc": "2026-11-29T23:47:18Z",
+  "elapsed_s": 296.11,
+  "returncode": 0,
+  "argv": [
+    "claude",
+    "-p",
+    "--model",
+    "fable",
+    "--effort",
+    "high",
+    "--output-format",
+    "json",
+    "--no-session-persistence",
+    "--setting-sources",
+    "",
+    "--tools",
+    "",
+    "--strict-mcp-config",
+    "--mcp-config",
+    "{\"mcpServers\":{}}"
+  ],
+  "prompt_via": "stdin",
+  "sha256": {
+    "prompt.txt": "d351a3d37051d53d24bc166b230bf0441898f02c4fb7d0341201edc27ff1269f",
+    "stdout.txt": "74c833d2ae1cbeb14bc2c7ac55b8457187e96caa8f58d7627990f2ee26062515",
+    "stderr.txt": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "response.txt": "b9f3f12b1c0169b7c55f948e2803c0b3e630d4944ec653b1245a528ee9ec8420",
+    "candidate.py": "31c042352e5105ae54949fb07abce115055f4a9658bd256025dcbd560442e657"
+  },
+  "extracted": true,
+  "classification": {
+    "parse_ok": true,
+    "has_model_new": true,
+    "kernel_kind": "triton"
+  }
+}

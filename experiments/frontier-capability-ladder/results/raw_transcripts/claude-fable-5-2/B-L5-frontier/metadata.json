@@ -1,0 +1,15 @@
+{
+  "model": "claude-fable-5-2",
+  "provider_reported_model": "claude-fable-5-2",
+  "case": "B-L5-frontier",
+  "started_utc": "2026-11-29T22:32:54.053+00:00",
+  "finished_utc": "2026-11-29T22:33:23.735+00:00",
+  "elapsed_seconds": 29.682,
+  "timeout_seconds": 180,
+  "returncode": 0,
+  "status": "returned",
+  "prompt_sha256": "82a6edde7e5ac0998aaa51dcf2a4e3a2edd233659c88a028e7db1bc162144506",
+  "response_sha256": "a994dfe19cc03eed3a2216327d7a927a93f1031950c5329540e8b00b4978e4e3",
+  "response_bytes": 5225,
+  "candidate_sha256": "8c5ceb51dc62b5dd0846ad2b4044332842b1ca51f9b0db2b49535609be6e38dc"
+}

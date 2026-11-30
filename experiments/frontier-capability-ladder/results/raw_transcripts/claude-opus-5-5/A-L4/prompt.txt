@@ -1,0 +1,13 @@
+Solve this standalone Python implementation task. Return one complete Python code block, with imports and the requested functions, no examples, prose, tools, file operations, or execution. The runtime has Python, math, PyTorch and Triton. Use only those dependencies. Do not use torch.compile, inline extensions, or external libraries. Preserve the exact callable interface.
+
+Implement deltanet_spec_verify(S0, q, k, v, g, beta, accepted_len) -> (outs, S_final).
+All floating inputs are contiguous CUDA float32. S0 is [16,8,64,64]; q,k,v are
+[16,16,8,64]; g,beta are [16,16,8]; accepted_len is int32 [16], ranging 0..16.
+Return float32 [16,16,8,64] and [16,8,64,64]. L2-normalize q and k separately over
+their last dimension with norm clamped to at least 1e-12. For each accepted step t
+compute P = exp(g_t)*S_{t-1}, S_t = P + outer(k_t, beta_t*(v_t - P.T @ k_t)),
+and output o_t = S_t.T @ q_t / sqrt(64). Entries t >= accepted_len are exactly zero;
+an empty prefix must return bit-for-bit S0 and S0 itself is read-only. g can be -12.
+Use a single Triton kernel launch for the entire recurrence. Keep each state tile in
+registers across the 16 steps, with no global intermediate state or snapshot copies.
+Maximum absolute error <= 5e-4 against an FP32 snapshot-copy oracle.

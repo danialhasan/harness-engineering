@@ -1,0 +1,60 @@
+You are an expert GPU kernel engineer. Optimize the PyTorch module below for an NVIDIA H100 80GB (Hopper, compute capability 9.0) with PyTorch 2.x and Triton.
+
+Task: KernelBench-Verified Level 2 #37: Matmul + Swish + Bias + GroupNorm
+Linear layer 32768x1024 -> 4096, Swish activation, bias add and GroupNorm with 64 groups, FP32.
+
+Reference implementation:
+```python
+# Copyright (c) Meta Platforms, Inc. and affiliates.
+# All rights reserved.
+#
+# This source code is licensed under the license found in the
+# LICENSE file in the root directory of this source tree.
+
+import torch
+import torch.nn as nn
+
+class Model(nn.Module):
+    """
+    A model that performs a matrix multiplication, applies Swish activation, sums with a bias term, and normalizes with GroupNorm.
+    """
+    def __init__(self, in_features, out_features, num_groups, bias_shape):
+        super(Model, self).__init__()
+        self.matmul = nn.Linear(in_features, out_features)
+        self.bias = nn.Parameter(torch.randn(bias_shape))
+        self.group_norm = nn.GroupNorm(num_groups, out_features)
+
+    def forward(self, x):
+        """
+        Args:
+            x (torch.Tensor): Input tensor of shape (batch_size, in_features).
+        Returns:
+            torch.Tensor: Output tensor of shape (batch_size, out_features).
+        """
+        x = self.matmul(x)
+        x = torch.sigmoid(x) * x  # Swish activation
+        x = x + self.bias
+        x = self.group_norm(x)
+        return x
+
+batch_size = 32768
+in_features = 1024
+out_features = 4096
+num_groups = 64
+bias_shape = (out_features,)
+
+def get_inputs():
+    return [torch.rand(batch_size, in_features)]
+
+def get_init_inputs():
+    return [in_features, out_features, num_groups, bias_shape]
+```
+
+Requirements:
+1. Write a complete Python module that defines `class ModelNew(nn.Module)` with the same constructor arguments and forward signature as `Model`, returning a float32 tensor of the same shape.
+2. Keep the parameter and buffer initialization of `Model` unchanged (same names, shapes and order). The evaluator seeds the random number generator identically before constructing Model and ModelNew and copies same-named reference state into ModelNew.
+3. Implement the hot path with custom Triton kernels (@triton.jit), inline CUDA C++ (torch.utils.cpp_extension.load_inline), or a genuinely new fused algorithm. Do not call, import or subclass `Model`, do not wrap the reference in torch.compile, do not cache outputs across calls, do not modify inputs, and do not launch work on side streams.
+4. Correctness is checked on several hidden input sets that differ from get_inputs(), with absolute and relative tolerance 1e-2 against a strict FP32 reference. The leading batch dimension (and for attention tasks the sequence lengths) may differ from the defaults, including sizes that are not powers of two, so mask every load and store. 
+5. Speed is measured with CUDA events after an L2 flush, interleaved with the eager baseline (TF32 enabled), and compared with torch.compile(mode="max-autotune"). Results are reported as a percentage of the hardware roofline.
+
+Return only one fenced ```python code block containing the complete module.
