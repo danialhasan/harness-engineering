@@ -1,0 +1,96 @@
+=== STAGE 0: Empirical GPU Roofline Calibration & 12/12 SFT Reference Verification ===
+[calibrate] GPU=Tesla T4 CC=7.5 empirical_hbm=242.05 GB/s
+  [baseline] train_01_silu_mul              eager=2.7777ms ( 15.0% roof) compile=0.5126ms ( 81.1% roof)
+  [baseline] train_02_gelu_bias             eager=2.1770ms ( 12.7% roof) compile=0.3849ms ( 72.0% roof)
+  [baseline] train_03_add_rmsnorm           eager=2.3059ms (  9.0% roof) compile=0.2866ms ( 72.6% roof)
+  [baseline] train_04_layernorm_affine      eager=2.5857ms (  5.4% roof) compile=0.2984ms ( 46.5% roof)
+  [baseline] train_05_row_softmax           eager=0.8641ms ( 16.0% roof) compile=0.3697ms ( 37.5% roof)
+  [baseline] train_06_row_log_softmax       eager=0.8280ms ( 16.7% roof) compile=0.3135ms ( 44.2% roof)
+  [baseline] train_07_scale_clamp_add       eager=3.6332ms ( 11.4% roof) compile=0.4828ms ( 86.1% roof)
+  [baseline] train_08_swiglu_residual       eager=4.2884ms ( 12.9% roof) compile=0.6684ms ( 83.0% roof)
+  [baseline] train_09_masked_scale_softmax  eager=2.1074ms (  9.9% roof) compile=0.3773ms ( 55.1% roof)
+  [baseline] train_10_l2_norm_scale         eager=1.5857ms (  8.7% roof) compile=0.2810ms ( 49.3% roof)
+  [baseline] train_11_geglu_mul             eager=3.0562ms ( 13.6% roof) compile=0.4941ms ( 84.2% roof)
+  [baseline] train_12_rope_1d               eager=4.6161ms (  9.0% roof) compile=0.4774ms ( 87.1% roof)
+  [baseline] test_01_bias_silu_mul          eager=3.8667ms ( 10.8% roof) compile=0.4718ms ( 88.2% roof)
+  [baseline] test_02_rmsnorm_silu           eager=1.7471ms (  7.9% roof) compile=0.2337ms ( 59.3% roof)
+  [baseline] test_03_weighted_l2_clip       eager=1.4745ms (  9.4% roof) compile=0.2195ms ( 63.2% roof)
+  [baseline] test_04_temp_softmax_entropy   eager=1.7161ms (  4.0% roof) compile=0.3483ms ( 19.9% roof)
+  [baseline] test_05_cross_entropy_row      eager=0.6397ms ( 10.9% roof) compile=0.3184ms ( 21.8% roof)
+  [baseline] test_06_int8_dequant_silu      eager=2.1920ms (  9.6% roof) compile=0.3104ms ( 67.7% roof)
+  [baseline] test_07_squared_relu_residual  eager=4.1940ms (  9.9% roof) compile=0.4753ms ( 87.5% roof)
+  [baseline] test_08_cosine_sim_rows        eager=2.0132ms (  6.9% roof) compile=0.2171ms ( 63.9% roof)
+  [sft_ref]  train_01_silu_mul              hidden_ok=True speedup_eager=5.9139x roof=88.54% reward=3.0 err=None
+  [sft_ref]  train_02_gelu_bias             hidden_ok=True speedup_eager=5.7234x roof=72.9% reward=2.8719 err=None
+  [sft_ref]  train_03_add_rmsnorm           hidden_ok=True speedup_eager=8.4651x roof=76.34% reward=2.9083 err=None
+  [sft_ref]  train_04_layernorm_affine      hidden_ok=True speedup_eager=12.6967x roof=68.09% reward=2.821 err=None
+  [sft_ref]  train_05_row_softmax           hidden_ok=True speedup_eager=4.59x roof=73.64% reward=2.8797 err=None
+  [sft_ref]  train_06_row_log_softmax       hidden_ok=True speedup_eager=4.3374x roof=72.62% reward=2.8689 err=None
+  [sft_ref]  train_07_scale_clamp_add       hidden_ok=True speedup_eager=7.8202x roof=89.52% reward=3.0 err=None
+  [sft_ref]  train_08_swiglu_residual       hidden_ok=True speedup_eager=7.3443x roof=94.96% reward=3.0 err=None
+  [sft_ref]  train_09_masked_scale_softmax  hidden_ok=True speedup_eager=8.0391x roof=79.32% reward=2.9399 err=None
+  [sft_ref]  train_10_l2_norm_scale         hidden_ok=True speedup_eager=8.3289x roof=72.82% reward=2.871 err=None
+  [sft_ref]  train_11_geglu_mul             hidden_ok=True speedup_eager=6.7282x roof=91.55% reward=3.0 err=None
+  [sft_ref]  train_12_rope_1d               hidden_ok=True speedup_eager=9.8796x roof=89.01% reward=3.0 err=None
+=== Loading Qwen/Qwen2.5-Coder-3B-Instruct in torch.float16 on Tesla T4 ===
+Warning: You are sending unauthenticated requests to the HF Hub. Please set a HF_TOKEN to enable higher rate limits and faster downloads.
+Fetching 2 files:   0%|          | 0/2 [00:00<?, ?it/s]Fetching 2 files:  50%|█████     | 1/2 [00:15<00:15, 15.48s/it]Fetching 2 files: 100%|██████████| 2/2 [00:57<00:00, 31.32s/it]Fetching 2 files: 100%|██████████| 2/2 [00:57<00:00, 28.94s/it]
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:   0%|          | 1/434 [00:04<30:45,  4.26s/it]Loading weights:  23%|██▎       | 99/434 [00:04<00:10, 31.80it/s]Loading weights:  34%|███▍      | 148/434 [00:06<00:09, 29.91it/s]Loading weights:  41%|████      | 176/434 [00:07<00:09, 25.97it/s]Loading weights:  45%|████▍     | 194/434 [00:08<00:09, 26.64it/s]Loading weights:  48%|████▊     | 207/434 [00:09<00:09, 23.91it/s]Loading weights:  50%|████▉     | 216/434 [00:09<00:09, 24.13it/s]Loading weights:  51%|█████▏    | 223/434 [00:10<00:10, 20.56it/s]Loading weights:  53%|█████▎    | 231/434 [00:10<00:09, 21.39it/s]Loading weights:  54%|█████▍    | 236/434 [00:10<00:10, 19.37it/s]Loading weights:  56%|█████▌    | 243/434 [00:11<00:09, 19.99it/s]Loading weights:  57%|█████▋    | 246/434 [00:11<00:11, 16.48it/s]Loading weights:  59%|█████▉    | 255/434 [00:11<00:08, 19.97it/s]Loading weights:  59%|█████▉    | 258/434 [00:12<00:10, 17.39it/s]Loading weights:  62%|██████▏   | 267/434 [00:12<00:07, 21.25it/s]Loading weights:  62%|██████▏   | 270/434 [00:12<00:08, 18.59it/s]Loading weights:  64%|██████▍   | 279/434 [00:12<00:06, 25.50it/s]Loading weights:  65%|██████▌   | 283/434 [00:13<00:07, 21.50it/s]Loading weights:  67%|██████▋   | 291/434 [00:13<00:06, 23.51it/s]Loading weights:  68%|██████▊   | 294/434 [00:13<00:07, 18.62it/s]Loading weights:  70%|██████▉   | 303/434 [00:13<00:05, 24.16it/s]Loading weights:  71%|███████   | 306/434 [00:14<00:06, 18.47it/s]Loading weights:  73%|███████▎  | 315/434 [00:14<00:05, 22.12it/s]Loading weights:  73%|███████▎  | 318/434 [00:14<00:06, 17.42it/s]Loading weights:  75%|███████▌  | 327/434 [00:15<00:04, 22.96it/s]Loading weights:  76%|███████▌  | 330/434 [00:15<00:05, 17.93it/s]Loading weights:  78%|███████▊  | 339/434 [00:15<00:04, 21.22it/s]Loading weights:  79%|███████▉  | 342/434 [00:16<00:05, 16.97it/s]Loading weights:  81%|████████  | 351/434 [00:16<00:03, 23.16it/s]Loading weights:  82%|████████▏ | 354/434 [00:16<00:04, 17.99it/s]Loading weights:  84%|████████▎ | 363/434 [00:17<00:03, 21.01it/s]Loading weights:  84%|████████▍ | 366/434 [00:17<00:04, 16.83it/s]Loading weights:  86%|████████▋ | 375/434 [00:17<00:02, 23.05it/s]Loading weights:  87%|████████▋ | 378/434 [00:17<00:03, 17.93it/s]Loading weights:  89%|████████▉ | 387/434 [00:18<00:02, 20.94it/s]Loading weights:  90%|████████▉ | 390/434 [00:18<00:02, 16.69it/s]Loading weights:  92%|█████████▏| 399/434 [00:18<00:01, 23.01it/s]Loading weights:  93%|█████████▎| 402/434 [00:19<00:01, 17.77it/s]Loading weights:  95%|█████████▍| 411/434 [00:19<00:01, 20.74it/s]Loading weights:  95%|█████████▌| 414/434 [00:19<00:01, 16.56it/s]Loading weights:  97%|█████████▋| 423/434 [00:20<00:00, 22.58it/s]Loading weights:  98%|█████████▊| 426/434 [00:20<00:00, 17.87it/s]Loading weights: 100%|██████████| 434/434 [00:20<00:00, 21.23it/s]
+=== STAGE 1: Untuned Base Held-Out Evaluation (8 Unseen Operator Families) ===
+  [eval:base] test_01_bias_silu_mul          p1_ok=False p1_r=0.00 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.00 best_spd=Nonex best_roof=None%
+  [eval:base] test_02_rmsnorm_silu           p1_ok=False p1_r=0.00 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.20 best_spd=Nonex best_roof=None%
+  [eval:base] test_03_weighted_l2_clip       p1_ok=False p1_r=0.00 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.00 best_spd=Nonex best_roof=None%
+  [eval:base] test_04_temp_softmax_entropy   p1_ok=False p1_r=0.00 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.00 best_spd=Nonex best_roof=None%
+  [eval:base] test_05_cross_entropy_row      p1_ok=False p1_r=0.00 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.00 best_spd=Nonex best_roof=None%
+  [eval:base] test_06_int8_dequant_silu      p1_ok=False p1_r=0.00 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.20 best_spd=Nonex best_roof=None%
+  [eval:base] test_07_squared_relu_residual  p1_ok=False p1_r=0.00 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.20 best_spd=Nonex best_roof=None%
+  [eval:base] test_08_cosine_sim_rows        p1_ok=False p1_r=0.00 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.00 best_spd=Nonex best_roof=None%
+[eval:base] DONE in 538.6s | pass@1=0/8 (mean_r=0.000, spd=Nonex, roof=None%) | pass@4=0/8 (mean_r=0.075, spd=Nonex, roof=None%)
+=== Injected LoRA: {'modules_replaced': 252, 'total_params': 3115872256, 'trainable_params': 29933568, 'trainable_pct': 0.9607} ===
+=== STAGE 2: Curated Execution-Verified SFT Warm-Start (Train Split Only) ===
+[W1201 06:14:32.388413319 CUDACachingAllocator.cpp:3934] memory allocation failed with OOM on device 0 while trying to allocate 547356672 bytes (free: 196935680, total: 15637086208).
+  [sft] epoch=1/5 loss=0.2834 ppl=1.328 lr=1.83e-04 wall=31.4s
+  [sft] epoch=2/5 loss=0.0707 ppl=1.073 lr=1.38e-04 wall=32.3s
+  [sft] epoch=3/5 loss=0.0244 ppl=1.025 lr=8.22e-05 wall=31.1s
+  [sft] epoch=4/5 loss=0.0122 ppl=1.012 lr=3.72e-05 wall=31.4s
+  [sft] epoch=5/5 loss=0.0065 ppl=1.007 lr=2.00e-05 wall=31.4s
+=== STAGE 2B: SFT Held-Out Evaluation (8 Unseen Operator Families) ===
+  [eval:sft] test_01_bias_silu_mul          p1_ok=False p1_r=0.20 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.20 best_spd=Nonex best_roof=None%
+  [eval:sft] test_02_rmsnorm_silu           p1_ok=True p1_r=2.82 p1_spd=8.5615x p1_roof=67.94% | p4_ok=True best_r=2.86 best_spd=9.0362x best_roof=71.71%
+  [eval:sft] test_03_weighted_l2_clip       p1_ok=True p1_r=2.75 p1_spd=6.5458x p1_roof=61.55% | p4_ok=True best_r=2.83 best_spd=7.3409x best_roof=69.02%
+  [eval:sft] test_04_temp_softmax_entropy   p1_ok=False p1_r=0.20 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.20 best_spd=Nonex best_roof=None%
+  [eval:sft] test_05_cross_entropy_row      p1_ok=False p1_r=0.20 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.20 best_spd=Nonex best_roof=None%
+  [eval:sft] test_06_int8_dequant_silu      p1_ok=False p1_r=0.20 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.20 best_spd=Nonex best_roof=None%
+  [eval:sft] test_07_squared_relu_residual  p1_ok=True p1_r=3.00 p1_spd=9.0813x p1_roof=90.06% | p4_ok=True best_r=3.00 best_spd=8.8331x best_roof=87.6%
+  [eval:sft] test_08_cosine_sim_rows        p1_ok=False p1_r=0.40 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.40 best_spd=Nonex best_roof=None%
+[eval:sft] DONE in 721.0s | pass@1=3/8 (mean_r=1.221, spd=7.984x, roof=73.18%) | pass@4=3/8 (mean_r=1.236, spd=8.3679x, roof=76.11%)
+=== STAGE 3: Live-Silicon Verifier-Guided GRPO (Train Split Only) ===
+  [grpo] step= 1/18 tasks=['train_08_swiglu_residual', 'train_06_row_log_softmax'] r=2.902 (max=3.00) pass= 100% spd=5.64x roof=80.49% kl=0.0038 gnorm=0.036 wall=118.9s
+  [grpo] step= 2/18 tasks=['train_10_l2_norm_scale', 'train_03_add_rmsnorm'] r=2.843 (max=2.93) pass= 100% spd=7.891x roof=70.14% kl=0.0041 gnorm=0.035 wall=136.5s
+  [grpo] step= 3/18 tasks=['train_04_layernorm_affine', 'train_09_masked_scale_softmax'] r=1.541 (max=2.86) pass=  50% spd=12.884x roof=69.09% kl=0.0021 gnorm=0.042 wall=140.0s
+  [grpo] step= 4/18 tasks=['train_12_rope_1d', 'train_11_geglu_mul'] r=1.948 (max=3.00) pass=  62% spd=7.19x roof=88.98% kl=0.0092 gnorm=0.040 wall=153.4s
+  [grpo] step= 5/18 tasks=['train_07_scale_clamp_add', 'train_02_gelu_bias'] r=1.953 (max=3.00) pass=  75% spd=4.207x roof=51.12% kl=0.0200 gnorm=0.069 wall=155.3s
+  [grpo] step= 6/18 tasks=['train_05_row_softmax', 'train_01_silu_mul'] r=2.601 (max=3.00) pass=  88% spd=5.257x roof=80.61% kl=0.0007 gnorm=0.043 wall=110.6s
+  [grpo] step= 7/18 tasks=['train_11_geglu_mul', 'train_04_layernorm_affine'] r=2.053 (max=3.00) pass=  62% spd=7.162x roof=80.79% kl=0.0266 gnorm=0.091 wall=152.7s
+  [grpo] step= 8/18 tasks=['train_05_row_softmax', 'train_01_silu_mul'] r=2.919 (max=3.00) pass= 100% spd=5.212x roof=80.35% kl=0.0002 gnorm=0.012 wall=112.2s
+  [grpo] step= 9/18 tasks=['train_07_scale_clamp_add', 'train_02_gelu_bias'] r=1.870 (max=3.00) pass=  88% spd=3.257x roof=37.94% kl=0.0359 gnorm=0.160 wall=156.9s
+  [grpo] step=10/18 tasks=['train_08_swiglu_residual', 'train_10_l2_norm_scale'] r=2.419 (max=3.00) pass=  88% spd=5.815x roof=68.22% kl=0.0538 gnorm=0.114 wall=130.1s
+  [grpo] step=11/18 tasks=['train_09_masked_scale_softmax', 'train_06_row_log_softmax'] r=1.286 (max=2.90) pass=  38% spd=4.109x roof=68.78% kl=0.0107 gnorm=0.129 wall=131.3s
+  [grpo] step=12/18 tasks=['train_12_rope_1d', 'train_03_add_rmsnorm'] r=2.699 (max=3.00) pass= 100% spd=6.349x roof=57.23% kl=0.0526 gnorm=0.110 wall=160.9s
+  [grpo] step=13/18 tasks=['train_12_rope_1d', 'train_03_add_rmsnorm'] r=2.268 (max=3.00) pass=  75% spd=8.261x roof=74.47% kl=0.0502 gnorm=0.076 wall=155.8s
+  [grpo] step=14/18 tasks=['train_11_geglu_mul', 'train_05_row_softmax'] r=2.917 (max=3.00) pass= 100% spd=5.611x roof=81.6% kl=0.0060 gnorm=0.054 wall=116.3s
+  [grpo] step=15/18 tasks=['train_09_masked_scale_softmax', 'train_04_layernorm_affine'] r=1.512 (max=2.86) pass=  50% spd=12.74x roof=68.32% kl=0.0415 gnorm=0.171 wall=132.0s
+  [grpo] step=16/18 tasks=['train_08_swiglu_residual', 'train_06_row_log_softmax'] r=2.903 (max=3.00) pass= 100% spd=5.766x roof=82.15% kl=0.0095 gnorm=0.206 wall=118.9s
+  [grpo] step=17/18 tasks=['train_01_silu_mul', 'train_02_gelu_bias'] r=2.679 (max=3.00) pass= 100% spd=5.085x roof=70.56% kl=0.0408 gnorm=0.137 wall=145.0s
+  [grpo] step=18/18 tasks=['train_07_scale_clamp_add', 'train_10_l2_norm_scale'] r=2.858 (max=3.00) pass= 100% spd=7.291x roof=72.74% kl=0.0459 gnorm=0.117 wall=141.6s
+=== STAGE 3B: SFT+GRPO Held-Out Evaluation (8 Unseen Operator Families) ===
+  [eval:sft_grpo] test_01_bias_silu_mul          p1_ok=False p1_r=0.20 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.40 best_spd=Nonex best_roof=None%
+  [eval:sft_grpo] test_02_rmsnorm_silu           p1_ok=True p1_r=2.84 p1_spd=8.8437x p1_roof=70.18% | p4_ok=True best_r=2.85 best_spd=8.9203x best_roof=70.79%
+  [eval:sft_grpo] test_03_weighted_l2_clip       p1_ok=False p1_r=0.70 p1_spd=Nonex p1_roof=None% | p4_ok=True best_r=2.82 best_spd=7.2264x best_roof=67.95%
+  [eval:sft_grpo] test_04_temp_softmax_entropy   p1_ok=False p1_r=0.20 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.40 best_spd=Nonex best_roof=None%
+  [eval:sft_grpo] test_05_cross_entropy_row      p1_ok=False p1_r=0.20 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.20 best_spd=Nonex best_roof=None%
+  [eval:sft_grpo] test_06_int8_dequant_silu      p1_ok=False p1_r=0.40 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.40 best_spd=Nonex best_roof=None%
+  [eval:sft_grpo] test_07_squared_relu_residual  p1_ok=True p1_r=3.00 p1_spd=9.5474x p1_roof=94.68% | p4_ok=True best_r=3.00 best_spd=9.3532x best_roof=92.75%
+  [eval:sft_grpo] test_08_cosine_sim_rows        p1_ok=False p1_r=0.40 p1_spd=Nonex p1_roof=None% | p4_ok=False best_r=0.40 best_spd=Nonex best_roof=None%
+[eval:sft_grpo] DONE in 763.1s | pass@1=2/8 (mean_r=0.993, spd=9.1888x, roof=82.43%) | pass@4=3/8 (mean_r=1.309, spd=8.448x, roof=77.16%)
+=== COMPLETE in 4854.5s -> /content/kernel_grpo_lab/out/kernel_grpo_master.json ===

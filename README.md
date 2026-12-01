@@ -95,6 +95,17 @@ Packages the verification oracles, abstract syntax tree (AST) execution sandbox,
 
 ---
 
+## Layer 4: Real Gradient SFT & Live-Silicon Verifier-Guided GRPO (`experiments/kernel-grpo-lab/`)
+
+Closes the training loop with real PyTorch gradient-based Supervised Fine-Tuning (SFT) and live-GPU verifier-guided Group Relative Policy Optimization (GRPO) on `Qwen/Qwen2.5-Coder-3B-Instruct` (`29.93M` LoRA parameters, live `Tesla T4` `242.05 GB/s` empirical HBM, `12` train vs `8` strictly disjoint unseen test GPU kernel families, AST anti-cheat + runtime Triton `JITFunction.run` launch hooks + hidden non-power-of-two/magnitude checks):
+
+- **Cold-start API cliff eliminated (`0/8` -> `3/8` unseen operators):** Untuned Base failed `7/8` held-out tasks on Triton `3.8.0` APIs (`0/8`, `mean_r=0.000` pass@1 / `0.075` pass@4). Five epochs of execution-verified SFT (`loss 0.2834 -> 0.0065`) lifted unseen pass@1 and pass@4 to `3/8` (`7.98x` / `8.37x` over PyTorch eager; `1.05x` / `1.10x` over `torch.compile`).
+- **Live-silicon GRPO sharpens roofline efficiency:** Across `18` GRPO steps (`144` isolated live-GPU kernel verifications, Schulman `k3` KL `<= 0.052`), SFT+GRPO raised `pass@4` composite reward (`1.236 -> 1.309`), pushed passing `pass@1` geomean speedup to **`9.19x` over eager (`1.13x` over `torch.compile`, `82.43%` roofline)**, and drove `test_07_squared_relu_residual` to **`9.55x` eager / `94.68%` empirical HBM roofline** (beating `torch.compile`'s `87.5%`). See [`experiments/kernel-grpo-lab/README.md`](experiments/kernel-grpo-lab/README.md).
+
+![Layer 4 Kernel SFT + Live-Silicon GRPO Held-Out Generalization](experiments/kernel-grpo-lab/figures/fig_kernel_grpo_heldout.png)
+
+---
+
 ## Architecture
 
 ```

@@ -1,0 +1,553 @@
+{
+  "num_steps": 18,
+  "tasks_per_step": 2,
+  "group_size": 4,
+  "grpo_epochs": 2,
+  "lr": 2.5e-05,
+  "clip_eps": 0.2,
+  "beta_kl": 0.04,
+  "total_live_verifications": 144,
+  "wall_s": 2468.44,
+  "step_logs": [
+    {
+      "step": 1,
+      "tasks": [
+        "train_08_swiglu_residual",
+        "train_06_row_log_softmax"
+      ],
+      "rewards": [
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.879,
+        2.824,
+        2.793,
+        2.718
+      ],
+      "mean_reward": 2.9018,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 1.0,
+      "mean_speedup_eager": 5.64,
+      "mean_roofline_pct": 80.49,
+      "active_groups": 1,
+      "loss": 0.00052,
+      "kl": 0.00381,
+      "grad_norm": 0.0356,
+      "lr": 2.48e-05,
+      "wall_s": 118.87
+    },
+    {
+      "step": 2,
+      "tasks": [
+        "train_10_l2_norm_scale",
+        "train_03_add_rmsnorm"
+      ],
+      "rewards": [
+        2.857,
+        2.72,
+        2.873,
+        2.702,
+        2.885,
+        2.933,
+        2.847,
+        2.925
+      ],
+      "mean_reward": 2.8426,
+      "max_reward": 2.9335,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 1.0,
+      "mean_speedup_eager": 7.891,
+      "mean_roofline_pct": 70.14,
+      "active_groups": 2,
+      "loss": -0.0002,
+      "kl": 0.00414,
+      "grad_norm": 0.0348,
+      "lr": 2.44e-05,
+      "wall_s": 136.54
+    },
+    {
+      "step": 3,
+      "tasks": [
+        "train_04_layernorm_affine",
+        "train_09_masked_scale_softmax"
+      ],
+      "rewards": [
+        2.837,
+        2.837,
+        2.796,
+        2.857,
+        0.2,
+        0.4,
+        0.2,
+        0.2
+      ],
+      "mean_reward": 1.5408,
+      "max_reward": 2.8566,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 0.625,
+      "hidden_pass_rate": 0.5,
+      "mean_speedup_eager": 12.884,
+      "mean_roofline_pct": 69.09,
+      "active_groups": 2,
+      "loss": -0.00072,
+      "kl": 0.00209,
+      "grad_norm": 0.0422,
+      "lr": 2.37e-05,
+      "wall_s": 139.98
+    },
+    {
+      "step": 4,
+      "tasks": [
+        "train_12_rope_1d",
+        "train_11_geglu_mul"
+      ],
+      "rewards": [
+        0.2,
+        0.2,
+        0.2,
+        3.0,
+        3.0,
+        3.0,
+        2.981,
+        3.0
+      ],
+      "mean_reward": 1.9476,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 0.625,
+      "hidden_pass_rate": 0.625,
+      "mean_speedup_eager": 7.19,
+      "mean_roofline_pct": 88.98,
+      "active_groups": 2,
+      "loss": -0.00011,
+      "kl": 0.0092,
+      "grad_norm": 0.0397,
+      "lr": 2.27e-05,
+      "wall_s": 153.41
+    },
+    {
+      "step": 5,
+      "tasks": [
+        "train_07_scale_clamp_add",
+        "train_02_gelu_bias"
+      ],
+      "rewards": [
+        0.7,
+        3.0,
+        0.7,
+        2.53,
+        1.206,
+        2.99,
+        1.599,
+        2.901
+      ],
+      "mean_reward": 1.9531,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 0.75,
+      "mean_speedup_eager": 4.207,
+      "mean_roofline_pct": 51.12,
+      "active_groups": 2,
+      "loss": -0.00044,
+      "kl": 0.02004,
+      "grad_norm": 0.0685,
+      "lr": 2.14e-05,
+      "wall_s": 155.28
+    },
+    {
+      "step": 6,
+      "tasks": [
+        "train_05_row_softmax",
+        "train_01_silu_mul"
+      ],
+      "rewards": [
+        0.4,
+        2.847,
+        2.746,
+        2.819,
+        3.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "mean_reward": 2.6014,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 0.875,
+      "mean_speedup_eager": 5.257,
+      "mean_roofline_pct": 80.61,
+      "active_groups": 1,
+      "loss": -0.0008,
+      "kl": 0.00066,
+      "grad_norm": 0.0428,
+      "lr": 2e-05,
+      "wall_s": 110.56
+    },
+    {
+      "step": 7,
+      "tasks": [
+        "train_11_geglu_mul",
+        "train_04_layernorm_affine"
+      ],
+      "rewards": [
+        2.981,
+        3.0,
+        2.971,
+        3.0,
+        0.7,
+        0.7,
+        2.674,
+        0.4
+      ],
+      "mean_reward": 2.0533,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 0.625,
+      "mean_speedup_eager": 7.162,
+      "mean_roofline_pct": 80.79,
+      "active_groups": 2,
+      "loss": 0.00025,
+      "kl": 0.02656,
+      "grad_norm": 0.091,
+      "lr": 1.84e-05,
+      "wall_s": 152.72
+    },
+    {
+      "step": 8,
+      "tasks": [
+        "train_05_row_softmax",
+        "train_01_silu_mul"
+      ],
+      "rewards": [
+        2.871,
+        2.847,
+        2.764,
+        2.871,
+        3.0,
+        3.0,
+        3.0,
+        3.0
+      ],
+      "mean_reward": 2.919,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 1.0,
+      "mean_speedup_eager": 5.212,
+      "mean_roofline_pct": 80.35,
+      "active_groups": 1,
+      "loss": -0.00014,
+      "kl": 0.00022,
+      "grad_norm": 0.0122,
+      "lr": 1.67e-05,
+      "wall_s": 112.23
+    },
+    {
+      "step": 9,
+      "tasks": [
+        "train_07_scale_clamp_add",
+        "train_02_gelu_bias"
+      ],
+      "rewards": [
+        2.552,
+        3.0,
+        3.0,
+        0.4,
+        1.598,
+        1.205,
+        1.6,
+        1.601
+      ],
+      "mean_reward": 1.8696,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 0.875,
+      "mean_speedup_eager": 3.257,
+      "mean_roofline_pct": 37.94,
+      "active_groups": 2,
+      "loss": 7e-05,
+      "kl": 0.03591,
+      "grad_norm": 0.1597,
+      "lr": 1.5e-05,
+      "wall_s": 156.9
+    },
+    {
+      "step": 10,
+      "tasks": [
+        "train_08_swiglu_residual",
+        "train_10_l2_norm_scale"
+      ],
+      "rewards": [
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.075,
+        2.14,
+        0.4,
+        2.734
+      ],
+      "mean_reward": 2.4186,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 0.875,
+      "mean_speedup_eager": 5.815,
+      "mean_roofline_pct": 68.22,
+      "active_groups": 1,
+      "loss": 0.00135,
+      "kl": 0.05377,
+      "grad_norm": 0.1136,
+      "lr": 1.33e-05,
+      "wall_s": 130.07
+    },
+    {
+      "step": 11,
+      "tasks": [
+        "train_09_masked_scale_softmax",
+        "train_06_row_log_softmax"
+      ],
+      "rewards": [
+        0.4,
+        0.4,
+        0.2,
+        0.4,
+        2.901,
+        2.729,
+        0.4,
+        2.856
+      ],
+      "mean_reward": 1.2856,
+      "max_reward": 2.9005,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 0.875,
+      "hidden_pass_rate": 0.375,
+      "mean_speedup_eager": 4.109,
+      "mean_roofline_pct": 68.78,
+      "active_groups": 2,
+      "loss": -0.00074,
+      "kl": 0.01072,
+      "grad_norm": 0.1294,
+      "lr": 1.16e-05,
+      "wall_s": 131.35
+    },
+    {
+      "step": 12,
+      "tasks": [
+        "train_12_rope_1d",
+        "train_03_add_rmsnorm"
+      ],
+      "rewards": [
+        2.525,
+        3.0,
+        2.989,
+        2.535,
+        2.87,
+        2.39,
+        2.366,
+        2.918
+      ],
+      "mean_reward": 2.6991,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 1.0,
+      "mean_speedup_eager": 6.349,
+      "mean_roofline_pct": 57.23,
+      "active_groups": 2,
+      "loss": 0.00153,
+      "kl": 0.0526,
+      "grad_norm": 0.1096,
+      "lr": 1e-05,
+      "wall_s": 160.94
+    },
+    {
+      "step": 13,
+      "tasks": [
+        "train_12_rope_1d",
+        "train_03_add_rmsnorm"
+      ],
+      "rewards": [
+        3.0,
+        0.2,
+        3.0,
+        2.59,
+        2.905,
+        2.861,
+        2.89,
+        0.7
+      ],
+      "mean_reward": 2.2682,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 0.875,
+      "hidden_pass_rate": 0.75,
+      "mean_speedup_eager": 8.261,
+      "mean_roofline_pct": 74.47,
+      "active_groups": 2,
+      "loss": 0.00174,
+      "kl": 0.05019,
+      "grad_norm": 0.0762,
+      "lr": 8.6e-06,
+      "wall_s": 155.83
+    },
+    {
+      "step": 14,
+      "tasks": [
+        "train_11_geglu_mul",
+        "train_05_row_softmax"
+      ],
+      "rewards": [
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.839,
+        2.843,
+        2.788,
+        2.862
+      ],
+      "mean_reward": 2.9166,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 1.0,
+      "mean_speedup_eager": 5.611,
+      "mean_roofline_pct": 81.6,
+      "active_groups": 1,
+      "loss": 0.00018,
+      "kl": 0.00603,
+      "grad_norm": 0.0536,
+      "lr": 7.3e-06,
+      "wall_s": 116.27
+    },
+    {
+      "step": 15,
+      "tasks": [
+        "train_09_masked_scale_softmax",
+        "train_04_layernorm_affine"
+      ],
+      "rewards": [
+        0.2,
+        0.2,
+        0.0,
+        0.4,
+        2.741,
+        2.86,
+        2.861,
+        2.832
+      ],
+      "mean_reward": 1.5117,
+      "max_reward": 2.8607,
+      "ast_rate": 0.875,
+      "triton_launch_rate": 0.625,
+      "hidden_pass_rate": 0.5,
+      "mean_speedup_eager": 12.74,
+      "mean_roofline_pct": 68.32,
+      "active_groups": 2,
+      "loss": 0.00102,
+      "kl": 0.04146,
+      "grad_norm": 0.1706,
+      "lr": 6.3e-06,
+      "wall_s": 132.04
+    },
+    {
+      "step": 16,
+      "tasks": [
+        "train_08_swiglu_residual",
+        "train_06_row_log_softmax"
+      ],
+      "rewards": [
+        3.0,
+        3.0,
+        3.0,
+        3.0,
+        2.886,
+        2.834,
+        2.729,
+        2.775
+      ],
+      "mean_reward": 2.903,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 1.0,
+      "mean_speedup_eager": 5.766,
+      "mean_roofline_pct": 82.15,
+      "active_groups": 1,
+      "loss": 0.00034,
+      "kl": 0.00952,
+      "grad_norm": 0.206,
+      "lr": 5.6e-06,
+      "wall_s": 118.9
+    },
+    {
+      "step": 17,
+      "tasks": [
+        "train_01_silu_mul",
+        "train_02_gelu_bias"
+      ],
+      "rewards": [
+        2.0,
+        3.0,
+        3.0,
+        3.0,
+        1.599,
+        2.97,
+        2.963,
+        2.897
+      ],
+      "mean_reward": 2.6787,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 1.0,
+      "mean_speedup_eager": 5.085,
+      "mean_roofline_pct": 70.56,
+      "active_groups": 2,
+      "loss": 0.00138,
+      "kl": 0.04085,
+      "grad_norm": 0.1365,
+      "lr": 5.2e-06,
+      "wall_s": 144.97
+    },
+    {
+      "step": 18,
+      "tasks": [
+        "train_07_scale_clamp_add",
+        "train_10_l2_norm_scale"
+      ],
+      "rewards": [
+        2.978,
+        3.0,
+        2.546,
+        3.0,
+        2.812,
+        2.83,
+        2.842,
+        2.852
+      ],
+      "mean_reward": 2.8576,
+      "max_reward": 3.0,
+      "ast_rate": 1.0,
+      "triton_launch_rate": 1.0,
+      "hidden_pass_rate": 1.0,
+      "mean_speedup_eager": 7.291,
+      "mean_roofline_pct": 72.74,
+      "active_groups": 2,
+      "loss": 0.00162,
+      "kl": 0.04591,
+      "grad_norm": 0.1165,
+      "lr": 5e-06,
+      "wall_s": 141.56
+    }
+  ]
+}
