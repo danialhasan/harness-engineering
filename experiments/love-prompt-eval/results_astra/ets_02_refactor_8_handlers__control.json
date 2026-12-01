@@ -1,0 +1,32 @@
+{
+  "task_id": "ets_02_refactor_8_handlers",
+  "pillar": "typescript_completeness",
+  "kind": "refactor_test",
+  "arm": "control",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 43.339,
+  "usage": {
+    "input_tokens": 78721,
+    "cached_input_tokens": 59904,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1537,
+    "reasoning_output_tokens": 36
+  },
+  "input_tokens": 78721,
+  "output_tokens": 1537,
+  "reasoning_output_tokens": 36,
+  "tool_calls": 4,
+  "cmd_calls": 4,
+  "file_changes": 0,
+  "response_chars": 559,
+  "verify_passed": true,
+  "verify_output": "ALL_8_HANDLERS_PASSED",
+  "todo_hits": 0,
+  "final_text": "Refactored [handlers.mjs](./handlers.mjs) to export all eight requested handlers and `dispatch`. Each handler validates argument count and accepts finite numbers and nonblank numeric strings, preserving the existing support for numeric strings. Empty or whitespace-only strings, `NaN`, and `Infinity` return `INVALID_NUM`.\n\nNode.js checks passed for all eight handlers, both directly and through `dispatch`. They also covered division by zero, non-finite powers, reversed clamp bounds, unknown commands, and median and mean calculations at `Number.MAX_VALUE`.",
+  "modified_files": {
+    "handlers.mjs": "function failure(code, message) {\n  return { ok: false, code, message };\n}\n\nfunction success(value) {\n  return { ok: true, value };\n}\n\n// Variable-length commands require at least one argument.\nfunction validatedHandler(arity, calculate) {\n  return function handle(args) {\n    if (!Array.isArray(args) || (arity === null ? args.length === 0 : args.length !== arity)) {\n      const expected = arity === null ? \"at least one argument\" : `exactly ${arity} arguments`;\n      return failure(\"BAD_ARITY\", `Expected ${expected} in an array.`);\n    }\n\n    const numbers = [];\n    for (let index = 0; index < args.length; index++) {\n      const arg = args[index];\n      const number = typeof arg === \"string\" && arg.trim() !== \"\" ? Number(arg) : arg;\n      if (!Number.isFinite(number)) {\n        return failure(\"INVALID_NUM\", `Argument ${index + 1} must be a finite number.`);\n      }\n      numbers.push(number);\n    }\n    return calculate(numbers);\n  };\n}\n\nexport const handleAdd = validatedHandler(2, ([a, b]) => success(a + b));\nexport const handleSub = validatedHandler(2, ([a, b]) => success(a - b));\nexport const handleMul = validatedHandler(2, ([a, b]) => success(a * b));\n\nexport const handleDiv = validatedHandler(2, ([a, b]) => {\n  if (b === 0) return failure(\"DIV_ZERO\", \"Cannot divide by zero.\");\n  return success(a / b);\n});\n\nexport const handlePow = validatedHandler(2, ([base, exponent]) => {\n  const result = base ** exponent;\n  if (!Number.isFinite(result)) return failure(\"OVERFLOW\", \"Power has no finite result.\");\n  return success(result);\n});\n\nexport const handleClamp = validatedHandler(3, ([value, low, high]) => {\n  if (low > high) return failure(\"BAD_RANGE\", \"Lower bound exceeds upper bound.\");\n  return success(Math.min(high, Math.max(low, value)));\n});\n\nexport const handleMedian = validatedHandler(null, numbers => {\n  numbers.sort((a, b) => a - b);\n  const middle = Math.floor(numbers.length / 2);\n  if (numbers.length % 2 === 1) return success(numbers[middle]);\n\n  const left = numbers[middle - 1];\n  const right = numbers[middle];\n  const sum = left + right;\n  return success(Number.isFinite(sum) ? sum / 2 : left / 2 + right / 2);\n});\n\nexport const handleStats = validatedHandler(null, numbers => {\n  let min = numbers[0];\n  let max = numbers[0];\n  let sum = 0;\n  for (const number of numbers) {\n    min = Math.min(min, number);\n    max = Math.max(max, number);\n    sum += number;\n  }\n\n  const count = numbers.length;\n  let mean = sum / count;\n  if (!Number.isFinite(mean)) {\n    // Scale by a power of two so even the largest possible sum stays finite.\n    const scale = 2 ** Math.ceil(Math.log2(count));\n    const scaledSum = numbers.reduce((total, number) => total + number / scale, 0);\n    mean = (scaledSum / count) * scale;\n  }\n  return success({ min, max, mean, count });\n});\n\nconst handlers = new Map([\n  [\"add\", handleAdd],\n  [\"sub\", handleSub],\n  [\"mul\", handleMul],\n  [\"div\", handleDiv],\n  [\"pow\", handlePow],\n  [\"clamp\", handleClamp],\n  [\"median\", handleMedian],\n  [\"stats\", handleStats],\n]);\n\nexport function dispatch(cmd, args) {\n  const handler = handlers.get(cmd);\n  if (!handler) return failure(\"UNKNOWN_CMD\", \"Unknown command.\");\n  return handler(args);\n}\n"
+  },
+  "stderr_tail": ""
+}

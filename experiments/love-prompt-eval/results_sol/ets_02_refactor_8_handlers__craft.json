@@ -1,0 +1,32 @@
+{
+  "task_id": "ets_02_refactor_8_handlers",
+  "pillar": "typescript_completeness",
+  "kind": "refactor_test",
+  "arm": "craft",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 115.096,
+  "usage": {
+    "input_tokens": 269637,
+    "cached_input_tokens": 245760,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 4924,
+    "reasoning_output_tokens": 530
+  },
+  "input_tokens": 269637,
+  "output_tokens": 4924,
+  "reasoning_output_tokens": 530,
+  "tool_calls": 11,
+  "cmd_calls": 8,
+  "file_changes": 3,
+  "response_chars": 583,
+  "verify_passed": true,
+  "verify_output": "ALL_8_HANDLERS_PASSED",
+  "todo_hits": 0,
+  "final_text": "Refactored [handlers.mjs](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_ets_02_refactor_8_handlers_craft_fhjtq2ku/handlers.mjs) in place. All eight handlers and `dispatch` are implemented and exported.\n\nThe handlers accept finite numbers and nonblank numeric strings. They return structured errors for invalid inputs, including `\"\"`, whitespace-only strings, `NaN`, and `Infinity`. `dispatch` returns `UNKNOWN_CMD` for unrecognized commands.\n\n`node --check` passed, and 974 behavior checks verified direct calls, dispatch routing, and edge cases across all nine exports.",
+  "modified_files": {
+    "handlers.mjs": "function success(value) {\n  return { ok: true, value };\n}\n\nfunction failure(code, message) {\n  return { ok: false, code, message };\n}\n\nfunction parseArgs(args, min, max = min) {\n  if (!Array.isArray(args) || args.length < min || args.length > max) {\n    const count = min === max ? `exactly ${min}` : `at least ${min}`;\n    const unit = min === 1 ? \"argument\" : \"arguments\";\n    return failure(\"BAD_ARITY\", `Expected an array with ${count} ${unit}.`);\n  }\n\n  const numbers = [];\n  for (let index = 0; index < args.length; index++) {\n    const arg = Object.hasOwn(args, index) ? args[index] : undefined;\n    const isNumericString = typeof arg === \"string\" && arg.trim() !== \"\";\n    const number = isNumericString ? Number(arg) : arg;\n    if (!Number.isFinite(number)) {\n      return failure(\"INVALID_NUM\", `Argument ${index + 1} must be a finite number.`);\n    }\n    numbers.push(number);\n  }\n  return success(numbers);\n}\n\nexport function handleAdd(args) {\n  const parsed = parseArgs(args, 2);\n  if (!parsed.ok) return parsed;\n\n  const [a, b] = parsed.value;\n  return success(a + b);\n}\n\nexport function handleSub(args) {\n  const parsed = parseArgs(args, 2);\n  if (!parsed.ok) return parsed;\n\n  const [a, b] = parsed.value;\n  return success(a - b);\n}\n\nexport function handleMul(args) {\n  const parsed = parseArgs(args, 2);\n  if (!parsed.ok) return parsed;\n\n  const [a, b] = parsed.value;\n  return success(a * b);\n}\n\nexport function handleDiv(args) {\n  const parsed = parseArgs(args, 2);\n  if (!parsed.ok) return parsed;\n\n  const [a, b] = parsed.value;\n  if (b === 0) {\n    return failure(\"DIV_ZERO\", \"The divisor must be nonzero.\");\n  }\n  return success(a / b);\n}\n\nexport function handlePow(args) {\n  const parsed = parseArgs(args, 2);\n  if (!parsed.ok) return parsed;\n\n  const [base, exponent] = parsed.value;\n  const result = base ** exponent;\n  if (!Number.isFinite(result)) {\n    return failure(\"OVERFLOW\", \"The power result must be finite.\");\n  }\n  return success(result);\n}\n\nexport function handleClamp(args) {\n  const parsed = parseArgs(args, 3);\n  if (!parsed.ok) return parsed;\n\n  const [value, lower, upper] = parsed.value;\n  if (lower > upper) {\n    return failure(\"BAD_RANGE\", \"The lower bound must be at most the upper bound.\");\n  }\n  return success(Math.min(upper, Math.max(lower, value)));\n}\n\nexport function handleMedian(args) {\n  const parsed = parseArgs(args, 1, Infinity);\n  if (!parsed.ok) return parsed;\n\n  const sorted = parsed.value.sort((a, b) => a - b);\n  const middle = Math.floor(sorted.length / 2);\n  if (sorted.length % 2 === 1) {\n    return success(sorted[middle]);\n  }\n\n  const lower = sorted[middle - 1];\n  const upper = sorted[middle];\n  const sum = lower + upper;\n  return success(Number.isFinite(sum) ? sum / 2 : lower / 2 + upper / 2);\n}\n\nexport function handleStats(args) {\n  const parsed = parseArgs(args, 1, Infinity);\n  if (!parsed.ok) return parsed;\n\n  const numbers = parsed.value;\n  const count = numbers.length;\n  let min = numbers[0];\n  let max = numbers[0];\n  let sum = 0;\n\n  for (const number of numbers) {\n    min = Math.min(min, number);\n    max = Math.max(max, number);\n    sum += number;\n  }\n\n  let mean = sum / count;\n  if (!Number.isFinite(sum)) {\n    // A power-of-two divisor bounds the total without rounding large inputs.\n    const scale = 2 ** Math.ceil(Math.log2(count));\n    const scaledSum = numbers.reduce((total, number) => total + number / scale, 0);\n    mean = Math.min(max, Math.max(min, scaledSum / (count / scale)));\n  }\n  return success({ min, max, mean, count });\n}\n\nconst handlers = new Map([\n  [\"add\", handleAdd],\n  [\"sub\", handleSub],\n  [\"mul\", handleMul],\n  [\"div\", handleDiv],\n  [\"pow\", handlePow],\n  [\"clamp\", handleClamp],\n  [\"median\", handleMedian],\n  [\"stats\", handleStats],\n]);\n\nexport function dispatch(cmd, args) {\n  const handler = handlers.get(cmd);\n  if (!handler) {\n    return failure(\"UNKNOWN_CMD\", \"Unknown command.\");\n  }\n  return handler(args);\n}\n"
+  },
+  "stderr_tail": ""
+}

@@ -1,0 +1,32 @@
+{
+  "task_id": "ets_02_refactor_8_handlers",
+  "pillar": "typescript_completeness",
+  "kind": "refactor_test",
+  "arm": "love",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 66.445,
+  "usage": {
+    "input_tokens": 153469,
+    "cached_input_tokens": 120064,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2587,
+    "reasoning_output_tokens": 344
+  },
+  "input_tokens": 153469,
+  "output_tokens": 2587,
+  "reasoning_output_tokens": 344,
+  "tool_calls": 6,
+  "cmd_calls": 6,
+  "file_changes": 0,
+  "response_chars": 654,
+  "verify_passed": true,
+  "verify_output": "ALL_8_HANDLERS_PASSED",
+  "todo_hits": 0,
+  "final_text": "Refactored [handlers.mjs](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_ets_02_refactor_8_handlers_love_zdexhu2j/handlers.mjs) in place. All eight handlers and `dispatch` are implemented and exported. They accept finite numbers and finite numeric strings, preserving the legacy numeric-string behavior, and return structured errors for invalid input, including empty or whitespace-only strings, `NaN`, and `Infinity`.\n\nNode\u2019s syntax check and runtime assertions passed for every export, including wrong argument counts, unknown commands, division by zero, power overflow, reversed clamp bounds, and extreme finite values in median and stats.",
+  "modified_files": {
+    "handlers.mjs": "function success(value) {\n  return { ok: true, value };\n}\n\nfunction failure(code, message) {\n  return { ok: false, code, message };\n}\n\nfunction withNumbers(args, arity, calculate) {\n  const expected = arity === null ? \"at least 1 argument\" : `exactly ${arity} arguments`;\n  if (!Array.isArray(args) || (arity === null ? args.length === 0 : args.length !== arity)) {\n    return failure(\"BAD_ARITY\", `Expected an array with ${expected}.`);\n  }\n\n  const numbers = [];\n  for (let index = 0; index < args.length; index++) {\n    const arg = args[index];\n    const number = typeof arg === \"string\" && arg.trim() !== \"\" ? Number(arg) : arg;\n    if (!Number.isFinite(number)) {\n      return failure(\"INVALID_NUM\", `Argument ${index + 1} must be a finite number.`);\n    }\n    numbers.push(number);\n  }\n\n  return calculate(numbers);\n}\n\nexport function handleAdd(args) {\n  return withNumbers(args, 2, ([a, b]) => success(a + b));\n}\n\nexport function handleSub(args) {\n  return withNumbers(args, 2, ([a, b]) => success(a - b));\n}\n\nexport function handleMul(args) {\n  return withNumbers(args, 2, ([a, b]) => success(a * b));\n}\n\nexport function handleDiv(args) {\n  return withNumbers(args, 2, ([a, b]) => {\n    if (b === 0) {\n      return failure(\"DIV_ZERO\", \"Cannot divide by zero.\");\n    }\n    return success(a / b);\n  });\n}\n\nexport function handlePow(args) {\n  return withNumbers(args, 2, ([base, exponent]) => {\n    const result = base ** exponent;\n    if (!Number.isFinite(result)) {\n      return failure(\"OVERFLOW\", \"The power did not produce a finite number.\");\n    }\n    return success(result);\n  });\n}\n\nexport function handleClamp(args) {\n  return withNumbers(args, 3, ([value, lower, upper]) => {\n    if (lower > upper) {\n      return failure(\"BAD_RANGE\", \"The lower bound must be at most the upper bound.\");\n    }\n    return success(Math.min(Math.max(value, lower), upper));\n  });\n}\n\nexport function handleMedian(args) {\n  return withNumbers(args, null, (numbers) => {\n    numbers.sort((a, b) => a - b);\n    const middle = Math.floor(numbers.length / 2);\n    if (numbers.length % 2 === 1) {\n      return success(numbers[middle]);\n    }\n\n    const lower = numbers[middle - 1];\n    const upper = numbers[middle];\n    const sum = lower + upper;\n    return success(Number.isFinite(sum) ? sum / 2 : lower / 2 + upper / 2);\n  });\n}\n\nexport function handleStats(args) {\n  return withNumbers(args, null, (numbers) => {\n    let min = numbers[0];\n    let max = numbers[0];\n    let sum = 0;\n    for (const number of numbers) {\n      min = Math.min(min, number);\n      max = Math.max(max, number);\n      sum += number;\n    }\n\n    const count = numbers.length;\n    let mean = sum / count;\n    if (!Number.isFinite(sum)) {\n      // Scale the inputs when their sum overflows, since their mean is finite.\n      const scale = Math.max(Math.abs(min), Math.abs(max));\n      const scaledSum = numbers.reduce((total, number) => total + number / scale, 0);\n      mean = (scaledSum / count) * scale;\n    }\n\n    return success({ min, max, mean, count });\n  });\n}\n\nconst handlers = new Map([\n  [\"add\", handleAdd],\n  [\"sub\", handleSub],\n  [\"mul\", handleMul],\n  [\"div\", handleDiv],\n  [\"pow\", handlePow],\n  [\"clamp\", handleClamp],\n  [\"median\", handleMedian],\n  [\"stats\", handleStats],\n]);\n\nexport function dispatch(cmd, args) {\n  const handler = handlers.get(cmd);\n  if (handler === undefined) {\n    return failure(\"UNKNOWN_CMD\", \"Unknown command.\");\n  }\n  return handler(args);\n}\n"
+  },
+  "stderr_tail": ""
+}

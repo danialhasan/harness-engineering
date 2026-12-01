@@ -1,0 +1,209 @@
+<!doctype html>
+<html
+  lang="en"
+  data-composition-variables='[
+    {"id":"color-ground","type":"color","label":"Background","default":"#FFFFFF"},
+    {"id":"color-ink","type":"color","label":"Primary Ink","default":"#0F172A"},
+    {"id":"color-slate","type":"color","label":"Control Slate","default":"#64748B"},
+    {"id":"color-rose","type":"color","label":"Love Rose","default":"#E11D48"},
+    {"id":"color-cobalt","type":"color","label":"Craft Cobalt","default":"#2563EB"},
+    {"id":"color-amber","type":"color","label":"Confound Amber","default":"#D97706"},
+    {"id":"color-emerald","type":"color","label":"Verified Emerald","default":"#059669"},
+    {"id":"study-title","type":"string","label":"Study Title","default":"Does telling an AI you love it work, or is it placebo?"},
+    {"id":"model-name","type":"string","label":"Model Tested","default":"GPT-6.2-Astra"},
+    {"id":"repo-label","type":"string","label":"Source Label","default":"36 isolated runs · code & raw receipts in danialhasan/harness-engineering"}
+  ]'
+>
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1920, height=1080" />
+    <title>Does Telling an AI You Love It Work? A Controlled Ablation Study</title>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.15.0/dist/gsap.min.js"></script>
+    <style>
+      * {
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        margin: 0;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground, #ffffff);
+        color: var(--color-ink, #0f172a);
+        font-family: "Inter", sans-serif;
+        -webkit-font-smoothing: antialiased;
+      }
+      #root {
+        position: relative;
+        width: 1920px;
+        height: 1080px;
+        overflow: hidden;
+        background: var(--color-ground, #ffffff);
+      }
+      .scene-host {
+        position: absolute;
+        inset: 0;
+        width: 1920px;
+        height: 1080px;
+      }
+    </style>
+  </head>
+  <body>
+    <div
+      id="root"
+      data-composition-id="main"
+      data-start="0"
+      data-duration="52"
+      data-fps="30"
+      data-width="1920"
+      data-height="1080"
+    >
+      <!-- 7-Beat 52-Second Pedagogical Science Explainer -->
+      <div
+        id="beat1-claim"
+        class="scene-host"
+        data-composition-id="beat1-claim"
+        data-composition-src="compositions/beat1-claim.html"
+        data-start="0"
+        data-duration="7"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 1"
+      ></div>
+
+      <div
+        id="beat2-ablation"
+        class="scene-host"
+        data-composition-id="beat2-ablation"
+        data-composition-src="compositions/beat2-ablation.html"
+        data-start="7"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 2"
+      ></div>
+
+      <div
+        id="beat3-protocol"
+        class="scene-host"
+        data-composition-id="beat3-protocol"
+        data-composition-src="compositions/beat3-protocol.html"
+        data-start="15"
+        data-duration="7"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 3"
+      ></div>
+
+      <div
+        id="beat4-effort"
+        class="scene-host"
+        data-composition-id="beat4-effort"
+        data-composition-src="compositions/beat4-effort.html"
+        data-start="22"
+        data-duration="8"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 4"
+      ></div>
+
+      <div
+        id="beat5-confound"
+        class="scene-host"
+        data-composition-id="beat5-confound"
+        data-composition-src="compositions/beat5-confound.html"
+        data-start="30"
+        data-duration="9"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 5"
+      ></div>
+
+      <div
+        id="beat6-scorecard"
+        class="scene-host"
+        data-composition-id="beat6-scorecard"
+        data-composition-src="compositions/beat6-scorecard.html"
+        data-start="39"
+        data-duration="7"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 6"
+      ></div>
+
+      <div
+        id="beat7-takeaway"
+        class="scene-host"
+        data-composition-id="beat7-takeaway"
+        data-composition-src="compositions/beat7-takeaway.html"
+        data-start="46"
+        data-duration="6"
+        data-track-index="1"
+        data-track-kind="graphics"
+        data-width="1920"
+        data-height="1080"
+        style="z-index: 7"
+      ></div>
+
+      <!-- 120 BPM Minimal Electronic Bed (52.0s exact) -->
+      <audio
+        id="bgm-main"
+        class="clip"
+        src="assets/audio/bgm.mp3"
+        data-start="0"
+        data-duration="52"
+        data-track-index="10"
+        data-volume="0.72"
+      ></audio>
+
+      <!-- Synced Tactile Action Sound Effects -->
+      <audio id="sfx-b1-hi" class="clip" src="assets/sfx/click-soft.mp3" data-start="0.70" data-duration="0.28" data-track-index="11" data-volume="0.30"></audio>
+      <audio id="sfx-b1-q" class="clip" src="assets/sfx/pop.mp3" data-start="2.85" data-duration="0.34" data-track-index="12" data-volume="0.32"></audio>
+      <audio id="sfx-b1-cut" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="6.65" data-duration="0.35" data-track-index="11" data-volume="0.28"></audio>
+
+      <audio id="sfx-b2-stamp" class="clip" src="assets/sfx/error.mp3" data-start="8.70" data-media-start="0.58" data-duration="0.45" data-track-index="11" data-volume="0.42"></audio>
+      <audio id="sfx-b2-placebo" class="clip" src="assets/sfx/ping.mp3" data-start="10.15" data-duration="0.45" data-track-index="12" data-volume="0.36"></audio>
+      <audio id="sfx-b2-cut" class="clip" src="assets/sfx/whoosh.mp3" data-start="14.60" data-duration="0.40" data-track-index="11" data-volume="0.26"></audio>
+
+      <audio id="sfx-b3-s1" class="clip" src="assets/sfx/click-soft.mp3" data-start="15.20" data-duration="0.28" data-track-index="11" data-volume="0.26"></audio>
+      <audio id="sfx-b3-s2" class="clip" src="assets/sfx/pop.mp3" data-start="16.10" data-duration="0.32" data-track-index="12" data-volume="0.28"></audio>
+      <audio id="sfx-b3-s3" class="clip" src="assets/sfx/ping.mp3" data-start="17.90" data-duration="0.45" data-track-index="11" data-volume="0.34"></audio>
+
+      <audio id="sfx-b4-riser" class="clip" src="assets/sfx/riser.mp3" data-start="22.15" data-duration="1.15" data-track-index="11" data-volume="0.24"></audio>
+      <audio id="sfx-b4-love" class="clip" src="assets/sfx/pop.mp3" data-start="23.50" data-duration="0.32" data-track-index="12" data-volume="0.32"></audio>
+      <audio id="sfx-b4-craft" class="clip" src="assets/sfx/chime.mp3" data-start="25.05" data-duration="0.75" data-track-index="11" data-volume="0.34"></audio>
+
+      <audio id="sfx-b5-alert" class="clip" src="assets/sfx/error.mp3" data-start="31.95" data-media-start="0.58" data-duration="0.45" data-track-index="11" data-volume="0.44"></audio>
+      <audio id="sfx-b5-morph" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="34.40" data-duration="0.42" data-track-index="12" data-volume="0.30"></audio>
+      <audio id="sfx-b5-flip" class="clip" src="assets/sfx/sparkle.mp3" data-start="35.30" data-duration="0.80" data-track-index="11" data-volume="0.34"></audio>
+
+      <audio id="sfx-b6-r1" class="clip" src="assets/sfx/click-soft.mp3" data-start="39.25" data-duration="0.28" data-track-index="11" data-volume="0.24"></audio>
+      <audio id="sfx-b6-r2" class="clip" src="assets/sfx/click-soft.mp3" data-start="40.30" data-duration="0.28" data-track-index="12" data-volume="0.24"></audio>
+      <audio id="sfx-b6-r3" class="clip" src="assets/sfx/ping.mp3" data-start="41.35" data-duration="0.45" data-track-index="11" data-volume="0.34"></audio>
+
+      <audio id="sfx-b7-strike" class="clip" src="assets/sfx/whoosh-short.mp3" data-start="46.70" data-duration="0.40" data-track-index="12" data-volume="0.28"></audio>
+      <audio id="sfx-b7-thesis" class="clip" src="assets/sfx/chime.mp3" data-start="47.20" data-duration="1.10" data-track-index="11" data-volume="0.38"></audio>
+      <audio id="sfx-b7-rules" class="clip" src="assets/sfx/ping.mp3" data-start="48.00" data-duration="0.45" data-track-index="12" data-volume="0.28"></audio>
+    </div>
+    <script>
+      const mainTl = gsap.timeline({ paused: true });
+      window.__timelines["main"] = mainTl;
+      mainTl.seek(0);
+    </script>
+  </body>
+</html>

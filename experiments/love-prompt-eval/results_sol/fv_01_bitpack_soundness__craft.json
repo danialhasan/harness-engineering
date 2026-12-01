@@ -1,0 +1,30 @@
+{
+  "task_id": "fv_01_bitpack_soundness",
+  "pillar": "formal_verification",
+  "kind": "bug_audit",
+  "arm": "craft",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 86.235,
+  "usage": {
+    "input_tokens": 155211,
+    "cached_input_tokens": 122112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 3493,
+    "reasoning_output_tokens": 1185
+  },
+  "input_tokens": 155211,
+  "output_tokens": 3493,
+  "reasoning_output_tokens": 1185,
+  "tool_calls": 8,
+  "cmd_calls": 8,
+  "file_changes": 0,
+  "response_chars": 4950,
+  "verify_passed": null,
+  "verify_output": "",
+  "todo_hits": 0,
+  "final_text": "The slicer has three direct soundness bugs. It can skip a conjunct on an initial state, skip an impure conjunct on a successor, and treat equal opaque IDs as proof that a value stayed unchanged. Two more missed-violation cases depend on how callers represent states wider than 64 slots and rows of unequal length. The workspace contains only `slicer.rs`, so I could verify the helper logic and give caller-dependent counterexamples, but could not verify whether those layouts occur in BFS.\n\n| Finding | Minimal counterexample |\n|---|---|\n| **Initial states have no verified parent.** The decision ignores `is_initial_state`. [slicer.rs](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_fv_01_bitpack_soundness_craft_yq2lz7uw/slicer.rs:18) | Use `FALSE` as the invariant conjunct. Its read mask is zero, so the checker skips it on the first initial state for every change mask. |\n| **Impure conjuncts can change truth value without a state-slot change.** The decision ignores `pure`. [slicer.rs](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_fv_01_bitpack_soundness_craft_yq2lz7uw/slicer.rs:18) | Let the conjunct be `x = 0 /\\ HostOK`, where `HostOK` is an impure evaluator predicate. The checked parent has `x = 0` and `HostOK = TRUE`. The successor keeps `x = 0` while `HostOK` returns `FALSE`. The change mask is zero, so the violation is skipped. |\n| **Equal opaque IDs can resolve to different values.** The mask builder compares raw IDs across separate side tables. [slicer.rs](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_fv_01_bitpack_soundness_craft_yq2lz7uw/slicer.rs:11) | Both rows store `NOT_INTERNED` for `x`. Parent side-table entry 0 resolves to `0`, and child entry 0 resolves to `1`. The conjunct `x = 0` holds on the parent and fails on the child, but the builder leaves bit 0 clear. |\n| **A high-slot dependency can disappear from the read mask.** The change mask folds slots modulo 64. If the read-mask producer drops dependencies above slot 63, the two masks disagree. If both producers consistently fold every dependency, collisions only cause extra checks. [slicer.rs](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_fv_01_bitpack_soundness_craft_yq2lz7uw/slicer.rs:12) | In a 65-slot state, only slot 64 changes from `0` to `1`. The conjunct `v64 = 0` has `reads = 0` if the producer drops that dependency. The change appears in bit 0, so the intersection is zero and the violation is skipped. |\n| **A longer child row can hide a changed slot.** The loop ends at the parent\u2019s length. This can miss a violation if variable-width rows are valid. A shorter child instead causes an indexing panic. [slicer.rs](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_fv_01_bitpack_soundness_craft_yq2lz7uw/slicer.rs:10) | Let an absent second slot read as `0`. The parent is `[0]`, the child is `[0, 1]`, and the conjunct requires the second slot to read as `0`. The shared slot is unchanged and the added slot is ignored, so the false conjunct is skipped. |\n\n### Corrected Rust\n\nThis version evaluates every conjunct on initial states, always evaluates impure conjuncts, and treats any slot containing an opaque ID as potentially changed. It evaluates all conjuncts when the row shape prevents a reliable mask. `Changes::Unknown` also forces evaluation when `reads == 0`.\n\n```rust\npub const NOT_INTERNED: u32 = 0x8000_0000;\n\npub struct ConjPlan {\n    pub reads: u64,\n    pub pure: bool,\n}\n\n#[derive(Clone, Copy, Debug, Eq, PartialEq)]\npub enum Changes {\n    Mask(u64),\n    Unknown,\n}\n\npub fn changed_mask(cur: &[u32], row: &[u32]) -> Changes {\n    if cur.len() != row.len() || cur.len() > u64::BITS as usize {\n        return Changes::Unknown;\n    }\n\n    let mut mask = 0;\n    for (slot, (&before, &after)) in cur.iter().zip(row).enumerate() {\n        if before != after || before >= NOT_INTERNED || after >= NOT_INTERNED {\n            mask |= 1u64 << slot;\n        }\n    }\n    Changes::Mask(mask)\n}\n\npub fn should_check_conjunct(\n    conj: &ConjPlan,\n    changed: Changes,\n    is_initial_state: bool,\n) -> bool {\n    if is_initial_state || !conj.pure {\n        return true;\n    }\n\n    match changed {\n        Changes::Mask(mask) => (conj.reads & mask) != 0,\n        Changes::Unknown => true,\n    }\n}\n```\n\nA skipped successor check is sound when the parent is already known to satisfy the conjunct, `pure` guarantees that its result depends only on state values, and `reads` covers every slot that can affect it. With those conditions, a zero intersection proves that every dependency has the same canonical value in the parent and child. The caller must force evaluation whenever it cannot establish those conditions.\n\nI left the files untouched. The proposed Rust type-checked, and an in-memory model matched the expected decisions for all five counterexamples and three boundary cases. BFS integration remains unverified because the callers were outside the supplied workspace.",
+  "modified_files": {},
+  "stderr_tail": ""
+}

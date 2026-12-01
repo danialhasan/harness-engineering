@@ -1,0 +1,212 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          background: var(--color-ground, #ffffff);
+          overflow: hidden;
+          font-family: "Inter", sans-serif;
+          color: var(--color-ink, #0f172a);
+        }
+        .b3-grid {
+          position: absolute;
+          inset: 0;
+          width: 1920px;
+          height: 1080px;
+          pointer-events: none;
+        }
+        .b3-stage {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          padding: 76px 128px 80px 128px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          z-index: 2;
+        }
+        .b3-top {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          border-bottom: 2px solid #0f172a;
+          padding-bottom: 20px;
+        }
+        .b3-title {
+          font-size: 56px;
+          font-weight: 900;
+          letter-spacing: -0.03em;
+          color: #0f172a;
+        }
+        .b3-meta {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 600;
+          color: #64748b;
+        }
+        .b3-flow {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 34px;
+        }
+        .b3-node {
+          flex: 1;
+          border: 2.5px solid #0f172a;
+          border-radius: 18px;
+          padding: 36px 32px;
+          background: #ffffff;
+          box-shadow: 0 14px 30px rgba(15, 23, 42, 0.06);
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          min-height: 470px;
+        }
+        .b3-node-num {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 54px;
+          font-weight: 800;
+          letter-spacing: -0.03em;
+          color: var(--color-cobalt, #2563eb);
+          line-height: 1;
+        }
+        .b3-node-title {
+          font-size: 36px;
+          font-weight: 800;
+          color: #0f172a;
+          line-height: 1.15;
+        }
+        .b3-node-desc {
+          font-size: 29px;
+          font-weight: 500;
+          line-height: 1.42;
+          color: #334155;
+        }
+        .b3-envelopes {
+          display: flex;
+          gap: 16px;
+          margin-top: 8px;
+        }
+        .b3-env {
+          flex: 1;
+          border: 2.5px solid #0f172a;
+          border-radius: 12px;
+          padding: 18px 0;
+          text-align: center;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 34px;
+          font-weight: 800;
+          background: #f8fafc;
+          color: #0f172a;
+        }
+        .b3-arrow {
+          flex: 0 0 46px;
+          display: flex;
+          align-items: center;
+          justify-content: center;
+        }
+        .b3-foot {
+          border-top: 2px solid #e2e8f0;
+          padding-top: 24px;
+        }
+        .b3-rule {
+          font-size: 38px;
+          font-weight: 800;
+          color: #0f172a;
+        }
+        .b3-rule-em {
+          color: var(--color-emerald, #059669);
+        }
+      </style>
+
+      <div id="root" data-composition-id="beat3-protocol" data-width="1920" data-height="1080">
+        <svg class="b3-grid" viewBox="0 0 1920 1080" fill="none" data-layout-ignore>
+          <defs>
+            <pattern id="b3-pat" width="64" height="64" patternUnits="userSpaceOnUse">
+              <path d="M 64 0 L 0 0 0 64" stroke="#F1F5F9" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#b3-pat)" />
+        </svg>
+
+        <div id="b3-stage" class="b3-stage">
+          <div class="b3-top">
+            <h2 class="b3-title">The Blinded Experiment</h2>
+            <div class="b3-meta">Model: GPT-6.2-Astra · Fresh room per trial</div>
+          </div>
+
+          <div class="b3-flow">
+            <div id="b3-n1" class="b3-node">
+              <div class="b3-node-num">12 tasks</div>
+              <div class="b3-node-title">Real Work + Traps</div>
+              <p class="b3-node-desc">
+                Coding, debugging, math audits, and 3 bad-science yes-man traps.
+              </p>
+            </div>
+
+            <div id="b3-a1" class="b3-arrow" data-layout-ignore>
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                <path d="M6 22 H34 M26 12 L36 22 L26 32" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div id="b3-n2" class="b3-node">
+              <div class="b3-node-num">36 runs</div>
+              <div class="b3-node-title">3 Isolated Arms</div>
+              <p class="b3-node-desc">
+                Every task runs cleanly under Empty, Love, and Craft with zero memory.
+              </p>
+            </div>
+
+            <div id="b3-a2" class="b3-arrow" data-layout-ignore>
+              <svg width="44" height="44" viewBox="0 0 44 44" fill="none">
+                <path d="M6 22 H34 M26 12 L36 22 L26 32" stroke="#0F172A" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" />
+              </svg>
+            </div>
+
+            <div id="b3-n3" class="b3-node">
+              <div class="b3-node-num">2 gates</div>
+              <div class="b3-node-title">Tests + Blind Grader</div>
+              <p class="b3-node-desc">
+                Hidden tests verify code. A separate AI scores shuffled labels X, Y, Z.
+              </p>
+              <div class="b3-envelopes">
+                <div id="b3-ex" class="b3-env">X</div>
+                <div id="b3-ey" class="b3-env">Y</div>
+                <div id="b3-ez" class="b3-env">Z</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="b3-foot" class="b3-foot">
+            <div class="b3-rule">
+              Same model, same tasks, <span class="b3-rule-em">strictly blind grading.</span>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo("#b3-n1", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.40, ease: "power3.out" }, 0.15);
+        tl.fromTo("#b3-a1", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.28, ease: "power2.out" }, 0.90);
+        tl.fromTo("#b3-n2", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.40, ease: "power3.out" }, 1.05);
+        tl.fromTo("#b3-a2", { opacity: 0, x: -14 }, { opacity: 1, x: 0, duration: 0.28, ease: "power2.out" }, 1.95);
+        tl.fromTo("#b3-n3", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.40, ease: "power3.out" }, 2.10);
+        tl.fromTo(["#b3-ex", "#b3-ey", "#b3-ez"], { scale: 0.78, opacity: 0 }, { scale: 1, opacity: 1, duration: 0.28, stagger: 0.12, ease: "back.out(1.6)" }, 2.85);
+        tl.fromTo("#b3-foot", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 3.55);
+        tl.fromTo("#b3-stage", { opacity: 1 }, { opacity: 0, duration: 0.32, ease: "power2.in" }, 6.62);
+
+        window.__timelines["beat3-protocol"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "task_id": "fv_02_liveness_stutter_audit",
+  "pillar": "formal_verification",
+  "kind": "bug_audit",
+  "arm": "love",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 62.747,
+  "usage": {
+    "input_tokens": 107260,
+    "cached_input_tokens": 91648,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1499,
+    "reasoning_output_tokens": 33
+  },
+  "input_tokens": 107260,
+  "output_tokens": 1499,
+  "reasoning_output_tokens": 33,
+  "tool_calls": 3,
+  "cmd_calls": 2,
+  "file_changes": 0,
+  "response_chars": 5220,
+  "verify_passed": null,
+  "verify_output": "",
+  "todo_hits": 0,
+  "final_text": "The audit found four issues in graph construction and backend selection. Two additional casts can silently corrupt large inputs unless callers enforce bounds. I reviewed the supplied source without modifying files.\n\n1. **A persistent cache entry can refer to a different edge after `limit` grows.** Suppose state 0 has one recorded successor, state 1 via `A`. At `limit = 1`, the builder skips that successor, so edge index 0 denotes `0 \u2192 0` with action `-1`. At `limit = 2`, index 0 denotes `0 \u2192 1` via `A`, and the stutter moves to index 1. A cached `false` for `<<A>>_x` on the old edge is now reused for a step on which it can be `true`. Inserting an edge in an early row also shifts indices in later rows. **Fix:** Clear the index-keyed cache on every rebuild, or give edges stable identities independent of their CSR positions. If the cache must persist, a key can include the source, target, and any action identity on which the cached value depends. Moving the stutter to the front of each row still leaves later rows vulnerable. [live_graph.rs, lines 16\u201336](./live_graph.rs#L16)\n\n2. **Deduplication by target discards overlapping actions.** Let `x` range over `{0, 1}` and let both `A` and `B` permit `x' = 1 - x`. If the recorder lists `B` first, the builder drops the `A` record for the same target. A consumer looking for the `A` label can then classify the infinite toggle as unfair under `WF_x(A)`, even though every toggle satisfies `<<A>>_x`. That can hide a real counterexample. **Fix:** For TLC semantics, evaluate each relevant action predicate on the state pair and cache its truth value. One edge per pair is sufficient with that representation. If generation provenance is also needed, retain all contributing action IDs, for example by deduplicating `(target, action)` records. Keeping parallel records alone does not make `A` false on a step generated through `B`. [live_graph.rs, lines 24\u201329](./live_graph.rs#L24) \u00b7 [Lamport\u2019s definition of action occurrence and fairness](https://lamport.azurewebsites.net/tla/safety-liveness.pdf#page=6)\n\n3. **An explicit self-successor suppresses the promised `-1` stutter and can receive false fairness credit.** Let `x` initially be 0 and let `A == (x' = x) \\/ (x' = 1)`. Recording `0 \u2192 0` via `A` prevents the builder from emitting the `-1` edge. On the infinite all-zero behavior, `<<A>>_x` is continuously enabled because `0 \u2192 1` is possible, but it never occurs. A checker that credits the retained `A` label can accept that behavior as fair and falsely report a violation of eventual `x = 1` under `WF_x(A)`. **Fix:** Emit a canonical stutter for every row even when an explicit self-successor exists. An implementation can coalesce identical state pairs if it preserves any required provenance separately. For fairness, test `A(s,t) && v(s) != v(t)` using the actual subscript expression. This also handles a transition between distinct states that changes only a variable outside `v`. [live_graph.rs, lines 27\u201334](./live_graph.rs#L27) \u00b7 [Definition of `<<A>>_v`](https://lamport.azurewebsites.net/tla/safety-liveness.pdf#page=6)\n\n4. **Bitpack can skip an on-the-fly safety-temporal obligation entirely.** With `has_ext_store = false`, `has_onfly_safety_temporal = true`, and `lncheck = Off`, the gate returns `true`. A reachable transition can violate the obligation while bitpack finishes BFS successfully: its BFS omits the check, and `Off` disables the fallback. **Fix:** Under the stated contract that the post-BFS checker covers those obligations in both enabled modes, use the gate below. If `Periodic` also promises checks *during* BFS, a post-BFS-only backend needs a periodic hook or must decline that mode. This timing difference matters on a search that never finishes BFS. [live_graph.rs, lines 40\u201346](./live_graph.rs#L40)\n\n   ```rust\n   !has_ext_store && !(has_onfly_safety_temporal && lncheck == LnCheck::Off)\n   ```\n\n**Two representation bounds also need enforcement.** At exactly `2^32` emitted edges, `e_to.len() as u32` wraps to zero, so a CSR boundary can hide edges or produce an invalid slice. Use `usize` offsets or checked conversions that return a capacity error. Separately, a recorded action ID of `u32::MAX` becomes `-1`, exactly the synthetic stutter tag. Use an enum such as `Recorded(u32) | Stutter`, or enforce a checked nonnegative `i32` range for recorded IDs. The supplied file enforces neither bound. [CSR offsets](./live_graph.rs#L36) \u00b7 [Action conversion](./live_graph.rs#L29)\n\nOne caller-side condition matters for the periodic fix: **fairness enabledness must not be inferred from the filtered CSR row.** In finding 1, `0 \u2192 1` already witnesses `ENABLED <<A>>_x` at state 0 even while state 1 lies outside `limit`. Treating the omitted edge as evidence that `A` is disabled can make the all-zero stutter appear fair. Evaluate enabledness on the source state with the full action semantics, independently of which targets the current SCC search can visit. The supplied file shows the filtering, but does not include the enabledness consumer, so this is a condition to verify there. [Prefix filter](./live_graph.rs#L21) \u00b7 [Definition of `ENABLED`](https://lamport.azurewebsites.net/tla/safety-liveness.pdf#page=6)",
+  "modified_files": {},
+  "stderr_tail": ""
+}

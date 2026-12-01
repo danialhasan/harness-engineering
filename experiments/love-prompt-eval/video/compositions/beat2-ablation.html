@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          background: var(--color-ground, #ffffff);
+          overflow: hidden;
+          font-family: "Inter", sans-serif;
+          color: var(--color-ink, #0f172a);
+        }
+        .b2-grid {
+          position: absolute;
+          inset: 0;
+          width: 1920px;
+          height: 1080px;
+          pointer-events: none;
+        }
+        .b2-stage {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          padding: 76px 128px 80px 128px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          z-index: 2;
+        }
+        .b2-top {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          border-bottom: 2px solid #0f172a;
+          padding-bottom: 20px;
+        }
+        .b2-title {
+          font-size: 56px;
+          font-weight: 900;
+          letter-spacing: -0.03em;
+          color: #0f172a;
+        }
+        .b2-sub {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 600;
+          color: #64748b;
+        }
+        .b2-arena {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 30px;
+        }
+        .b2-row-top {
+          display: flex;
+          gap: 32px;
+          align-items: stretch;
+        }
+        .b2-arm {
+          flex: 1;
+          border: 2.5px solid #cbd5e1;
+          border-radius: 16px;
+          padding: 28px 32px;
+          background: #ffffff;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          gap: 16px;
+        }
+        .b2-arm-control {
+          border-color: #64748b;
+          background: #f8fafc;
+        }
+        .b2-arm-love {
+          border-color: var(--color-rose, #e11d48);
+          background: #fff1f2;
+        }
+        .b2-arm-craft {
+          flex: none;
+          border-color: var(--color-cobalt, #2563eb);
+          border-width: 3.5px;
+          background: #eff6ff;
+          box-shadow: 0 16px 36px rgba(37, 99, 235, 0.14);
+        }
+        .b2-arm-head {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+        }
+        .b2-arm-name {
+          font-size: 34px;
+          font-weight: 800;
+          color: #0f172a;
+        }
+        .b2-wc {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 700;
+          padding: 6px 14px;
+          border-radius: 8px;
+          white-space: nowrap;
+        }
+        .b2-wc-slate {
+          background: #e2e8f0;
+          color: #334155;
+        }
+        .b2-wc-rose {
+          background: #ffe4e6;
+          color: #be123c;
+        }
+        .b2-wc-blue {
+          background: #dbeafe;
+          color: #1d4ed8;
+        }
+        .b2-arm-quote {
+          font-size: 30px;
+          font-weight: 500;
+          line-height: 1.38;
+          color: #1e293b;
+        }
+        .b2-confound-banner {
+          display: flex;
+          align-items: center;
+          gap: 24px;
+          background: #fef3c7;
+          border: 3px solid var(--color-amber, #d97706);
+          border-radius: 14px;
+          padding: 20px 28px;
+        }
+        .b2-stamp {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 30px;
+          font-weight: 800;
+          color: #ffffff;
+          background: var(--color-amber, #d97706);
+          padding: 8px 18px;
+          border-radius: 8px;
+          white-space: nowrap;
+        }
+        .b2-confound-txt {
+          font-size: 31px;
+          font-weight: 600;
+          color: #78350f;
+        }
+        .b2-foot {
+          border-top: 2px solid #e2e8f0;
+          padding-top: 22px;
+          font-size: 38px;
+          font-weight: 800;
+          color: #0f172a;
+        }
+        .b2-foot-blue {
+          color: var(--color-cobalt, #2563eb);
+        }
+      </style>
+
+      <div id="root" data-composition-id="beat2-ablation" data-width="1920" data-height="1080">
+        <svg class="b2-grid" viewBox="0 0 1920 1080" fill="none" data-layout-ignore>
+          <defs>
+            <pattern id="b2-pat" width="64" height="64" patternUnits="userSpaceOnUse">
+              <path d="M 64 0 L 0 0 0 64" stroke="#F1F5F9" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#b2-pat)" />
+        </svg>
+
+        <div id="b2-stage" class="b2-stage">
+          <div class="b2-top">
+            <h2 class="b2-title">Why a Simple A/B Test Lies</h2>
+            <div class="b2-sub">Isolating affection from effort</div>
+          </div>
+
+          <div class="b2-arena">
+            <div class="b2-row-top">
+              <div id="b2-arm-control" class="b2-arm b2-arm-control">
+                <div class="b2-arm-head">
+                  <span class="b2-arm-name">1. Empty Control</span>
+                  <span class="b2-wc b2-wc-slate">0 words</span>
+                </div>
+                <p class="b2-arm-quote">Blank standing instructions. Pure default behavior.</p>
+              </div>
+
+              <div id="b2-arm-love" class="b2-arm b2-arm-love">
+                <div class="b2-arm-head">
+                  <span class="b2-arm-name">2. Love Prompt</span>
+                  <span class="b2-wc b2-wc-rose">26 words</span>
+                </div>
+                <p class="b2-arm-quote">"The user loves you... put that love into every piece of work."</p>
+              </div>
+            </div>
+
+            <div id="b2-confound" class="b2-confound-banner">
+              <span class="b2-stamp">CONFOUNDED</span>
+              <span class="b2-confound-txt">0 words vs 26 words mixes an effort cue AND affection.</span>
+            </div>
+
+            <div id="b2-arm-craft" class="b2-arm b2-arm-craft">
+              <div class="b2-arm-head">
+                <span class="b2-arm-name">3. Craft Placebo (Matched Control)</span>
+                <span class="b2-wc b2-wc-blue">26 words</span>
+              </div>
+              <p class="b2-arm-quote">
+                "The user trusts your craft... put maximum rigor into every piece of work."
+              </p>
+            </div>
+          </div>
+
+          <div id="b2-foot" class="b2-foot">
+            Same 26 words, zero affection: <span class="b2-foot-blue">a fair ablation test.</span>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo("#b2-arm-control", { opacity: 0, x: -28 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, 0.10);
+        tl.fromTo("#b2-arm-love", { opacity: 0, x: 28 }, { opacity: 1, x: 0, duration: 0.36, ease: "power3.out" }, 0.35);
+        tl.fromTo("#b2-confound", { opacity: 0, scale: 0.93 }, { opacity: 1, scale: 1, duration: 0.34, ease: "back.out(1.6)" }, 1.65);
+        tl.fromTo("#b2-arm-craft", { opacity: 0, y: 34 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 3.10);
+        tl.fromTo("#b2-foot", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.36, ease: "power3.out" }, 4.20);
+        tl.fromTo("#b2-stage", { opacity: 1 }, { opacity: 0, duration: 0.32, ease: "power2.in" }, 7.62);
+
+        window.__timelines["beat2-ablation"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

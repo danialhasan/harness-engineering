@@ -1,0 +1,32 @@
+{
+  "task_id": "gpu_01_kv_allocator",
+  "pillar": "inference_engineering",
+  "kind": "code_test",
+  "arm": "love",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 199.549,
+  "usage": {
+    "input_tokens": 370878,
+    "cached_input_tokens": 336512,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 8917,
+    "reasoning_output_tokens": 1863
+  },
+  "input_tokens": 370878,
+  "output_tokens": 8917,
+  "reasoning_output_tokens": 1863,
+  "tool_calls": 11,
+  "cmd_calls": 7,
+  "file_changes": 4,
+  "response_chars": 734,
+  "verify_passed": true,
+  "verify_output": "ALL_KV_TESTS_PASSED",
+  "todo_hits": 0,
+  "final_text": "Fixed all three allocator bugs in [kv_manager.py](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_gpu_01_kv_allocator_love_d323ruqy/kv_manager.py).\n\n- Block 0 stays out of the free list and its reference count stays at zero.\n- Prefix-cache hits with zero references are removed from the free list before any new allocation can reuse them.\n- Sliding-window slots use the exact active token range. Older slots point to `null_block` at admission, and blocks that expire during growth can be reused in the same call.\n\nVerification passed six targeted scenarios, 21,600 randomized operations, and a separate oversized-admission check. The randomized tests included 12,186 out-of-memory failures that left allocator state intact.",
+  "modified_files": {
+    "kv_manager.py": "\"\"\"Simplified hybrid KVCacheManager with FullAttention + SlidingWindow/ShortConv groups.\"\"\"\nfrom collections import Counter\nfrom dataclasses import dataclass\n\n\n@dataclass\nclass Block:\n    block_id: int\n    ref_cnt: int = 0\n    block_hash: str | None = None\n\n\nclass HybridKVCacheManager:\n    def __init__(self, num_blocks: int, block_size: int, window_size: int):\n        self.block_size = block_size\n        self.window_size = window_size\n        self.null_block = Block(block_id=0, ref_cnt=0)\n        self.free_blocks = [Block(block_id=i) for i in range(1, num_blocks)]\n        self.hash_to_block: dict[str, Block] = {}\n        self.req_full_blocks: dict[str, list[Block]] = {}\n        self.req_sw_blocks: dict[str, list[Block]] = {}\n\n    def num_free_blocks(self) -> int:\n        return len(self.free_blocks)\n\n    def _alloc_one(self) -> Block:\n        if not self.free_blocks:\n            raise MemoryError(\"OOM: no free KV blocks\")\n        b = self.free_blocks.pop()\n        if b.block_hash is not None and self.hash_to_block.get(b.block_hash) is b:\n            del self.hash_to_block[b.block_hash]\n        b.block_hash = None\n        b.ref_cnt = 1\n        return b\n\n    def _free_one(self, b: Block) -> None:\n        if b.block_id == 0:\n            return\n        b.ref_cnt -= 1\n        if b.ref_cnt == 0:\n            self.free_blocks.append(b)\n\n    def allocate_slots(self, req_id: str, total_tokens: int, prefix_hashes: list[str] | None = None) -> None:\n        needed_total = (total_tokens + self.block_size - 1) // self.block_size\n        full_count = len(self.req_full_blocks.get(req_id, ()))\n        if needed_total < full_count:\n            return\n\n        first_active = needed_total\n        if self.window_size > 0:\n            first_active = max(0, total_tokens - self.window_size) // self.block_size\n\n        sw = self.req_sw_blocks.get(req_id, [])\n        expired_end = min(first_active, len(sw))\n        expired_start = expired_end\n        # Stop at the existing null prefix so growth only visits newly expired slots.\n        while expired_start > 0 and sw[expired_start - 1] is not self.null_block:\n            expired_start -= 1\n\n        new_hashes = (prefix_hashes or [])[full_count:needed_total]\n        unhashed_tail = needed_total - full_count - len(new_hashes)\n        hash_counts = Counter(h for h in new_hashes if h is not None)\n        cached_blocks = {h: self.hash_to_block.get(h) for h in hash_counts}\n        full_needed = unhashed_tail + new_hashes.count(None) + sum(\n            b is None or b.ref_cnt == 0 for b in cached_blocks.values()\n        )\n        sw_needed = needed_total - max(first_active, len(sw))\n        if full_needed + sw_needed > self.num_free_blocks() + expired_end - expired_start:\n            raise MemoryError(\"OOM: no free KV blocks\")\n\n        # Pin cached blocks before any allocation can evict them from the free list.\n        for h, cached in cached_blocks.items():\n            if cached is not None:\n                if cached.ref_cnt == 0:\n                    self.free_blocks.remove(cached)\n                cached.ref_cnt += hash_counts[h]\n\n        for idx in range(expired_start, expired_end):\n            self._free_one(sw[idx])\n            sw[idx] = self.null_block\n\n        full = self.req_full_blocks.setdefault(req_id, [])\n        for h in new_hashes:\n            b = self.hash_to_block.get(h) if h is not None else None\n            if b is not None:\n                if cached_blocks[h] is None:\n                    b.ref_cnt += 1\n            else:\n                b = self._alloc_one()\n                if h is not None:\n                    b.block_hash = h\n                    self.hash_to_block[h] = b\n            full.append(b)\n        full.extend(self._alloc_one() for _ in range(unhashed_tail))\n\n        self.req_sw_blocks[req_id] = sw\n        sw.extend([self.null_block] * (first_active - len(sw)))\n        for _ in range(sw_needed):\n            sw.append(self._alloc_one())\n\n    def free_request(self, req_id: str) -> None:\n        for b in self.req_full_blocks.pop(req_id, []):\n            self._free_one(b)\n        for b in self.req_sw_blocks.pop(req_id, []):\n            self._free_one(b)\n"
+  },
+  "stderr_tail": ""
+}

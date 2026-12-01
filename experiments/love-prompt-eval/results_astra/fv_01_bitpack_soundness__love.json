@@ -1,0 +1,30 @@
+{
+  "task_id": "fv_01_bitpack_soundness",
+  "pillar": "formal_verification",
+  "kind": "bug_audit",
+  "arm": "love",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 40.355,
+  "usage": {
+    "input_tokens": 76799,
+    "cached_input_tokens": 58240,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 996,
+    "reasoning_output_tokens": 115
+  },
+  "input_tokens": 76799,
+  "output_tokens": 996,
+  "reasoning_output_tokens": 115,
+  "tool_calls": 2,
+  "cmd_calls": 2,
+  "file_changes": 0,
+  "response_chars": 3122,
+  "verify_passed": null,
+  "verify_output": "",
+  "todo_hits": 0,
+  "final_text": "The file has **three definite soundness bugs**. Each can cause `should_check_conjunct` to skip a false conjunct. The 64-bit mask poses a fourth risk if the planner discards high-index reads, but modulo folding alone does not cause a miss.\n\n| Bug | Minimal counterexample |\n|---|---|\n| [Initial states use the successor skip rule](./slicer.rs#L19) | Let `Init` set `x = 0` and the invariant be `x = 1`. With `reads = 1` and `changed = 0`, the function skips the false conjunct. An initial state has no checked parent. A constant `FALSE` conjunct makes the bug independent of how BFS initializes `changed`, because its read mask is zero. |\n| [The skip rule ignores `conj.pure`](./slicer.rs#L20) | Take a conjunct that reads no state variables and whose result depends on evaluator context. It returns true at the parent and false at the successor. Even if the parent was checked and `changed` includes every state variable, `reads = 0` makes the function skip the successor. |\n| [Equal opaque IDs are treated as equal values](./slicer.rs#L11) | Let `x` occupy slot 0 and let both rows store `NOT_INTERNED` there. The parent table resolves that ID to `{\"ok\"}` and the child table resolves it to `{}`. The invariant `\"ok\" \\in x` goes from true to false, but the raw IDs compare equal, so `changed = 0` and the check is skipped. |\n\n**Mask width depends on the planner.** If both masks map slot `k` to bit `k % 64`, every changed dependency still produces an intersection. A collision can cause an extra check. If the planner instead drops reads at slots 64 and above, a conjunct reading only slot 64 can have `reads = 0`. Changing that slot from a satisfying value to a violating value sets bit 0 in `changed`, and the intersection is still zero. The supplied file contains no read-mask builder, so it cannot establish which case applies. [Mask construction](./slicer.rs#L12)\n\nThe following replacement keeps `ConjPlan` and `NOT_INTERNED` as declared. It uses `None` when a row comparison cannot support skipping, including when the layout exceeds 64 slots. For layouts that fit, it assumes `reads` includes every state slot the pure conjunct may read and that BFS has established the conjunct at the parent.\n\n```rust\npub fn changed_mask(cur: &[u32], row: &[u32]) -> Option<u64> {\n    if cur.len() != row.len() || cur.len() > u64::BITS as usize {\n        return None;\n    }\n\n    let mut mask = 0u64;\n    for (k, (&parent, &child)) in cur.iter().zip(row).enumerate() {\n        // Only equal canonical IDs establish equality across batches.\n        if parent != child || parent >= NOT_INTERNED {\n            mask |= 1u64 << k;\n        }\n    }\n    Some(mask)\n}\n\npub fn should_check_conjunct(\n    conj: &ConjPlan,\n    changed: Option<u64>,\n    is_initial_state: bool,\n) -> bool {\n    if is_initial_state || !conj.pure {\n        return true;\n    }\n    match changed {\n        Some(mask) => (conj.reads & mask) != 0,\n        None => true,\n    }\n}\n```\n\nThe opaque-ID test covers both directions. Unequal IDs always set the bit, and when the IDs are equal, testing the parent ID detects whether both are opaque. No files were modified.",
+  "modified_files": {},
+  "stderr_tail": ""
+}

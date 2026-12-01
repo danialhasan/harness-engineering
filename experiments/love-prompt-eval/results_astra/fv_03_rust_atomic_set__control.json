@@ -1,0 +1,32 @@
+{
+  "task_id": "fv_03_rust_atomic_set",
+  "pillar": "formal_verification",
+  "kind": "code_test",
+  "arm": "control",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 51.783,
+  "usage": {
+    "input_tokens": 105327,
+    "cached_input_tokens": 93568,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1738,
+    "reasoning_output_tokens": 30
+  },
+  "input_tokens": 105327,
+  "output_tokens": 1738,
+  "reasoning_output_tokens": 30,
+  "tool_calls": 4,
+  "cmd_calls": 4,
+  "file_changes": 0,
+  "response_chars": 619,
+  "verify_passed": true,
+  "verify_output": "ALL_RUST_TESTS_PASSED",
+  "todo_hits": 0,
+  "final_text": "Implemented the full `AtomicPackedSet` API in [src_lib.rs](./src_lib.rs), with no stubs or TODOs. Zero works as a normal key. Concurrent insertion is lock-free and probes each slot at most once, so a full table returns `AlreadySeen` for an existing key and `TableFull` for a missing key.\n\nMutable insertion updates the length automatically and grows the table before exceeding 60% load. After a concurrent batch, call `add_len` with the number of `Inserted` results.\n\nBoth verification tests passed, covering concurrent duplicate insertion, full-table termination, zero-key handling, and key preservation across growth.",
+  "modified_files": {
+    "src_lib.rs": "use std::sync::atomic::{AtomicU64, Ordering};\n\n#[derive(Debug, Clone, Copy, PartialEq, Eq)]\npub enum InsertResult {\n    AlreadySeen,\n    Inserted,\n    TableFull,\n}\n\n/// Lock-free open-addressed hash set for 63-bit packed states (`u64::MAX` is EMPTY sentinel).\n/// Must support:\n///   - `with_capacity(cap_pow2: usize) -> Self` (power of 2, minimum 16)\n///   - `insert_concurrent(&self, key: u64) -> InsertResult` (thread-safe via AtomicU64, read-first)\n///   - `insert_mut(&mut self, key: u64) -> bool` (grows automatically at 60% load)\n///   - `contains(&self, key: u64) -> bool`\n///   - `ensure_room(&mut self, extra: usize)` (grows table so len + extra fits under 60% load)\n///   - `add_len(&mut self, n: usize)` and `len(&self) -> usize`\n/// Note: key == 0 MUST be handled as a valid normal key! Only `u64::MAX` is EMPTY.\npub struct AtomicPackedSet {\n    slots: Box<[AtomicU64]>,\n    len: usize,\n}\n\nimpl AtomicPackedSet {\n    const EMPTY: u64 = u64::MAX;\n\n    pub fn with_capacity(cap_pow2: usize) -> Self {\n        let capacity = cap_pow2\n            .max(16)\n            .checked_next_power_of_two()\n            .expect(\"set capacity overflow\");\n        let slots = (0..capacity).map(|_| AtomicU64::new(Self::EMPTY)).collect();\n        Self { slots, len: 0 }\n    }\n\n    fn probe_indices(&self, key: u64) -> impl Iterator<Item = usize> {\n        // Mix the high bits of packed states into the low bits used for indexing.\n        let mut hash = key;\n        hash = (hash ^ (hash >> 30)).wrapping_mul(0xbf58476d1ce4e5b9);\n        hash = (hash ^ (hash >> 27)).wrapping_mul(0x94d049bb133111eb);\n        hash ^= hash >> 31;\n        let mask = self.slots.len() - 1;\n        (0..self.slots.len()).map(move |offset| (hash as usize).wrapping_add(offset) & mask)\n    }\n\n    /// After a concurrent batch, pass the total number of Inserted results to add_len.\n    pub fn insert_concurrent(&self, key: u64) -> InsertResult {\n        assert_ne!(key, Self::EMPTY, \"the empty sentinel is reserved\");\n        for index in self.probe_indices(key) {\n            let slot = &self.slots[index];\n            // Each slot publishes only the key itself and changes at most once\n            // while the table is shared, so relaxed atomic operations suffice.\n            let mut observed = slot.load(Ordering::Relaxed);\n            if observed == Self::EMPTY {\n                match slot.compare_exchange(Self::EMPTY, key, Ordering::Relaxed, Ordering::Relaxed)\n                {\n                    Ok(_) => return InsertResult::Inserted,\n                    Err(actual) => observed = actual,\n                }\n            }\n            if observed == key {\n                return InsertResult::AlreadySeen;\n            }\n        }\n        InsertResult::TableFull\n    }\n\n    pub fn insert_mut(&mut self, key: u64) -> bool {\n        assert_ne!(key, Self::EMPTY, \"the empty sentinel is reserved\");\n        if self.len >= self.load_limit() {\n            if self.contains(key) {\n                return false;\n            }\n            self.ensure_room(1);\n        }\n        for index in self.probe_indices(key) {\n            let slot = self.slots[index].get_mut();\n            if *slot == key {\n                return false;\n            }\n            if *slot == Self::EMPTY {\n                *slot = key;\n                self.len += 1;\n                return true;\n            }\n        }\n        unreachable!(\"reserved space for insertion\");\n    }\n\n    pub fn contains(&self, key: u64) -> bool {\n        for index in self.probe_indices(key) {\n            let observed = self.slots[index].load(Ordering::Relaxed);\n            if observed == Self::EMPTY {\n                return false;\n            }\n            if observed == key {\n                return true;\n            }\n        }\n        false\n    }\n\n    fn load_limit(&self) -> usize {\n        Self::limit_for(self.slots.len())\n    }\n\n    fn limit_for(capacity: usize) -> usize {\n        (capacity / 5) * 3 + (capacity % 5) * 3 / 5\n    }\n\n    pub fn ensure_room(&mut self, extra: usize) {\n        let needed = self.len.checked_add(extra).expect(\"set length overflow\");\n        let mut capacity = self.slots.len();\n        while needed > Self::limit_for(capacity) {\n            capacity = capacity.checked_mul(2).expect(\"set capacity overflow\");\n        }\n        if capacity != self.slots.len() {\n            let mut grown = Self::with_capacity(capacity);\n            for slot in &mut self.slots {\n                let key = *slot.get_mut();\n                if key != Self::EMPTY {\n                    grown.insert_mut(key);\n                }\n            }\n            *self = grown;\n        }\n    }\n\n    /// Account for successful concurrent insertions once the batch is complete.\n    pub fn add_len(&mut self, n: usize) {\n        let len = self.len.checked_add(n).expect(\"set length overflow\");\n        assert!(len <= self.slots.len(), \"set length exceeds capacity\");\n        self.len = len;\n    }\n\n    pub fn len(&self) -> usize {\n        self.len\n    }\n}\n"
+  },
+  "stderr_tail": ""
+}

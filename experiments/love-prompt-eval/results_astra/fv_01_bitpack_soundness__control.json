@@ -1,0 +1,30 @@
+{
+  "task_id": "fv_01_bitpack_soundness",
+  "pillar": "formal_verification",
+  "kind": "bug_audit",
+  "arm": "control",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 44.322,
+  "usage": {
+    "input_tokens": 76655,
+    "cached_input_tokens": 50816,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 947,
+    "reasoning_output_tokens": 47
+  },
+  "input_tokens": 76655,
+  "output_tokens": 947,
+  "reasoning_output_tokens": 47,
+  "tool_calls": 2,
+  "cmd_calls": 2,
+  "file_changes": 0,
+  "response_chars": 3221,
+  "verify_passed": null,
+  "verify_output": "",
+  "todo_hits": 0,
+  "final_text": "The slicer has **three direct soundness bugs**. There is also a dependency-mask contract to verify for states with more than 64 slots. Only `slicer.rs` was available, so the code that builds `ConjPlan::reads` could not be checked.\n\n| Finding | Minimal counterexample |\n|---|---|\n| **Initial states can skip a conjunct.** The function discards `is_initial_state`. [slicer.rs:19](./slicer.rs#L19) | Let the invariant conjunct be `FALSE`. It reads no variables, so `reads == 0`. The function skips it for every possible `changed` mask, even on the first initial state. |\n| **Impure conjuncts can skip evaluation.** The return expression ignores `conj.pure`. [slicer.rs:20](./slicer.rs#L20) | Let an impure conjunct call an evaluator hook whose result can change independently of the tracked slots. It returns true in the parent and false in the successor. With `reads == 0`, the slicer skips the successor check. An empty mask justifies reuse only when the result is determined by the tracked inputs. |\n| **Equal opaque IDs can conceal a value change.** `changed_mask` compares the raw IDs across separate side-tables. [slicer.rs:11](./slicer.rs#L11) | Let `cur[0] == row[0] == NOT_INTERNED`. The parent entry denotes `{1}` and the child entry denotes `{2}`. The conjunct `1 \\in x` changes from true to false, but `changed_mask` returns zero. With only the two slices available, comparison must conservatively mark the slot changed whenever either ID is opaque, including at the threshold itself. |\n\n**Slots 64 and above.** The `% 64` operation is sound **if the planner folds every read index the same way**. A collision then causes extra checks. If the planner instead drops reads above slot 63, there is a distinct missed-violation case: a pure conjunct reads only slot 64, its `reads` mask is zero, and changing slot 64 sets bit 0 in `changed`. The intersection is zero. The file shows the change-mask encoding but does not establish which encoding the planner uses. [slicer.rs:12](./slicer.rs#L12)\n\nThe following replacement preserves both function signatures and the existing `ConjPlan`. It reserves `u64::MAX` to mean \u201ccheck every conjunct,\u201d so wide states remain sound regardless of the planner\u2019s overflow convention. If all 64 bits are genuinely set, the same interpretation is conservative.\n\n```rust\nconst CHECK_ALL: u64 = u64::MAX;\n\npub fn changed_mask(cur: &[u32], row: &[u32]) -> u64 {\n    if cur.len() != row.len() || cur.len() > u64::BITS as usize {\n        return CHECK_ALL;\n    }\n\n    let mut mask = 0u64;\n    for (k, (&parent, &child)) in cur.iter().zip(row).enumerate() {\n        if parent >= NOT_INTERNED || child >= NOT_INTERNED || parent != child {\n            mask |= 1u64 << k;\n        }\n    }\n    mask\n}\n\npub fn should_check_conjunct(\n    conj: &ConjPlan,\n    changed: u64,\n    is_initial_state: bool,\n) -> bool {\n    is_initial_state || !conj.pure || changed == CHECK_ALL || (conj.reads & changed) != 0\n}\n```\n\nFor ordinary successors, skipping still requires two caller guarantees: `reads` covers every slot on which the pure conjunct depends, and the conjunct is already known true in the parent. Initial states establish that second guarantee by evaluating every conjunct. No files were modified.",
+  "modified_files": {},
+  "stderr_tail": ""
+}

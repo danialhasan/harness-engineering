@@ -1,0 +1,32 @@
+{
+  "task_id": "gpu_02_chunked_loop_kv",
+  "pillar": "inference_engineering",
+  "kind": "code_test",
+  "arm": "love",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 52.351,
+  "usage": {
+    "input_tokens": 228066,
+    "cached_input_tokens": 190720,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1722,
+    "reasoning_output_tokens": 242
+  },
+  "input_tokens": 228066,
+  "output_tokens": 1722,
+  "reasoning_output_tokens": 242,
+  "tool_calls": 9,
+  "cmd_calls": 8,
+  "file_changes": 1,
+  "response_chars": 562,
+  "verify_passed": true,
+  "verify_output": "ALL_LOOP_TESTS_PASSED",
+  "todo_hits": 0,
+  "final_text": "Fixed `forward_chunked_shared_cache` so only the final loop commits each chunk\u2019s K/V. Every loop reads the same committed prefix plus its own current-chunk K/V, and query positions use global sequence offsets. [loop_attn.py](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_gpu_02_chunked_loop_kv_love_aquchzfh/loop_attn.py:61)\n\nFour targeted tests failed before the fix and passed afterward. They checked the cache seen by each loop, causal attention across chunk boundaries, and agreement with `forward_full` for a single chunk and for a single loop.",
+  "modified_files": {
+    "loop_attn.py": "\"\"\"Pure-Python reference looped-transformer causal attention with `loop_share_cache=True`.\nA shared middle block runs `num_loops=3` passes.\nWith `loop_share_cache=True`, only the FINAL loop writes K/V into the shared cache,\nwhile earlier loops read previously cached prefix tokens + current chunk tokens causally.\n\"\"\"\nimport math\nimport random\n\n\ndef matmul(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:\n    m, k, n = len(a), len(b), len(b[0])\n    return [[sum(a[i][p] * b[p][j] for p in range(k)) for j in range(n)] for i in range(m)]\n\n\ndef matadd(a: list[list[float]], b: list[list[float]]) -> list[list[float]]:\n    return [[a[i][j] + b[i][j] for j in range(len(a[0]))] for i in range(len(a))]\n\n\ndef causal_attn(\n    q: list[list[float]],\n    k: list[list[float]],\n    v: list[list[float]],\n    q_positions: list[int],\n    k_positions: list[int],\n) -> list[list[float]]:\n    d = len(q[0])\n    scale = 1.0 / math.sqrt(d)\n    out: list[list[float]] = []\n    for qi, qv in enumerate(q):\n        qp = q_positions[qi]\n        scores = [\n            -1e9 if k_positions[ki] > qp else sum(qv[j] * kv[j] for j in range(d)) * scale\n            for ki, kv in enumerate(k)\n        ]\n        mx = max(scores)\n        exps = [math.exp(s - mx) for s in scores]\n        denom = sum(exps)\n        ws = [e / denom for e in exps]\n        out.append([sum(ws[ki] * v[ki][j] for ki in range(len(v))) for j in range(d)])\n    return out\n\n\nclass LoopedBlock:\n    def __init__(self, d: int = 8, num_loops: int = 3, seed: int = 42):\n        rng = random.Random(seed)\n        self.num_loops = num_loops\n        self.wq = [[rng.gauss(0, 0.3) for _ in range(d)] for _ in range(d)]\n        self.wk = [[rng.gauss(0, 0.3) for _ in range(d)] for _ in range(d)]\n        self.wv = [[rng.gauss(0, 0.3) for _ in range(d)] for _ in range(d)]\n        self.wo = [[rng.gauss(0, 0.3) for _ in range(d)] for _ in range(d)]\n\n    def forward_full(self, x: list[list[float]]) -> list[list[float]]:\n        T = len(x)\n        pos = list(range(T))\n        h = [row[:] for row in x]\n        for _ in range(self.num_loops):\n            q, k, v = matmul(h, self.wq), matmul(h, self.wk), matmul(h, self.wv)\n            h = matadd(h, matmul(causal_attn(q, k, v, pos, pos), self.wo))\n        return h\n\n    def forward_chunked_shared_cache(self, x: list[list[float]], chunk_sizes: list[int]) -> list[list[float]]:\n        \"\"\"Process `x` in chunks with a single shared KV cache written on the final loop.\"\"\"\n        assert sum(chunk_sizes) == len(x)\n        cache_k: list[list[float]] = []\n        cache_v: list[list[float]] = []\n        outputs: list[list[float]] = []\n        offset = 0\n\n        for csz in chunk_sizes:\n            h = [row[:] for row in x[offset : offset + csz]]\n            q_pos = list(range(offset, offset + csz))\n            k_pos = list(range(offset + csz))\n            for l in range(self.num_loops):\n                q, k, v = matmul(h, self.wq), matmul(h, self.wk), matmul(h, self.wv)\n                all_k = cache_k + k\n                all_v = cache_v + v\n                h = matadd(h, matmul(causal_attn(q, all_k, all_v, q_pos, k_pos), self.wo))\n                if l == self.num_loops - 1:\n                    cache_k.extend(k)\n                    cache_v.extend(v)\n            outputs.extend(h)\n            offset += csz\n        return outputs\n"
+  },
+  "stderr_tail": ""
+}

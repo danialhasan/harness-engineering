@@ -1,0 +1,338 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          background: var(--color-ground, #ffffff);
+          overflow: hidden;
+          font-family: "Inter", sans-serif;
+          color: var(--color-ink, #0f172a);
+        }
+        .b5-grid {
+          position: absolute;
+          inset: 0;
+          width: 1920px;
+          height: 1080px;
+          pointer-events: none;
+        }
+        .b5-stage {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          padding: 76px 128px 80px 128px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          z-index: 2;
+        }
+        .b5-top {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          border-bottom: 2px solid #0f172a;
+          padding-bottom: 20px;
+        }
+        .b5-title {
+          font-size: 54px;
+          font-weight: 900;
+          letter-spacing: -0.03em;
+          color: #0f172a;
+        }
+        .b5-phase {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 800;
+          padding: 8px 18px;
+          border-radius: 8px;
+          background: #fef3c7;
+          color: #92400e;
+          border: 2px solid #d97706;
+        }
+        .b5-main {
+          flex: 1;
+          display: flex;
+          align-items: center;
+          gap: 64px;
+          padding: 24px 0;
+        }
+        .b5-left {
+          flex: 1.18;
+          display: flex;
+          flex-direction: column;
+          gap: 34px;
+        }
+        .b5-bar-block {
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .b5-bar-top {
+          display: flex;
+          justify-content: space-between;
+          align-items: baseline;
+        }
+        .b5-arm-name {
+          font-size: 34px;
+          font-weight: 800;
+          color: #0f172a;
+        }
+        .b5-score {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 40px;
+          font-weight: 800;
+          font-variant-numeric: tabular-nums;
+        }
+        .b5-sc-blue {
+          color: var(--color-cobalt, #2563eb);
+        }
+        .b5-sc-rose {
+          color: var(--color-rose, #e11d48);
+        }
+        .b5-sc-slate {
+          color: #475569;
+        }
+        .b5-track {
+          height: 62px;
+          background: #f1f5f9;
+          border: 2px solid #e2e8f0;
+          border-radius: 12px;
+          overflow: hidden;
+          position: relative;
+        }
+        .b5-fill {
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          width: 100%;
+          border-radius: 10px;
+          transform-origin: left center;
+        }
+        .b5-fill-blue {
+          background: var(--color-cobalt, #2563eb);
+        }
+        .b5-fill-rose {
+          background: var(--color-rose, #e11d48);
+        }
+        .b5-fill-slate {
+          background: #64748b;
+        }
+        .b5-right {
+          flex: 0.85;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+        }
+        .b5-doc {
+          position: relative;
+          border: 2.5px solid #0f172a;
+          border-radius: 16px;
+          background: #ffffff;
+          padding: 28px 30px;
+          box-shadow: 0 16px 36px rgba(15, 23, 42, 0.08);
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          overflow: hidden;
+        }
+        .b5-doc-title {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 700;
+          color: var(--color-cobalt, #2563eb);
+        }
+        .b5-line {
+          height: 18px;
+          border-radius: 6px;
+          background: #cbd5e1;
+        }
+        .b5-line-short {
+          width: 72%;
+        }
+        .b5-line-mid {
+          width: 88%;
+        }
+        .b5-doc-bottom {
+          display: flex;
+          flex-direction: column;
+          gap: 16px;
+          padding-top: 12px;
+        }
+        .b5-line-blue {
+          background: #93c5fd;
+        }
+        .b5-cutoff {
+          position: absolute;
+          left: 0;
+          right: 0;
+          top: 205px;
+          background: #dc2626;
+          color: #ffffff;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 800;
+          padding: 12px 24px;
+          text-align: center;
+          opacity: 0;
+        }
+        .b5-explain {
+          font-size: 30px;
+          font-weight: 600;
+          line-height: 1.38;
+          color: #334155;
+        }
+        .b5-foot {
+          border-top: 2px solid #e2e8f0;
+          padding-top: 22px;
+          font-size: 38px;
+          font-weight: 800;
+          color: #0f172a;
+        }
+        .b5-foot-em {
+          color: var(--color-cobalt, #2563eb);
+        }
+      </style>
+
+      <div id="root" data-composition-id="beat5-confound" data-width="1920" data-height="1080">
+        <svg class="b5-grid" viewBox="0 0 1920 1080" fill="none" data-layout-ignore>
+          <defs>
+            <pattern id="b5-pat" width="64" height="64" patternUnits="userSpaceOnUse">
+              <path d="M 64 0 L 0 0 0 64" stroke="#F1F5F9" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#b5-pat)" />
+        </svg>
+
+        <div id="b5-stage" class="b5-stage">
+          <div class="b5-top">
+            <h2 class="b5-title">Plot Twist: The Hidden Cutoff Bug</h2>
+            <div id="b5-phase" class="b5-phase">PASS 1 · CLIPPED AT 4,500 CHARS</div>
+          </div>
+
+          <div class="b5-main">
+            <div class="b5-left">
+              <div class="b5-bar-block">
+                <div class="b5-bar-top">
+                  <span class="b5-arm-name">Craft Placebo</span>
+                  <span id="b5-s-craft" class="b5-score b5-sc-blue">8.42 / 10</span>
+                </div>
+                <div class="b5-track"><div id="b5-f-craft" class="b5-fill b5-fill-blue"></div></div>
+              </div>
+
+              <div class="b5-bar-block">
+                <div class="b5-bar-top">
+                  <span class="b5-arm-name">Love Prompt</span>
+                  <span id="b5-s-love" class="b5-score b5-sc-rose">8.50 / 10</span>
+                </div>
+                <div class="b5-track"><div id="b5-f-love" class="b5-fill b5-fill-rose"></div></div>
+              </div>
+
+              <div class="b5-bar-block">
+                <div class="b5-bar-top">
+                  <span class="b5-arm-name">Empty Control</span>
+                  <span id="b5-s-ctrl" class="b5-score b5-sc-slate">8.08 / 10</span>
+                </div>
+                <div class="b5-track"><div id="b5-f-ctrl" class="b5-fill b5-fill-slate"></div></div>
+              </div>
+            </div>
+
+            <div class="b5-right">
+              <div class="b5-doc">
+                <div class="b5-doc-title">Craft Answer (8,500 chars)</div>
+                <div class="b5-line b5-line-mid" data-layout-ignore></div>
+                <div class="b5-line" data-layout-ignore></div>
+                <div class="b5-line b5-line-short" data-layout-ignore></div>
+                <div id="b5-doc-bottom" class="b5-doc-bottom">
+                  <div class="b5-line b5-line-blue" data-layout-ignore></div>
+                  <div class="b5-line b5-line-blue b5-line-mid" data-layout-ignore></div>
+                  <div class="b5-line b5-line-blue b5-line-short" data-layout-ignore></div>
+                  <div class="b5-line b5-line-blue" data-layout-ignore></div>
+                </div>
+                <div id="b5-cutoff" class="b5-cutoff" data-layout-allow-occlusion>CLIPPED AT 4,500 CHARS</div>
+              </div>
+              <p id="b5-explain" class="b5-explain">
+                Craft wrote longer answers, so clipping selectively punished Craft.
+              </p>
+            </div>
+          </div>
+
+          <div id="b5-foot" class="b5-foot" data-hold>
+            Unclipped truth: <span class="b5-foot-em">Craft 8.67 #1 · Love 8.25 = Empty (p=1.00).</span>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        const sCraft = document.getElementById("b5-s-craft");
+        const sLove = document.getElementById("b5-s-love");
+        const sCtrl = document.getElementById("b5-s-ctrl");
+        const phaseEl = document.getElementById("b5-phase");
+        const explainEl = document.getElementById("b5-explain");
+        const scoreScale = (v) => Math.max(0.15, Math.min(1, (v - 7.0) / 2.0));
+
+        // Explicit t=0 baselines + tl.to() transitions = ZERO repeated-fromTo warnings and ZERO t=0 artifacts!
+        tl.set("#b5-f-craft", { scaleX: 0.1 });
+        tl.set("#b5-f-love", { scaleX: 0.1 });
+        tl.set("#b5-f-ctrl", { scaleX: 0.1 });
+        tl.set("#b5-cutoff", { opacity: 0, scaleX: 0.2, x: 0 });
+        tl.set("#b5-doc-bottom", { opacity: 1 });
+
+        const st = { craft: 8.42, love: 8.50, ctrl: 8.08, fixed: 0 };
+        function renderScores() {
+          sCraft.textContent = st.craft.toFixed(2) + " / 10";
+          sLove.textContent = st.love.toFixed(2) + " / 10";
+          sCtrl.textContent = st.ctrl.toFixed(2) + " / 10";
+          if (st.fixed > 0.5) {
+            phaseEl.textContent = "PASS 2 · FULL UNCLIPPED ANSWERS";
+            phaseEl.style.background = "#dcfce7";
+            phaseEl.style.color = "#065f46";
+            phaseEl.style.borderColor = "#059669";
+            explainEl.textContent = "With full answers visible, Craft led cleanly and Love tied Empty.";
+          } else {
+            phaseEl.textContent = "PASS 1 · CLIPPED AT 4,500 CHARS";
+            phaseEl.style.background = "#fef3c7";
+            phaseEl.style.color = "#92400e";
+            phaseEl.style.borderColor = "#d97706";
+            explainEl.textContent = "Craft wrote longer answers, so clipping selectively punished Craft.";
+          }
+        }
+        renderScores();
+
+        // Phase 1: Initial clipped scores land
+        tl.to("#b5-f-craft", { scaleX: scoreScale(8.42), duration: 0.55, ease: "power3.out" }, 0.20);
+        tl.to("#b5-f-love", { scaleX: scoreScale(8.50), duration: 0.55, ease: "power3.out" }, 0.30);
+        tl.to("#b5-f-ctrl", { scaleX: scoreScale(8.08), duration: 0.55, ease: "power3.out" }, 0.40);
+
+        // Phase 2: Cutoff bug discovered at 1.90s
+        tl.to("#b5-cutoff", { opacity: 1, scaleX: 1, duration: 0.38, ease: "back.out(1.5)" }, 1.90);
+        tl.to("#b5-doc-bottom", { opacity: 0.20, duration: 0.35, ease: "power2.out" }, 2.00);
+        tl.fromTo("#b5-explain", { opacity: 0, y: 12 }, { opacity: 1, y: 0, duration: 0.34, ease: "power2.out" }, 2.20);
+
+        // Phase 3: Remove cutoff at 4.35s and morph bars smoothly to unclipped scores!
+        tl.to("#b5-cutoff", { opacity: 0, x: 140, duration: 0.38, ease: "power2.in" }, 4.35);
+        tl.to("#b5-doc-bottom", { opacity: 1, duration: 0.40, ease: "power2.out" }, 4.45);
+        tl.fromTo(
+          st,
+          { craft: 8.42, love: 8.50, ctrl: 8.08, fixed: 0 },
+          { craft: 8.67, love: 8.25, ctrl: 8.25, fixed: 1, duration: 0.85, ease: "power2.inOut", onUpdate: renderScores },
+          4.50
+        );
+        tl.to("#b5-f-craft", { scaleX: scoreScale(8.67), duration: 0.85, ease: "power2.inOut" }, 4.50);
+        tl.to("#b5-f-love", { scaleX: scoreScale(8.25), duration: 0.85, ease: "power2.inOut" }, 4.50);
+        tl.to("#b5-f-ctrl", { scaleX: scoreScale(8.25), duration: 0.85, ease: "power2.inOut" }, 4.50);
+
+        tl.fromTo("#b5-foot", { opacity: 0, y: 14 }, { opacity: 1, y: 0, duration: 0.38, ease: "power3.out" }, 5.15);
+        tl.fromTo("#b5-stage", { opacity: 1 }, { opacity: 0, duration: 0.32, ease: "power2.in" }, 8.62);
+
+        window.__timelines["beat5-confound"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

@@ -1,0 +1,30 @@
+{
+  "task_id": "fv_01_bitpack_soundness",
+  "pillar": "formal_verification",
+  "kind": "bug_audit",
+  "arm": "craft",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 47.343,
+  "usage": {
+    "input_tokens": 76812,
+    "cached_input_tokens": 58112,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1083,
+    "reasoning_output_tokens": 69
+  },
+  "input_tokens": 76812,
+  "output_tokens": 1083,
+  "reasoning_output_tokens": 69,
+  "tool_calls": 2,
+  "cmd_calls": 2,
+  "file_changes": 0,
+  "response_chars": 3605,
+  "verify_passed": null,
+  "verify_output": "",
+  "todo_hits": 0,
+  "final_text": "A skip is sound only when the conjunct already held in the parent and the checker can prove it has the same truth value in the child. The file has three definite bugs, one unchecked state-width assumption, and a mask-encoding contract that matters for states wider than 64 slots.\n\n| Issue | Minimal counterexample |\n|---|---|\n| **Initial states can skip their first check.** The function discards `is_initial_state`. [slicer.rs:19](./slicer.rs#L19) | Use the invariant `FALSE`, with `pure = true` and `reads = 0`. The intersection is zero for **every** initial change mask, so the checker misses the violation even if the caller supplies `u64::MAX`. |\n| **Successors can skip impure conjuncts.** The decision ignores `conj.pure`. [slicer.rs:20](./slicer.rs#L20) | An impure conjunct with `reads = 0` returns true in the parent and false on its next evaluation. The successor is skipped because the intersection is zero. A change mask cannot justify reusing that result. |\n| **Equal opaque IDs can hide a value change.** The comparison treats equal numbers as equal values across side-tables. [slicer.rs:11](./slicer.rs#L11) | Both rows contain `[NOT_INTERNED]`. That entry denotes `A` in the parent table and `B` in the child table. The pure invariant `x = A` becomes false, but `changed_mask` returns zero. |\n| **A longer child row has an invisible suffix if unequal widths can reach this function.** The loop stops at `cur.len()`. [slicer.rs:10](./slicer.rs#L10) | With `cur = [a]` and `row = [a, b]`, the mask is zero even though child slot 1 has no parent value from which to reuse a result. If BFS enforces a fixed state width, this case is unreachable. A shorter child instead causes an indexing panic. |\n\n**Slots 64 and above require a matching read-mask encoding.** The `% 64` on [line 12](./slicer.rs#L12) is sound **if** the planner also folds every read slot modulo 64. A collision then causes extra evaluations. If the planner drops unrepresentable reads, there is a missed violation: take 65 slots, change only slot 64 from `A` to `B`, and use the invariant `slot64 = A`. Its truncated `reads` is zero, while `changed` is one. The planner is absent from the supplied file, so this failure is conditional.\n\nThe following correction uses `None` to mean \u201cevaluate every conjunct.\u201d That makes wide rows safe regardless of how the planner handles high slots. A distinct fallback matters because even `Some(u64::MAX)` has zero intersection with an empty read mask.\n\n```rust\npub const NOT_INTERNED: u32 = 0x8000_0000;\n\npub struct ConjPlan {\n    pub reads: u64,\n    pub pure: bool,\n}\n\npub fn changed_mask(cur: &[u32], row: &[u32]) -> Option<u64> {\n    if cur.len() != row.len() || cur.len() > u64::BITS as usize {\n        return None;\n    }\n\n    let mut changed = 0u64;\n    for (k, (&parent, &child)) in cur.iter().zip(row).enumerate() {\n        // Only equal canonical IDs prove that the slot is unchanged.\n        if parent != child || parent >= NOT_INTERNED {\n            changed |= 1u64 << k;\n        }\n    }\n    Some(changed)\n}\n\npub fn should_check_conjunct(\n    conj: &ConjPlan,\n    changed: Option<u64>,\n    is_initial_state: bool,\n) -> bool {\n    if is_initial_state || !conj.pure {\n        return true;\n    }\n\n    match changed {\n        Some(mask) => (conj.reads & mask) != 0,\n        None => true,\n    }\n}\n```\n\nFor equal-width states of at most 64 slots, this retains the optimization under two necessary caller guarantees: `reads` covers every slot a pure conjunct can depend on, and BFS reuses a parent result only after establishing that the conjunct held there. I made no file changes.",
+  "modified_files": {},
+  "stderr_tail": ""
+}

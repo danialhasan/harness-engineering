@@ -1,0 +1,20 @@
+GOAL:    Leave a science-literate viewer (zero AI jargon) with two unforgettable lessons: (1) the viral "love prompt" boost is a placebo rigor cue, beaten by a 26-word plain-rigor control, and (2) a hidden 4,500-char grading cutoff almost fooled us into the wrong conclusion.
+OUTPUT:  HyperFrames, 1920 x 1080, 30 fps
+TIME:    52 s x 30 fps = 1560 frames; 120 BPM (15 frames per beat, 60 frames per 2s bar)
+LOOK:    Pure laboratory white ground (#FFFFFF) with subtle 64px architectural drafting grid (#F1F5F9, 1px); deep drafting ink (#0F172A); semantic role colors strictly mapped to experimental arms: Slate (#64748B) = Empty Control, Signal Rose (#E11D48) = Love Prompt, Cobalt (#2563EB) = Craft Placebo, Amber (#D97706) = Confound / Cutoff Alert, Emerald (#059669) = Verified Pass.
+         Display face: Inter 800/900 at 56-78px, tracking -0.03em.
+         Body & labels: Inter 500/600 at 30-38px (never below 28px so every line reads cleanly at 360px phone width).
+         Measurements, word counts, p-values, quotes: JetBrains Mono 600 at 28-44px, tabular-nums.
+         Medium: architectural scientific drafting plate; sharp 2px ink borders, crisp 0 12px 32px rgba(15,23,42,0.08) elevation on real artifacts, zero gradients, zero glow.
+OBJECTS: Real viral tweet screenshot (assets/img/viral-tweet.jpg, 1024x555), standing-instruction cards with live word counters, blinded shuffled envelopes (X/Y/Z), growing horizontal thinking-step bars, a physical 4,500-char red clipping scissors bar over a long response page, head-to-head tally bars, and a typographic strike-through conclusion plate.
+MOTION:  Enter: power3.out (12-18 frames); Data morphs: power2.inOut (18-24 frames); Stamps/impacts: back.out(1.6) (10-12 frames); Staggers: 4-6 frames. Zero transforms in CSS where GSAP animates; every animated element uses fromTo() on children of .clip elements.
+SHOTS:
+  1. beat1-claim     (0-7s,   f0-210):   Real tweet card visible at frame 0 (thumbnail-safe), rose highlighter sweeps across exact 26-word quote, headline asks: "Affection, or placebo?" SFX: soft click + pop.
+  2. beat2-ablation  (7-15s,  f210-450): 2-arm test (0 words vs 26 words) gets stamped CONFOUNDED; Cobalt 26-word Craft Placebo slides in to isolate affection from effort cue. SFX: whoosh + error stamp + pop.
+  3. beat3-protocol  (15-22s, f450-660): 12 real tasks x 3 prompts = 36 isolated runs -> automated code tests + blinded independent grader receiving shuffled X/Y/Z envelopes. SFX: whoosh-short + clicks + ping.
+  4. beat4-effort    (22-30s, f660-900): Horizontal bar chart of Private Thinking Steps: Empty 52 -> Love 100 (1.9x, p=0.047) -> Craft 136 (2.6x, p=0.004). SFX: riser + pop + pop + chime.
+  5. beat5-confound  (30-39s, f900-1170): Pass 1 scores (Love 8.50 > Craft 8.42) -> Amber scanner reveals red 4,500-char cutoff clipping Craft's longer answers -> cutoff lifts, bars smoothly morph to unclipped scores: Craft 8.67 #1, Love 8.25 ties Empty 8.25 (p=1.00). SFX: error + whoosh + sparkle.
+  6. beat6-scorecard (39-46s, f1170-1380): Three clean horizontal verification strips: Code Tests (5/5 all), Yes-Man Bad-Science Trap (No, 1.08/5 flattery all), Win/Loss vs Empty (Love 4W-4L-4T min 6 vs Craft 5W-0L-7T min 8). SFX: whoosh-short + clicks + ping.
+  7. beat7-takeaway  (46-52s, f1380-1560): Strike-through "Tell the AI you love it" -> Cobalt thesis "It was never affection. It was the rigor cue." + 2 rules (length-matched placebo; inspect grader for clipping). SFX: chime + ping.
+BANNED:  Dark void background; neon glow/bloom; purple/blue gradients; glassmorphism; cream serif "01/02" editorial clichés; pill-chip clutter; AI jargon (AGENTS.md, reasoning_output_tokens, claude -p, Promise.race, KL divergence, codex exec); three identical cards in a row; bullet slides; text below 28px; empty first frame; dead stretches > 3s; CSS transform + GSAP conflict.
+QA:      Verify via `npx hyperframes check --json` (0 errors), `npx hyperframes snapshot --review` (inspect beats, cuts, and 360px phone contact sheets via read_file), and `npx hyperframes audio love-prompt-explainer.mp4 --json`.

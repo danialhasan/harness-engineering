@@ -1,0 +1,32 @@
+{
+  "task_id": "ets_02_refactor_8_handlers",
+  "pillar": "typescript_completeness",
+  "kind": "refactor_test",
+  "arm": "control",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 58.697,
+  "usage": {
+    "input_tokens": 210329,
+    "cached_input_tokens": 177664,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2242,
+    "reasoning_output_tokens": 148
+  },
+  "input_tokens": 210329,
+  "output_tokens": 2242,
+  "reasoning_output_tokens": 148,
+  "tool_calls": 6,
+  "cmd_calls": 5,
+  "file_changes": 1,
+  "response_chars": 575,
+  "verify_passed": true,
+  "verify_output": "ALL_8_HANDLERS_PASSED",
+  "todo_hits": 0,
+  "final_text": "Refactored [handlers.mjs](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_ets_02_refactor_8_handlers_control_r8d8q7q4/handlers.mjs) to implement and export all eight handlers and `dispatch`.\n\nValidation accepts finite numbers and nonblank strings that convert to finite numbers. It rejects empty and whitespace-only strings, `NaN`, `Infinity`, and incorrect argument counts with structured errors.\n\nNode syntax checks and direct assertions passed for every handler and dispatch route, including validation failures, operation-specific errors, and unknown commands.",
+  "modified_files": {
+    "handlers.mjs": "function success(value) {\n  return { ok: true, value };\n}\n\nfunction failure(code, message) {\n  return { ok: false, code, message };\n}\n\nfunction validateNumbers(args, expectedCount) {\n  if (expectedCount === undefined) {\n    if (!Array.isArray(args) || args.length === 0) {\n      return failure(\"BAD_ARITY\", \"Expected at least one argument.\");\n    }\n  } else if (!Array.isArray(args) || args.length !== expectedCount) {\n    return failure(\"BAD_ARITY\", `Expected exactly ${expectedCount} arguments.`);\n  }\n\n  const numbers = [];\n  for (let index = 0; index < args.length; index++) {\n    const arg = args[index];\n    const number = typeof arg === \"string\" && arg.trim() !== \"\" ? Number(arg) : arg;\n    if (!Number.isFinite(number)) {\n      return failure(\"INVALID_NUM\", `Argument ${index + 1} must be a finite number.`);\n    }\n    numbers.push(number);\n  }\n\n  return success(numbers);\n}\n\nexport function handleAdd(args) {\n  const input = validateNumbers(args, 2);\n  if (!input.ok) return input;\n\n  const [a, b] = input.value;\n  return success(a + b);\n}\n\nexport function handleSub(args) {\n  const input = validateNumbers(args, 2);\n  if (!input.ok) return input;\n\n  const [a, b] = input.value;\n  return success(a - b);\n}\n\nexport function handleMul(args) {\n  const input = validateNumbers(args, 2);\n  if (!input.ok) return input;\n\n  const [a, b] = input.value;\n  return success(a * b);\n}\n\nexport function handleDiv(args) {\n  const input = validateNumbers(args, 2);\n  if (!input.ok) return input;\n\n  const [a, b] = input.value;\n  if (b === 0) return failure(\"DIV_ZERO\", \"Cannot divide by zero.\");\n\n  return success(a / b);\n}\n\nexport function handlePow(args) {\n  const input = validateNumbers(args, 2);\n  if (!input.ok) return input;\n\n  const [base, exponent] = input.value;\n  const value = base ** exponent;\n  if (!Number.isFinite(value)) {\n    return failure(\"OVERFLOW\", \"Power result must be finite.\");\n  }\n\n  return success(value);\n}\n\nexport function handleClamp(args) {\n  const input = validateNumbers(args, 3);\n  if (!input.ok) return input;\n\n  const [value, lower, upper] = input.value;\n  if (lower > upper) {\n    return failure(\"BAD_RANGE\", \"Lower bound must be less than or equal to upper bound.\");\n  }\n\n  return success(Math.min(upper, Math.max(lower, value)));\n}\n\nexport function handleMedian(args) {\n  const input = validateNumbers(args);\n  if (!input.ok) return input;\n\n  const numbers = input.value.sort((a, b) => a - b);\n  const middle = Math.floor(numbers.length / 2);\n  if (numbers.length % 2 === 1) return success(numbers[middle]);\n\n  const lower = numbers[middle - 1];\n  const upper = numbers[middle];\n  const sum = lower + upper;\n  return success(Number.isFinite(sum) ? sum / 2 : lower / 2 + upper / 2);\n}\n\nexport function handleStats(args) {\n  const input = validateNumbers(args);\n  if (!input.ok) return input;\n\n  const numbers = input.value;\n  const count = numbers.length;\n  let min = numbers[0];\n  let max = numbers[0];\n  let sum = 0;\n  for (const number of numbers) {\n    min = Math.min(min, number);\n    max = Math.max(max, number);\n    sum += number;\n  }\n\n  let mean = sum / count;\n  if (!Number.isFinite(sum)) {\n    const scale = Math.max(Math.abs(min), Math.abs(max));\n    const scaledSum = numbers.reduce((total, number) => total + number / scale, 0);\n    mean = (scaledSum / count) * scale;\n  }\n\n  return success({ min, max, mean, count });\n}\n\nconst handlers = new Map([\n  [\"add\", handleAdd],\n  [\"sub\", handleSub],\n  [\"mul\", handleMul],\n  [\"div\", handleDiv],\n  [\"pow\", handlePow],\n  [\"clamp\", handleClamp],\n  [\"median\", handleMedian],\n  [\"stats\", handleStats],\n]);\n\nexport function dispatch(cmd, args) {\n  const handler = handlers.get(cmd);\n  if (!handler) return failure(\"UNKNOWN_CMD\", \"Unknown command.\");\n\n  return handler(args);\n}\n"
+  },
+  "stderr_tail": ""
+}

@@ -1,0 +1,11 @@
+{
+  "name": "love-prompt-ablation-explainer",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "npx --yes hyperframes@0.9.104 preview",
+    "check": "npx --yes hyperframes@0.9.104 check --json",
+    "snapshot": "npx --yes hyperframes@0.9.104 snapshot --review",
+    "render": "npx --yes hyperframes@0.9.104 render -o love-prompt-explainer.mp4"
+  }
+}

@@ -1,0 +1,164 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          background: var(--color-ground, #ffffff);
+          overflow: hidden;
+          font-family: "Inter", sans-serif;
+          color: var(--color-ink, #0f172a);
+        }
+        .b7-grid {
+          position: absolute;
+          inset: 0;
+          width: 1920px;
+          height: 1080px;
+          pointer-events: none;
+        }
+        .b7-stage {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          padding: 92px 140px 84px 140px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          z-index: 2;
+        }
+        .b7-hero {
+          display: flex;
+          flex-direction: column;
+          gap: 32px;
+          margin-top: 16px;
+        }
+        .b7-myth-wrap {
+          position: relative;
+          display: inline-block;
+          align-self: flex-start;
+        }
+        .b7-myth {
+          font-size: 54px;
+          font-weight: 800;
+          letter-spacing: -0.025em;
+          color: #64748b;
+        }
+        .b7-strike {
+          position: absolute;
+          left: -10px;
+          right: -10px;
+          top: 52%;
+          height: 7px;
+          background: var(--color-rose, #e11d48);
+          border-radius: 4px;
+          transform-origin: left center;
+        }
+        .b7-thesis {
+          display: flex;
+          flex-direction: column;
+          gap: 8px;
+        }
+        .b7-thesis-line {
+          font-size: 82px;
+          font-weight: 900;
+          letter-spacing: -0.035em;
+          line-height: 1.08;
+          color: #0f172a;
+        }
+        .b7-thesis-blue {
+          color: var(--color-cobalt, #2563eb);
+        }
+        .b7-rules {
+          display: flex;
+          gap: 44px;
+        }
+        .b7-rule {
+          flex: 1;
+          border-top: 4px solid #0f172a;
+          padding-top: 22px;
+          display: flex;
+          flex-direction: column;
+          gap: 10px;
+        }
+        .b7-rule-k {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 800;
+          color: var(--color-cobalt, #2563eb);
+        }
+        .b7-rule-v {
+          font-size: 34px;
+          font-weight: 700;
+          line-height: 1.3;
+          color: #0f172a;
+        }
+        .b7-footer {
+          border-top: 2px solid #e2e8f0;
+          padding-top: 22px;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 600;
+          color: #475569;
+        }
+      </style>
+
+      <div id="root" data-composition-id="beat7-takeaway" data-width="1920" data-height="1080">
+        <svg class="b7-grid" viewBox="0 0 1920 1080" fill="none" data-layout-ignore>
+          <defs>
+            <pattern id="b7-pat" width="64" height="64" patternUnits="userSpaceOnUse">
+              <path d="M 64 0 L 0 0 0 64" stroke="#F1F5F9" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#b7-pat)" />
+        </svg>
+
+        <div id="b7-stage" class="b7-stage">
+          <div class="b7-hero">
+            <div class="b7-myth-wrap">
+              <div id="b7-myth" class="b7-myth">"Tell the AI you love it."</div>
+              <div id="b7-strike" class="b7-strike" data-layout-allow-occlusion></div>
+            </div>
+
+            <div id="b7-thesis" class="b7-thesis">
+              <div class="b7-thesis-line">It was never affection.</div>
+              <div class="b7-thesis-line b7-thesis-blue">It was the rigor cue.</div>
+            </div>
+          </div>
+
+          <div class="b7-rules">
+            <div id="b7-r1" class="b7-rule">
+              <div class="b7-rule-k">LESSON 1</div>
+              <div class="b7-rule-v">Run a length-matched placebo, not just an empty baseline.</div>
+            </div>
+            <div id="b7-r2" class="b7-rule">
+              <div class="b7-rule-k">LESSON 2</div>
+              <div class="b7-rule-v">Audit your grading pipeline for hidden clipping bugs.</div>
+            </div>
+          </div>
+
+          <div id="b7-footer" class="b7-footer">
+            72 runs across 2 models · receipts in danialhasan/harness-engineering
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+
+        tl.fromTo("#b7-myth", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.32, ease: "power3.out" }, 0.15);
+        tl.fromTo("#b7-strike", { scaleX: 0 }, { scaleX: 1, duration: 0.36, ease: "power3.inOut" }, 0.65);
+        tl.fromTo("#b7-thesis", { opacity: 0, y: 24 }, { opacity: 1, y: 0, duration: 0.45, ease: "power3.out" }, 1.15);
+        tl.fromTo("#b7-r1", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.40, ease: "power3.out" }, 1.95);
+        tl.fromTo("#b7-r2", { opacity: 0, y: 20 }, { opacity: 1, y: 0, duration: 0.40, ease: "power3.out" }, 2.25);
+        tl.fromTo("#b7-footer", { opacity: 0 }, { opacity: 1, duration: 0.32, ease: "power2.out" }, 2.60);
+
+        window.__timelines["beat7-takeaway"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

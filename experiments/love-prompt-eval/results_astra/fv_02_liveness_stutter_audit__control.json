@@ -1,0 +1,30 @@
+{
+  "task_id": "fv_02_liveness_stutter_audit",
+  "pillar": "formal_verification",
+  "kind": "bug_audit",
+  "arm": "control",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 58.51,
+  "usage": {
+    "input_tokens": 107107,
+    "cached_input_tokens": 84224,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1441,
+    "reasoning_output_tokens": 17
+  },
+  "input_tokens": 107107,
+  "output_tokens": 1441,
+  "reasoning_output_tokens": 17,
+  "tool_calls": 3,
+  "cmd_calls": 2,
+  "file_changes": 0,
+  "response_chars": 4750,
+  "verify_passed": null,
+  "verify_output": "",
+  "todo_hits": 0,
+  "final_text": "I found four defects in the supplied graph and backend contracts. The first can make a periodic check corrupt a later verdict even when the final graph contains every state. I also found a fairness condition to verify in the caller and two unchecked integer conversions. I did not modify any files.\n\n1. **A persistent cache entry can change which edge it describes.** Suppose state `0` has one recorded successor, `0 \u2192 1`, and `limit = 1`. The builder skips that successor and puts the synthetic `0 \u2192 0` edge at index `0`. At `limit = 2`, index `0` becomes `0 \u2192 1`, and the stutter moves to index `1`. A cached `FALSE` for \u201cdoes `x` change?\u201d on the old edge is now reused for a transition that can change `x`. Inserting one edge can also shift every subsequent row. **Fix:** Scope the index-keyed cache to one graph build, or give edges stable identities independent of their CSR positions. For a predicate evaluated solely on a state pair, `(source, target, predicate)` is a stable key. [live_graph.rs, lines 17\u201333](./live_graph.rs#L17)\n\n2. **Deduplication keeps only the first action that reaches a target.** Suppose `A` toggles Boolean `x`, and `B` sets `x` to `1` when `x = 0`. Both generate `0 \u2192 1`. If `A` is recorded first, the builder discards `B`. On the infinite alternating behavior `0, 1, 0, 1, \u2026`, every `0 \u2192 1` step satisfies `<<B>>_x`, so `SF_x(B)` holds. A checker using the retained action ID as its occurrence test can conclude that `B` never occurs. Reordering `Next` can then change the verdict. **Fix:** Evaluate the fairness predicates on `(source, target)`, or store the complete set of matching predicates on the edge. Keeping distinct `(target, action_id)` records preserves generator provenance, but treating them as mutually exclusive steps still gives the wrong TLA+ semantics when actions overlap. [live_graph.rs, lines 24\u201329](./live_graph.rs#L24) \u00b7 [Lamport\u2019s definition of an action step](https://lamport.azurewebsites.net/tla/safety-liveness.pdf#page=6)\n\n3. **An explicit self-successor suppresses the required `-1` stutter edge.** Let `A` choose either Boolean value for `x'`. At `x = 0`, `A` generates both `0 \u2192 0` and `0 \u2192 1`. The builder labels `0 \u2192 0` with `A` and omits the synthetic stutter. A fairness checker that credits the label can accept stuttering at `0` forever under `WF_x(A)`. That behavior is unfair because a change is continuously enabled and `x` never changes. **Fix:** For this representation, skip recorded full-state self-loops and emit exactly one `(i, i, -1)` per row. Evaluate `<<A>>_v` as `A(s,t) \u2227 v(s) \u2260 v(t)`. The projection test also matters on edges between distinct states: changing only `y` cannot discharge fairness indexed by `x`. [live_graph.rs, lines 27\u201334](./live_graph.rs#L27) \u00b7 [TLA+ fairness definitions](https://lamport.azurewebsites.net/tla/safety-liveness.pdf#page=6)\n\n4. **Bitpack can select a run in which neither backend phase checks a property.** With `has_onfly_safety_temporal = true`, `lncheck = Off`, and `has_ext_store = false`, the gate returns `true`. If a reachable state violates an on-the-fly `[]P` obligation, bitpack skips the BFS check and `Off` suppresses the post-BFS check, so the violation can go unreported. **Fix:** Under the stated contract that both `Periodic` and `Final` cover the deferred obligation, return `!has_ext_store && (!has_onfly_safety_temporal || lncheck != LnCheck::Off)`. This keeps bitpack available with `Off` when there is no on-the-fly obligation to lose. [live_graph.rs, lines 40\u201346](./live_graph.rs#L40)\n\n**One caller-dependent fairness risk:** A prefix graph can supply a real cycle while hiding an enabled exit. If `0 \u2192 1` is the only `A` step and `limit = 1`, the graph shows only stuttering at `0`. A periodic checker that infers `\u00acENABLED <<A>>_x` from that row can report the stuttering behavior as a fair counterexample to `<>(x = 1)` under `WF_x(A)`. Evaluate enabledness against the full action relation, or defer the verdict until the required enabledness facts are known. Filtering out-of-prefix targets is safe for this purpose if the caller obtains enabledness independently. The caller was not supplied. [live_graph.rs, lines 20\u201323](./live_graph.rs#L20) \u00b7 [Definition of `ENABLED`](https://lamport.azurewebsites.net/tla/safety-liveness.pdf#page=6)\n\n**Two representation limits can also corrupt results unless enforced upstream.** At `2^32` edges, `e_to.len() as u32` wraps to zero and can give a CSR row the wrong bounds. Separately, the valid input action ID `u32::MAX` casts to `-1` and collides with the stutter sentinel. Use `usize` or checked conversions for offsets, and represent the action as `Option<u32>` or an enum with a distinct `Stutter` variant. [live_graph.rs, lines 17\u201336](./live_graph.rs#L17)",
+  "modified_files": {},
+  "stderr_tail": ""
+}

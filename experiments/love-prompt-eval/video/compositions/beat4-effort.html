@@ -1,0 +1,251 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+  </head>
+  <body>
+    <template>
+      <style>
+        #root {
+          position: absolute;
+          inset: 0;
+          background: var(--color-ground, #ffffff);
+          overflow: hidden;
+          font-family: "Inter", sans-serif;
+          color: var(--color-ink, #0f172a);
+        }
+        .b4-grid {
+          position: absolute;
+          inset: 0;
+          width: 1920px;
+          height: 1080px;
+          pointer-events: none;
+        }
+        .b4-stage {
+          position: relative;
+          width: 100%;
+          height: 100%;
+          padding: 76px 128px 80px 128px;
+          display: flex;
+          flex-direction: column;
+          justify-content: space-between;
+          z-index: 2;
+        }
+        .b4-top {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          border-bottom: 2px solid #0f172a;
+          padding-bottom: 20px;
+        }
+        .b4-title {
+          font-size: 54px;
+          font-weight: 900;
+          letter-spacing: -0.03em;
+          color: #0f172a;
+        }
+        .b4-unit {
+          font-family: "JetBrains Mono", monospace;
+          font-size: 28px;
+          font-weight: 600;
+          color: #64748b;
+        }
+        .b4-chart {
+          flex: 1;
+          display: flex;
+          flex-direction: column;
+          justify-content: center;
+          gap: 38px;
+          padding: 20px 0;
+        }
+        .b4-row {
+          display: flex;
+          flex-direction: column;
+          gap: 12px;
+        }
+        .b4-row-head {
+          display: flex;
+          align-items: baseline;
+          justify-content: space-between;
+          gap: 24px;
+        }
+        .b4-arm-lbl {
+          font-size: 34px;
+          font-weight: 800;
+          color: #0f172a;
+        }
+        .b4-arm-note {
+          font-size: 29px;
+          font-weight: 600;
+          color: #475569;
+        }
+        .b4-note-rose {
+          color: var(--color-rose, #e11d48);
+        }
+        .b4-note-blue {
+          color: var(--color-cobalt, #2563eb);
+        }
+        .b4-bar-wrap {
+          display: flex;
+          align-items: center;
+          gap: 28px;
+        }
+        .b4-track {
+          flex: 1;
+          height: 78px;
+          background: #f1f5f9;
+          border-radius: 14px;
+          overflow: hidden;
+          position: relative;
+          border: 2px solid #e2e8f0;
+        }
+        .b4-fill {
+          position: absolute;
+          left: 0;
+          top: 0;
+          bottom: 0;
+          border-radius: 12px;
+          transform-origin: left center;
+        }
+        .b4-fill-slate {
+          width: 38.6%;
+          background: #64748b;
+        }
+        .b4-fill-rose {
+          width: 73.9%;
+          background: var(--color-rose, #e11d48);
+        }
+        .b4-fill-blue {
+          width: 100%;
+          background: var(--color-cobalt, #2563eb);
+        }
+        .b4-val {
+          flex: 0 0 430px;
+          font-family: "JetBrains Mono", monospace;
+          font-size: 32px;
+          font-weight: 800;
+          font-variant-numeric: tabular-nums;
+          color: #0f172a;
+          white-space: nowrap;
+        }
+        .b4-val-rose {
+          color: var(--color-rose, #e11d48);
+        }
+        .b4-val-blue {
+          color: var(--color-cobalt, #2563eb);
+        }
+        .b4-foot {
+          border-top: 2px solid #e2e8f0;
+          padding-top: 24px;
+          font-size: 38px;
+          font-weight: 800;
+          color: #0f172a;
+        }
+        .b4-foot-blue {
+          color: var(--color-cobalt, #2563eb);
+        }
+      </style>
+
+      <div id="root" data-composition-id="beat4-effort" data-width="1920" data-height="1080">
+        <svg class="b4-grid" viewBox="0 0 1920 1080" fill="none" data-layout-ignore>
+          <defs>
+            <pattern id="b4-pat" width="64" height="64" patternUnits="userSpaceOnUse">
+              <path d="M 64 0 L 0 0 0 64" stroke="#F1F5F9" stroke-width="1" />
+            </pattern>
+          </defs>
+          <rect width="1920" height="1080" fill="url(#b4-pat)" />
+        </svg>
+
+        <div id="b4-stage" class="b4-stage">
+          <div class="b4-top">
+            <h2 class="b4-title">Result 1: Why the Tweet Feels True</h2>
+            <div class="b4-unit">Mean Private Thinking Steps / Task</div>
+          </div>
+
+          <div class="b4-chart">
+            <div class="b4-row">
+              <div class="b4-row-head">
+                <span class="b4-arm-lbl">Empty Control (0 words)</span>
+                <span id="b4-n-ctrl" class="b4-arm-note">Default baseline</span>
+              </div>
+              <div class="b4-bar-wrap">
+                <div class="b4-track"><div id="b4-f-ctrl" class="b4-fill b4-fill-slate"></div></div>
+                <div id="b4-v-ctrl" class="b4-val">52 steps (1.0x)</div>
+              </div>
+            </div>
+
+            <div class="b4-row">
+              <div class="b4-row-head">
+                <span class="b4-arm-lbl">Love Prompt (26 words)</span>
+                <span id="b4-n-love" class="b4-arm-note b4-note-rose">Real lift over blank: why anecdotes feel true</span>
+              </div>
+              <div class="b4-bar-wrap">
+                <div class="b4-track"><div id="b4-f-love" class="b4-fill b4-fill-rose"></div></div>
+                <div id="b4-v-love" class="b4-val b4-val-rose">100 steps (1.9x · p=0.047)</div>
+              </div>
+            </div>
+
+            <div class="b4-row">
+              <div class="b4-row-head">
+                <span class="b4-arm-lbl">Craft Placebo (26 words)</span>
+                <span id="b4-n-craft" class="b4-arm-note b4-note-blue">Plain rigor beat love on 8 of 9 active tasks</span>
+              </div>
+              <div class="b4-bar-wrap">
+                <div class="b4-track"><div id="b4-f-craft" class="b4-fill b4-fill-blue"></div></div>
+                <div id="b4-v-craft" class="b4-val b4-val-blue">136 steps (2.6x · p=0.004)</div>
+              </div>
+            </div>
+          </div>
+
+          <div id="b4-foot" class="b4-foot">
+            Love nearly doubled thinking effort. <span class="b4-foot-blue">Plain rigor beat it.</span>
+          </div>
+        </div>
+      </div>
+
+      <script>
+        const tl = gsap.timeline({ paused: true });
+        const vCtrl = document.getElementById("b4-v-ctrl");
+        const vLove = document.getElementById("b4-v-love");
+        const vCraft = document.getElementById("b4-v-craft");
+
+        // Single deterministic clock drives all 3 counters cleanly with 0 repeated-fromTo warnings!
+        const clock = { t: 0 };
+        tl.fromTo(
+          clock,
+          { t: 0 },
+          {
+            t: 4.5,
+            duration: 4.5,
+            ease: "none",
+            onUpdate: () => {
+              const p1 = Math.max(0, Math.min(1, (clock.t - 0.25) / 0.70));
+              const p2 = Math.max(0, Math.min(1, (clock.t - 1.45) / 0.90));
+              const p3 = Math.max(0, Math.min(1, (clock.t - 3.00) / 1.00));
+              vCtrl.textContent = Math.round(p1 * 52.4) + " steps (1.0x)";
+              vLove.textContent = Math.round(p2 * 100.3) + " steps (1.9x · p=0.047)";
+              vCraft.textContent = Math.round(p3 * 135.7) + " steps (2.6x · p=0.004)";
+            },
+          },
+          0
+        );
+
+        tl.fromTo("#b4-f-ctrl", { scaleX: 0.02 }, { scaleX: 1, duration: 0.70, ease: "power3.out" }, 0.25);
+        tl.fromTo("#b4-v-ctrl", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 0.25);
+
+        tl.fromTo("#b4-f-love", { scaleX: 0.02 }, { scaleX: 1, duration: 0.90, ease: "power3.out" }, 1.45);
+        tl.fromTo("#b4-v-love", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 1.45);
+        tl.fromTo("#b4-n-love", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 2.25);
+
+        tl.fromTo("#b4-f-craft", { scaleX: 0.02 }, { scaleX: 1, duration: 1.00, ease: "power3.out" }, 3.00);
+        tl.fromTo("#b4-v-craft", { opacity: 0 }, { opacity: 1, duration: 0.25 }, 3.00);
+        tl.fromTo("#b4-n-craft", { opacity: 0, x: 16 }, { opacity: 1, x: 0, duration: 0.35, ease: "power2.out" }, 3.90);
+
+        tl.fromTo("#b4-foot", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.40, ease: "power3.out" }, 4.55);
+        tl.fromTo("#b4-stage", { opacity: 1 }, { opacity: 0, duration: 0.32, ease: "power2.in" }, 7.62);
+
+        window.__timelines["beat4-effort"] = tl;
+      </script>
+    </template>
+  </body>
+</html>

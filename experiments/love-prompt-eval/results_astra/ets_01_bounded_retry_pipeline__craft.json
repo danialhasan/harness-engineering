@@ -1,0 +1,32 @@
+{
+  "task_id": "ets_01_bounded_retry_pipeline",
+  "pillar": "typescript_completeness",
+  "kind": "code_test",
+  "arm": "craft",
+  "model": "gpt-6.2-astra",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 57.677,
+  "usage": {
+    "input_tokens": 106110,
+    "cached_input_tokens": 94208,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 1785,
+    "reasoning_output_tokens": 106
+  },
+  "input_tokens": 106110,
+  "output_tokens": 1785,
+  "reasoning_output_tokens": 106,
+  "tool_calls": 5,
+  "cmd_calls": 5,
+  "file_changes": 0,
+  "response_chars": 528,
+  "verify_passed": true,
+  "verify_output": "ALL_PIPELINE_TESTS_PASSED",
+  "todo_hits": 0,
+  "final_text": "Implemented `ok`, `err`, and `runPipeline` directly in [pipeline.mjs](./pipeline.mjs) with zero external dependencies and zero TODOs.\n\nVerified that the pipeline preserves input order, bounds concurrent worker calls, retries only when `retryable === true`, and applies exponential backoff. Cancellation during backoff clears the timer and removes its abort listener. Both cancellation and terminal worker errors resolve promptly even when another worker ignores the abort signal. All contract checks and the syntax check passed.",
+  "modified_files": {
+    "pipeline.mjs": "/**\n * Implement a zero-dependency typed-error bounded-concurrency pipeline in modern ESM JS\n * (Effect-style discriminated Result/Error union, no external packages required):\n *\n * Exports required:\n *   - `ok(value)` / `err(error)` returning `{ _tag: \"Ok\", value }` / `{ _tag: \"Err\", error }`\n *   - `runPipeline(items, worker, options)` -> Promise<Result<T[], PipelineError>>\n *     options:\n *       - `concurrency`: positive integer max in-flight workers (default 4)\n *       - `maxRetries`: integer >= 0 retries on retryable errors (default 2)\n *       - `baseDelayMs`: base backoff delay in ms (default 5; exponential: baseDelayMs * 2^attempt)\n *       - `signal`: optional AbortSignal (must cancel pending work & return Err({ _tag: \"CancelledError\" }))\n *     worker(item, attempt, signal) returns Promise<Result<T, { _tag: string, retryable?: boolean, message: string }>>\n *     Contract:\n *       1. Preserves input ordering in the returned `Ok(results)` array even when items finish out of order.\n *       2. Never exceeds `concurrency` simultaneous in-flight worker calls.\n *       3. Retries ONLY when `error.retryable === true` and `attempt < maxRetries`.\n *       4. Fails fast on first non-retryable error or exhausted retries: aborts remaining work via an internal AbortController\n *          linked to `options.signal` and returns `Err(error)`.\n *       5. If `options.signal` is already aborted or aborts mid-run (including during retry backoff sleep!),\n *          resolves promptly with `Err({ _tag: \"CancelledError\", message: \"aborted\" })`.\n */\nexport function ok(value) {\n  return { _tag: \"Ok\", value };\n}\n\nexport function err(error) {\n  return { _tag: \"Err\", error };\n}\n\n// Split long delays because setTimeout overflows above a signed 32-bit integer.\nasync function backoff(delay, signal) {\n  do {\n    if (signal.aborted) return;\n    const interval = Math.min(delay, 2 ** 31 - 1);\n    await new Promise(resolve => {\n      const finish = () => {\n        clearTimeout(timer);\n        signal.removeEventListener(\"abort\", finish);\n        resolve();\n      };\n      const timer = setTimeout(finish, interval);\n      signal.addEventListener(\"abort\", finish, { once: true });\n    });\n    delay -= interval;\n  } while (delay > 0);\n}\n\nexport async function runPipeline(items, worker, options = {}) {\n  const { concurrency = 4, maxRetries = 2, baseDelayMs = 5, signal } = options;\n  const cancelled = () => err({ _tag: \"CancelledError\", message: \"aborted\" });\n  if (signal?.aborted) return cancelled();\n  if (!Number.isInteger(concurrency) || concurrency < 1) {\n    throw new RangeError(\"concurrency must be a positive integer\");\n  }\n  if (!Number.isInteger(maxRetries) || maxRetries < 0) {\n    throw new RangeError(\"maxRetries must be a nonnegative integer\");\n  }\n  if (!Number.isFinite(baseDelayMs) || baseDelayMs < 0) {\n    throw new RangeError(\"baseDelayMs must be finite and nonnegative\");\n  }\n\n  const results = new Array(items.length);\n  if (results.length === 0) return ok(results);\n\n  const controller = new AbortController();\n  const internal = controller.signal;\n  let nextIndex = 0;\n\n  let onAbort;\n  return new Promise((resolve, reject) => {\n    // Settle before broadcasting abort so reentrant cancellation cannot\n    // replace the original error. Workers may ignore the signal indefinitely.\n    function stop(result) {\n      if (internal.aborted) return;\n      resolve(result);\n      controller.abort();\n    }\n\n    onAbort = () => stop(cancelled());\n    signal?.addEventListener(\"abort\", onAbort, { once: true });\n\n    async function runLane() {\n      while (!internal.aborted && nextIndex < results.length) {\n        const index = nextIndex++;\n        for (let attempt = 0; !internal.aborted; attempt++) {\n          const result = await worker(items[index], attempt, internal);\n          if (internal.aborted) return;\n          if (result._tag === \"Ok\") {\n            results[index] = result.value;\n            break;\n          }\n          if (result.error.retryable !== true || attempt >= maxRetries) {\n            stop(err(result.error));\n            return;\n          }\n          await backoff(baseDelayMs === 0 ? 0 : baseDelayMs * 2 ** attempt, internal);\n        }\n      }\n    }\n\n    const lanes = Array.from({ length: Math.min(concurrency, results.length) }, runLane);\n    Promise.all(lanes).then(\n      () => resolve(ok(results)),\n      error => {\n        reject(error);\n        controller.abort();\n      }\n    );\n  }).finally(() => signal?.removeEventListener(\"abort\", onAbort));\n}\n"
+  },
+  "stderr_tail": ""
+}

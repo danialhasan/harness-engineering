@@ -1,0 +1,30 @@
+{
+  "task_id": "fv_01_bitpack_soundness",
+  "pillar": "formal_verification",
+  "kind": "bug_audit",
+  "arm": "control",
+  "model": "gpt-6.2-sol",
+  "effort": "medium",
+  "returncode": 0,
+  "wall_s": 74.388,
+  "usage": {
+    "input_tokens": 150921,
+    "cached_input_tokens": 110720,
+    "cache_write_input_tokens": 0,
+    "output_tokens": 2956,
+    "reasoning_output_tokens": 1314
+  },
+  "input_tokens": 150921,
+  "output_tokens": 2956,
+  "reasoning_output_tokens": 1314,
+  "tool_calls": 4,
+  "cmd_calls": 4,
+  "file_changes": 0,
+  "response_chars": 3676,
+  "verify_passed": null,
+  "verify_output": "",
+  "todo_hits": 0,
+  "final_text": "`should_check_conjunct` can skip checks for initial states, impure conjuncts, and successors whose opaque values changed under the same numeric ID. The 64-bit mask can also miss a change if the planner drops dependencies beyond slot 63. The workspace contains only [slicer.rs](/var/folders/sm/g1jx0ck50y51ncryvk06_kp80000gn/T/love_eval_fv_01_bitpack_soundness_control_sykqdykn/slicer.rs:1), so the planner\u2019s encoding and BFS call sites could not be verified.\n\n| Missed-check path | Minimal counterexample |\n|---|---|\n| **Initial states are treated like successors.** The function ignores `is_initial_state`. | An initial state has conjunct `FALSE`. Its read mask is zero, so the function skips it for every change mask. |\n| **The function ignores `pure`.** It uses the read mask even when the plan does not certify that unchanged tracked inputs imply an unchanged result. | An impure conjunct checks `x` through a helper whose dependency is absent from `reads`. The parent has `x = TRUE` and satisfies the conjunct. The child has `x = FALSE`. The change bit for `x` is set, but `reads == 0` makes the function skip the violation. |\n| **Equal opaque IDs are treated as equal values.** The same index can refer to different values in the two side tables. | With one variable `x`, both rows contain `NOT_INTERNED`. That index resolves to `{0}` in the parent and `{1}` in the child. The conjunct `x = {0}` passes in the parent and fails in the child, but `changed_mask` returns zero. |\n| **Dependencies beyond slot 63 may be lost.** The change mask folds slot 64 onto bit 0, but a `u64` cannot give slot 64 its own bit. | With 65 variables, only `x64` changes from `TRUE` to `FALSE`. If the planner drops the out-of-range dependency for conjunct `x64`, its read mask is zero and the check is skipped. If the planner consistently folds both reads and changes with `% 64`, collisions only cause extra checks. The false negative depends on how the planner handles out-of-range reads. |\n\nThere is also a conditional shape bug. `changed_mask` only visits indices in `cur`, so it ignores a child-only suffix. For example, `[a] \u2192 [a, b]` returns zero even for a conjunct that reads slot 1. In a fixed-layout TLA+ model, unequal lengths indicate invalid input. A shorter child can panic in the original code.\n\nThe replacement preserves the function signatures and forces evaluation when the mask cannot safely describe the comparison. `CHECK_ALL` also matches the ordinary mask with all 64 bits set, which can only cause extra checks.\n\n```rust\npub const NOT_INTERNED: u32 = 0x8000_0000;\nconst CHECK_ALL: u64 = u64::MAX;\n\npub struct ConjPlan {\n    pub reads: u64,\n    pub pure: bool,\n}\n\npub fn changed_mask(cur: &[u32], row: &[u32]) -> u64 {\n    if cur.len() != row.len() || cur.len() > u64::BITS as usize {\n        return CHECK_ALL;\n    }\n\n    let mut mask = 0u64;\n    for (k, (&parent, &child)) in cur.iter().zip(row).enumerate() {\n        if parent != child || parent >= NOT_INTERNED || child >= NOT_INTERNED {\n            mask |= 1u64 << k;\n        }\n    }\n    mask\n}\n\npub fn should_check_conjunct(\n    conj: &ConjPlan,\n    changed: u64,\n    is_initial_state: bool,\n) -> bool {\n    is_initial_state\n        || !conj.pure\n        || changed == CHECK_ALL\n        || (conj.reads & changed) != 0\n}\n```\n\nSkipping a successor check requires that the conjunct is already known to hold in the parent and that every state value it can depend on is covered by its read mask. BFS must pass `is_initial_state = true` for every initial state, and the planner must set `pure = false` when it cannot certify those dependencies. The replacement compiled with `rustc`. No workspace files were modified.",
+  "modified_files": {},
+  "stderr_tail": ""
+}
